@@ -17,6 +17,7 @@ from wildfire_api.agent.semantic_intent import (
 )
 from wildfire_api.agent.semantic_planner import GuardedSemanticPlanner
 from wildfire_api.api.router import api_router
+from wildfire_api.contracts.data_v1 import PRODUCT_ID
 from wildfire_api.core.config import Settings, get_settings
 from wildfire_api.core.errors import AppError
 from wildfire_api.core.logging import configure_logging
@@ -154,7 +155,7 @@ def create_app(
                 retrieval_collection=settings.qdrant_collection,
                 generation_model=settings.agent_model_name,
             ),
-            hotspot_service,
+            "MOCK_ONLY" if settings.analytics_backend == "mock" else PRODUCT_ID,
         )
 
     @asynccontextmanager
@@ -176,6 +177,7 @@ def create_app(
                 expected_chunking_profile=settings.rag_chunking_profile,
             )
             owns_retriever = True
+        app.state.rag_retriever_configured = configured_retriever is not None
         if settings.semantic_routing_mode != "disabled":
             if semantic_embeddings is None:
                 raise RuntimeError("semantic routing requires configured local embeddings")

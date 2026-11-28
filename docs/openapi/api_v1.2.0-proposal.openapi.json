@@ -2007,6 +2007,58 @@
         "title": "RankLookupSelection",
         "type": "object"
       },
+      "ReadinessDependencies": {
+        "properties": {
+          "analytics": {
+            "enum": [
+              "available",
+              "unavailable"
+            ],
+            "title": "Analytics",
+            "type": "string"
+          },
+          "rag": {
+            "enum": [
+              "configured",
+              "unavailable"
+            ],
+            "title": "Rag",
+            "type": "string"
+          }
+        },
+        "required": [
+          "analytics",
+          "rag"
+        ],
+        "title": "ReadinessDependencies",
+        "type": "object"
+      },
+      "ReadinessResponse": {
+        "properties": {
+          "dependencies": {
+            "$ref": "#/components/schemas/ReadinessDependencies"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "ready",
+              "degraded"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request_id",
+          "status",
+          "dependencies"
+        ],
+        "title": "ReadinessResponse",
+        "type": "object"
+      },
       "RetrievedItem": {
         "additionalProperties": false,
         "properties": {
@@ -3156,6 +3208,87 @@
         "summary": "Metadata",
         "tags": [
           "metadata"
+        ]
+      }
+    },
+    "/api/v1/ready": {
+      "get": {
+        "operationId": "ready_api_v1_ready_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReadinessResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Invalid filter combination"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "No data or resource not found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Malformed input"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request quota reached"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Required dependency unavailable"
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bounded processing time exceeded"
+          }
+        },
+        "summary": "Ready",
+        "tags": [
+          "health"
         ]
       }
     }

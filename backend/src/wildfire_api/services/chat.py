@@ -11,6 +11,7 @@ from wildfire_api.agent.state import (
     RetrievalToolInput,
     YearComparisonToolInput,
 )
+from wildfire_api.core.errors import invalid_filter
 from wildfire_api.rag.models import RetrievedPassage
 from wildfire_api.schemas.chat import ChatRequest, ChatResponse
 from wildfire_api.schemas.hotspots import (
@@ -93,12 +94,16 @@ class NasaRetrievalTool:
 
 
 class ChatService:
-    def __init__(self, runtime: AgentRuntime, hotspot_service: HotspotService) -> None:
+    def __init__(self, runtime: AgentRuntime, product_id: str) -> None:
         self._runtime = runtime
-        self._hotspot_service = hotspot_service
+        self._product_id = product_id
 
     async def respond(self, request: ChatRequest, request_id: str) -> ChatResponse:
-        await self._hotspot_service.validate_product(request.product_id)
+        # The selected product is a server-owned contract value. Check it without
+        # contacting analytics so documentation can run during a database outage.
+        # Analytics tools independently validate the product against published data.
+        if request.product_id != self._product_id:
+            raise invalid_filter(f"Unsupported product_id: {request.product_id}")
         state = await self._runtime.invoke(
             {
                 "request_id": request_id,

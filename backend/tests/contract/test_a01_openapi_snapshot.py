@@ -17,6 +17,7 @@ def test_openapi_exposes_versioned_routes_and_coverage_models() -> None:
     assert set(document["paths"]) == {
         "/api/v1/chat",
         "/api/v1/health",
+        "/api/v1/ready",
         "/api/v1/hotspots/geojson",
         "/api/v1/hotspots/summary",
         "/api/v1/hotspots/year-comparison",
