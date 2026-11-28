@@ -14,6 +14,15 @@ explicitly synthetic and are not NASA observations or evaluation results.
 
 ## 1. Shared conventions
 
+`GET /api/v1/health` reports application liveness only. It does not check ClickHouse
+or RAG. `GET /api/v1/ready` reports bounded dependency state: `dependencies.analytics`
+is `available` or `unavailable` based on published metadata, and
+`dependencies.rag` is `configured` or `unavailable` based on the loaded retriever.
+It returns `status: ready` with HTTP 200 when both are available/configured, or
+`status: degraded` with HTTP 503 otherwise. The readiness response exposes no
+database address, credentials, index path, or exception details. RAG configuration
+does not by itself prove retrieval quality or model availability.
+
 - Dates are inclusive UTC calendar dates in `YYYY-MM-DD` form. Timestamps are ISO 8601
   timezone-aware UTC values serialized with `Z`.
 - Verified v1 analytics use product ID `VNP14IMG.002_SNPP_FIRMS_SP`, calendar 2023 UTC,

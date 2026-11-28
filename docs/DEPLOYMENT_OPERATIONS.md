@@ -12,6 +12,39 @@ Public HTTPS was **not verified** at this point: NeoDNS returned NXDOMAIN for `w
 
 NeoDNS A resolution reached both the VPS and shared Caddy, but Caddy's prior ACME attempt had failed while DNS was NXDOMAIN. The validated Caddyfile was gracefully reloaded with `SIGUSR1` to retry issuance; Let's Encrypt HTTP-01 succeeded and a trusted certificate for `wildfire.ridhotrivo.com` was issued (expires 2027-02-24 UTC). External HTTPS checks returned 200 for the dashboard, runtime configuration, API health, metadata, and a 261-feature 2023 map response. One public NASA RAG chat returned 200 with two citations in 60.19 seconds. The portfolio remained HTTPS 200; ClickHouse and Ollama still had no published host ports. After that request, host RAM available was 2,256 MiB, swap used was 174 MiB with no observed ongoing swap-in/out, and Ollama reported zero OOM kills. Ollama's cgroup reached its 1 GiB limit and recorded 205 max-limit events, so this public demo remains resource-sensitive; retain the existing stop/rollback triggers and do not reinterpret these smoke results as Q01 metric passes.
 
+## ClickHouse availability recovery — 2026-11-28
+
+Public `/api/v1/health` returned 200 while `/api/v1/metadata` and chat returned
+503. Backend requests reached ClickHouse, which returned HTTP 500. ClickHouse
+reported `MEMORY_LIMIT_EXCEEDED` (Code 241): its server cap was 768 MiB inside
+a 1 GiB container. Its diagnostic `system.metric_log`, `system.text_log`, and
+`system.trace_log` tables had large parts and background merges; measured merge
+memory was about 391 MiB. A ClickHouse-only restart did not restore service:
+memory filled again within one minute. The named data and log volumes remained
+mounted throughout.
+
+The backed-up low-memory XML is at
+`/opt/indonesia-wildfire-intelligence/infrastructure/clickhouse/low-memory.xml.pre-recovery-20261128`.
+The active XML raises the server cap to 896 MiB inside the unchanged 1 GiB
+container and disables new text, trace, metric, and asynchronous metric system
+logs. Existing diagnostic log tables kept merging after this change, so the
+operator used `DETACH TABLE ... PERMANENTLY` on only those four disabled `system`
+tables. Their on-disk data was retained and `system.detached_tables` recorded
+`is_permanently=1` for all four. No wildfire table, index, model, Compose volume,
+or dataset was changed.
+
+After a ClickHouse-only restart, the published analytics view contained exactly
+253,388 observations, public metadata and the existing portfolio each returned
+200, and ClickHouse was healthy at about 526 MiB of its 1 GiB limit. Continue
+monitoring memory, system merges, metadata errors, host swap, and portfolio
+availability; a single healthy status is not sufficient proof of sustained
+readiness. The former diagnostic tables and log files still occupy disk and
+must not be deleted as part of routine recovery. To reverse this targeted
+change, restore the backed-up XML and `ATTACH TABLE` for each detached system
+log table, then restart only ClickHouse and recheck data count, metadata, and
+portfolio. Re-enabling all diagnostic merges may reproduce the memory failure;
+measure available capacity before rollback.
+
 ## Experimental low-memory profile
 
 `docker-compose.low-memory.yml` is an opt-in overlay. The original `docker-compose.prod.yml` remains the rollback baseline. It sets container ceilings of 1024 MiB ClickHouse, 384 MiB backend, 256 MiB frontend, and 1024 MiB Ollama (1664 MiB without Ollama; 2688 MiB with it). The ClickHouse config also bounds server/query memory, caches, query threads, concurrency, and external sort/group-by spill. Backend remains one worker with four concurrent requests; Next.js uses a 160 MiB V8 heap ceiling. Ollama remains an optional profile with one loaded model, one parallel request, 2048 context, and immediate idle unload. These settings are experimental limits, not observed usage or proof that startup and queries succeed.
