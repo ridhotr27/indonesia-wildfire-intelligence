@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+from time import perf_counter
 from typing import Protocol
 
 from wildfire_api.agent.runtime import AgentRuntime
@@ -99,6 +100,7 @@ class ChatService:
         self._product_id = product_id
 
     async def respond(self, request: ChatRequest, request_id: str) -> ChatResponse:
+        started = perf_counter()
         # The selected product is a server-owned contract value. Check it without
         # contacting analytics so documentation can run during a database outage.
         # Analytics tools independently validate the product against published data.
@@ -127,6 +129,7 @@ class ChatService:
                 "estimated_cost_usd": 0,
                 "result_size": len(response.model_dump_json()),
                 "dependency_status": "ok",
+                "total_response_ms": round((perf_counter() - started) * 1000, 2),
             },
         )
         return response

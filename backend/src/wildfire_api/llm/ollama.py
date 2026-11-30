@@ -2,10 +2,12 @@ from __future__ import annotations
 
 import asyncio
 import json
+import logging
 import re
 import urllib.error
 import urllib.request
 from collections.abc import Callable
+from time import perf_counter
 from typing import Any
 from urllib.parse import urlparse
 
@@ -13,6 +15,8 @@ from langchain_core.embeddings import Embeddings
 from pydantic import BaseModel, ConfigDict, Field
 
 from wildfire_api.rag.models import RetrievedPassage
+
+logger = logging.getLogger("wildfire_api.ollama")
 
 
 class LocalModelError(RuntimeError):
@@ -128,6 +132,7 @@ class OllamaAnswerGenerator:
         self._transport = transport or client.post
 
     async def __call__(self, question: str, passages: list[RetrievedPassage]) -> GeneratedAnswer:
+        prompt_started = perf_counter()
         evidence = "\n\n".join(
             f'<passage number="{number}" title="{item.title}">\n{item.text}\n</passage>'
             for number, item in enumerate(passages, start=1)
@@ -153,7 +158,11 @@ class OllamaAnswerGenerator:
                 {"role": "user", "content": f"Question: {question}\n\nEvidence:\n{evidence}"},
             ],
         }
+        prompt_ms = round((perf_counter() - prompt_started) * 1000, 2)
+        inference_started = perf_counter()
         response = await asyncio.to_thread(self._transport, "/api/chat", payload)
+        inference_ms = round((perf_counter() - inference_started) * 1000, 2)
+        validation_started = perf_counter()
         try:
             content = response["message"]["content"]
             generated = _ModelAnswer.model_validate_json(content)
@@ -174,7 +183,36 @@ class OllamaAnswerGenerator:
                 and len(answer_terms.intersection(passage_terms)) < 2
             ):
                 raise LocalModelError("local chat model cited evidence unrelated to its answer")
-        return GeneratedAnswer(
+        result = GeneratedAnswer(
             answer=answer,
             cited_chunk_ids=[passages[number - 1].chunk_id for number in numbers],
         )
+        metrics = {}
+        for key in (
+            "total_duration",
+            "load_duration",
+            "prompt_eval_count",
+            "prompt_eval_duration",
+            "eval_count",
+            "eval_duration",
+        ):
+            value = response.get(key)
+            if isinstance(value, (int, float)) and not isinstance(value, bool) and value >= 0:
+                metrics[key] = value
+        eval_duration = metrics.get("eval_duration", 0)
+        if eval_duration:
+            metrics["generated_tokens_per_second"] = round(
+                metrics.get("eval_count", 0) * 1_000_000_000 / eval_duration, 2
+            )
+        logger.info(
+            "ollama_generation_profile",
+            extra={
+                "prompt_construction_ms": prompt_ms,
+                "ollama_wall_ms": inference_ms,
+                "answer_validation_ms": round((perf_counter() - validation_started) * 1000, 2),
+                "passage_count": len(passages),
+                "evidence_characters": len(evidence),
+                **metrics,
+            },
+        )
+        return result
