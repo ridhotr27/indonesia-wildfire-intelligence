@@ -2,12 +2,14 @@ from __future__ import annotations
 
 import hashlib
 import json
+import logging
 import math
 import re
 import uuid
 from collections import Counter
 from collections.abc import Iterable
 from pathlib import Path
+from time import perf_counter
 from typing import Literal
 
 from langchain_core.documents import Document
@@ -17,6 +19,8 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 from wildfire_api.rag.embeddings import HashingEmbeddings
 from wildfire_api.rag.models import FetchedDocument, RetrievedPassage, SourceSpec
+
+logger = logging.getLogger("wildfire_api.retrieval")
 
 DEFAULT_MANIFEST = (
     Path(__file__).resolve().parents[3] / "resources" / "nasa_documents" / "manifest.json"
@@ -177,12 +181,24 @@ class NasaDocumentIndex:
         candidate_limit = (
             min(20, limit * 4) if selected_profile == "hybrid_rrf" else min(10, limit * 2)
         )
+        dense_started = perf_counter()
         dense_candidates = self._vector_store.similarity_search(normalized, k=candidate_limit)
+        dense_ms = round((perf_counter() - dense_started) * 1000, 2)
+        ranking_started = perf_counter()
         candidates = dense_candidates
         if selected_profile in {"dense_guarded", "hybrid_rrf"} and dense_candidates:
             try:
                 lexical_candidates = self._lexical_candidates(normalized, limit=20)
                 if not self._has_approved_topic(normalized) or not lexical_candidates:
+                    logger.info(
+                        "rag_retrieval_profile",
+                        extra={
+                            "dense_search_ms": dense_ms,
+                            "ranking_ms": round((perf_counter() - ranking_started) * 1000, 2),
+                            "candidate_count": len(dense_candidates),
+                            "selected_count": 0,
+                        },
+                    )
                     return []
                 if selected_profile == "hybrid_rrf":
                     candidates = self._hybrid_rrf(dense_candidates, lexical_candidates)
@@ -191,7 +207,17 @@ class NasaDocumentIndex:
                 # evaluated dense retriever rather than failing the RAG path.
                 candidates = dense_candidates
         documents = self._apply_source_diversity(candidates, limit=limit)
-        return [self._to_passage(document) for document in documents]
+        passages = [self._to_passage(document) for document in documents]
+        logger.info(
+            "rag_retrieval_profile",
+            extra={
+                "dense_search_ms": dense_ms,
+                "ranking_ms": round((perf_counter() - ranking_started) * 1000, 2),
+                "candidate_count": len(dense_candidates),
+                "selected_count": len(passages),
+            },
+        )
+        return passages
 
     @staticmethod
     def _expand_query(query: str) -> str:

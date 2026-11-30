@@ -1,13 +1,16 @@
 from __future__ import annotations
 
 import hashlib
+import logging
 import math
 import re
 from collections import Counter
+from time import perf_counter
 
 from langchain_core.embeddings import Embeddings
 
 TOKEN_PATTERN = re.compile(r"[a-z0-9]+")
+logger = logging.getLogger("wildfire_api.embeddings")
 
 
 class HashingEmbeddings(Embeddings):
@@ -56,4 +59,10 @@ class HashingEmbeddings(Embeddings):
         return [self._embed(text) for text in texts]
 
     def embed_query(self, text: str) -> list[float]:
-        return self._embed(text)
+        started = perf_counter()
+        vector = self._embed(text)
+        logger.info(
+            "hashing_query_embedding_profile",
+            extra={"embedding_ms": round((perf_counter() - started) * 1000, 2)},
+        )
+        return vector
