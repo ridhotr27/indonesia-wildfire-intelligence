@@ -511,3 +511,33 @@ breakdown and comparison, top one, cutoff ties, covered zero, rank lookup, parti
 wholly unavailable ranking, separate geographic exclusion, combined documentation,
 mock provenance, old-field absence, and fail-closed mutations. They are not live
 ClickHouse correctness, accessibility, Q01, deployment, or release evidence.
+
+## 11. Local fixed-catalog chat aggregates
+
+The additive `ChatResponse.catalog_analytics` object is populated only for the
+deterministically routed `daily_counts`, `observation_stats`, and
+`category_counts` operations. It carries a fixed `operation`, selected `metric`,
+nullable numeric `value`, `unit`, nullable `sample_count`, product ID, exact
+`filters`, `is_complete`, `coverage_issues`, source, and (for daily counts)
+`series` and tied `peak_dates`. The one top-level metric must equal this typed
+result in name, value, and unit. The execution trace uses
+`hotspot_daily_counts_v1`, `hotspot_observation_stats_v1`, or
+`hotspot_category_counts_v1` and must match the response filters.
+
+The metric IDs are `satellite_hotspot_detections`; `frp_avg_mw`, `frp_max_mw`,
+`zero_frp_detections`; `brightness_i4_avg_kelvin`,
+`brightness_i4_max_kelvin`, `brightness_i5_avg_kelvin`,
+`brightness_i5_max_kelvin`; and `confidence_{l,n,h}_detections`,
+`type_{0,1,2,3}_detections`, `day_detections`, `night_detections`.
+FRP uses MW, brightness uses Kelvin, and all counts use detections. FRP does
+not measure fire severity or burned area; brightness is not ambient
+temperature. Confidence and type are source categories, not probabilities,
+confirmed fire classifications, or causes.
+
+Dates are inclusive UTC. Published product/day coverage is checked for every
+aggregate. A wholly unavailable range returns null; a partial range reports
+unavailable dates and an available-day subtotal or statistic. A verified
+zero-count day is zero. Province values exclude observations without exactly
+one province assignment. A question about the number of provinces is a
+reference-data subject and does not invoke these hotspot operations. This
+local contract does not authorize deployment or imply production parity.

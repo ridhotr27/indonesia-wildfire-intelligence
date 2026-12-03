@@ -99,6 +99,12 @@ Also retain two diagnostic ablations when practical:
 
 ## 5. Metrics
 
+### 5.0 Capability-scope reporting (additive; existing gates unchanged)
+
+Publish three views from the **same immutable case rows and original expected labels**: (1) the full 800-case score, (2) standalone cases whose expected route can be determined from the current message and approved UI context, and (3) the original `multi_turn` cases requiring history that `POST /api/v1/chat` cannot receive. Never delete, relabel, or silently omit multi-turn failures. Report route accuracy, five-class macro-F1, supported-intent recall, exact operation accuracy, unsupported false accepts/forbidden calls, clarification precision, and routing p95 for each nonempty view. The history view describes an unsupported capability, not an excuse to call analytics with guessed slots. Its original analytics labels still count as failures in the full view. Pair the deterministic and guarded predictions on identical cases. A separately proposed supported-scope release criterion requires Tech Lead approval; this reporting change does not amend section 8 gates.
+
+The new `semantic_standalone_holdout_v1.json` is a 24-case self-authored exploratory probe. Normalized exact overlap with the LIR-01 corpus and LIR-07 intent examples is zero; its maximum token-set Jaccard overlap is below 0.60. It has not had independent route/data-truth review, has fewer than 40 cases per intent, and cannot replace the required release holdout. Do not tune on its results and then call it unseen.
+
 ### 5.1 Routing and tools
 
 - **Routing accuracy:** exact expected final route divided by cases.

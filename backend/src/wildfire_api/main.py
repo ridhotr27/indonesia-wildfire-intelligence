@@ -41,6 +41,7 @@ from wildfire_api.repositories.mock import MockHotspotRepository
 from wildfire_api.services.chat import (
     ChatService,
     HotspotAnalyticsTool,
+    HotspotCatalogTool,
     HotspotProvinceAnalyticsTool,
     HotspotYearComparisonTool,
     NasaRetrievalTool,
@@ -130,6 +131,7 @@ def create_app(
         return ChatService(
             BoundedLangGraphRuntime(
                 analytics_tool=HotspotAnalyticsTool(hotspot_service),
+                catalog_tool=HotspotCatalogTool(hotspot_service),
                 province_analytics_tool=HotspotProvinceAnalyticsTool(hotspot_service),
                 year_comparison_tool=HotspotYearComparisonTool(hotspot_service),
                 retrieval_tool=NasaRetrievalTool(retriever) if retriever else None,

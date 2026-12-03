@@ -63,6 +63,26 @@ def test_semantic_rag_uses_only_allowlisted_nasa_operation() -> None:
     assert [operation.operation_id for operation in plan.operations] == ["nasa_documentation_v1"]
 
 
+@pytest.mark.parametrize(
+    "message",
+    [
+        "Mean FRP in Riau during September 2023",
+        "Average I4 brightness in Riau during September 2023",
+        "How many high-confidence detections in Riau during September 2023?",
+        "How many hotspots each day in Riau during September 2023?",
+    ],
+)
+def test_semantic_count_intent_cannot_substitute_for_catalog_metric(message: str) -> None:
+    with pytest.raises(SemanticExecutionRejected, match="distinct catalog operation"):
+        SemanticExecutionGate().validate_analytics(
+            message=message,
+            product_id=PRODUCT,
+            semantic_intent="single_province_count",
+            resolved=_resolved(message),
+            combined=False,
+        )
+
+
 @pytest.mark.parametrize(("number", "expected"), [("five", 5), ("lima", 5), ("3", 3)])
 def test_ranking_word_numbers_remain_strictly_validated(number: str, expected: int) -> None:
     message = f"List the top {number} provinces by detection count for September 2023"

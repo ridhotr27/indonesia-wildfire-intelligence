@@ -122,6 +122,55 @@ class _ObservationRow(_QueryRow):
         return self
 
 
+class _DailyCountRow(_QueryRow):
+    date_utc: date
+    detection_count: int = Field(ge=0)
+
+
+class _ObservationStatsRow(_QueryRow):
+    detection_count: int = Field(gt=0)
+    avg_frp_mw: float = Field(ge=0, allow_inf_nan=False)
+    max_frp_mw: float = Field(ge=0, allow_inf_nan=False)
+    zero_frp_count: int = Field(ge=0)
+    avg_i4_kelvin: float = Field(gt=0, allow_inf_nan=False)
+    max_i4_kelvin: float = Field(gt=0, allow_inf_nan=False)
+    avg_i5_kelvin: float = Field(gt=0, allow_inf_nan=False)
+    max_i5_kelvin: float = Field(gt=0, allow_inf_nan=False)
+
+    @model_validator(mode="after")
+    def counts_are_consistent(self) -> _ObservationStatsRow:
+        if self.zero_frp_count > self.detection_count:
+            raise ValueError("zero FRP exceeds detections")
+        return self
+
+
+class _CategoryCountRow(_QueryRow):
+    detection_count: int = Field(gt=0)
+    confidence_l: int = Field(ge=0)
+    confidence_n: int = Field(ge=0)
+    confidence_h: int = Field(ge=0)
+    type_0: int = Field(ge=0)
+    type_1: int = Field(ge=0)
+    type_2: int = Field(ge=0)
+    type_3: int = Field(ge=0)
+    day_count: int = Field(ge=0)
+    night_count: int = Field(ge=0)
+
+    @model_validator(mode="after")
+    def categories_are_complete(self) -> _CategoryCountRow:
+        total = self.detection_count
+        if any(
+            group != total
+            for group in (
+                self.confidence_l + self.confidence_n + self.confidence_h,
+                self.type_0 + self.type_1 + self.type_2 + self.type_3,
+                self.day_count + self.night_count,
+            )
+        ):
+            raise ValueError("category counts do not reconcile")
+        return self
+
+
 class QueryName(StrEnum):
     PROVINCES = "provinces"
     COVERAGE_WINDOW = "coverage_window"
@@ -132,6 +181,9 @@ class QueryName(StrEnum):
     YEARLY_COUNTS = "yearly_counts"
     PROVINCE_COUNTS = "province_counts"
     OBSERVATIONS = "observations"
+    DAILY_COUNTS = "daily_counts"
+    OBSERVATION_STATS = "observation_stats"
+    CATEGORY_COUNTS = "category_counts"
 
 
 @dataclass(frozen=True, slots=True)
@@ -265,6 +317,60 @@ FORMAT JSON""",
         frozenset({"product_id", "province_code", "date_from", "date_to", "fetch_limit"}),
         5_001,
     ),
+    QueryName.DAILY_COUNTS: QueryDefinition(
+        """SELECT contract_version, toDate(acquired_at_utc) AS date_utc, count() AS detection_count
+FROM analytics_hotspot_observations_v1
+WHERE product_id = {product_id:String}
+  AND acquired_at_utc >= toDateTime({date_from:Date}, 'UTC')
+  AND acquired_at_utc < toDateTime(addDays({date_to:Date}, 1), 'UTC')
+  AND ({scope_mode:String} = 'country' OR
+       ({scope_mode:String} = 'province_set' AND geo_assignment_status = 'assigned'
+        AND has({province_codes:Array(String)}, province_code)))
+GROUP BY contract_version, date_utc ORDER BY date_utc FORMAT JSON""",
+        frozenset({"product_id", "date_from", "date_to", "scope_mode", "province_codes"}),
+        366,
+    ),
+    QueryName.OBSERVATION_STATS: QueryDefinition(
+        """SELECT contract_version, count() AS detection_count,
+       avg(frp_mw) AS avg_frp_mw, max(frp_mw) AS max_frp_mw,
+       countIf(frp_mw = 0) AS zero_frp_count,
+       avg(brightness_i4_kelvin) AS avg_i4_kelvin,
+       max(brightness_i4_kelvin) AS max_i4_kelvin,
+       avg(brightness_i5_kelvin) AS avg_i5_kelvin,
+       max(brightness_i5_kelvin) AS max_i5_kelvin
+FROM analytics_hotspot_observations_v1
+WHERE product_id = {product_id:String}
+  AND acquired_at_utc >= toDateTime({date_from:Date}, 'UTC')
+  AND acquired_at_utc < toDateTime(addDays({date_to:Date}, 1), 'UTC')
+  AND ({scope_mode:String} = 'country' OR
+       ({scope_mode:String} = 'province_set' AND geo_assignment_status = 'assigned'
+        AND has({province_codes:Array(String)}, province_code)))
+GROUP BY contract_version FORMAT JSON""",
+        frozenset({"product_id", "date_from", "date_to", "scope_mode", "province_codes"}),
+        2,
+    ),
+    QueryName.CATEGORY_COUNTS: QueryDefinition(
+        """SELECT contract_version, count() AS detection_count,
+       countIf(confidence_code = 'l') AS confidence_l,
+       countIf(confidence_code = 'n') AS confidence_n,
+       countIf(confidence_code = 'h') AS confidence_h,
+       countIf(hotspot_type_code = 0) AS type_0,
+       countIf(hotspot_type_code = 1) AS type_1,
+       countIf(hotspot_type_code = 2) AS type_2,
+       countIf(hotspot_type_code = 3) AS type_3,
+       countIf(daynight_code = 'D') AS day_count,
+       countIf(daynight_code = 'N') AS night_count
+FROM analytics_hotspot_observations_v1
+WHERE product_id = {product_id:String}
+  AND acquired_at_utc >= toDateTime({date_from:Date}, 'UTC')
+  AND acquired_at_utc < toDateTime(addDays({date_to:Date}, 1), 'UTC')
+  AND ({scope_mode:String} = 'country' OR
+       ({scope_mode:String} = 'province_set' AND geo_assignment_status = 'assigned'
+        AND has({province_codes:Array(String)}, province_code)))
+GROUP BY contract_version FORMAT JSON""",
+        frozenset({"product_id", "date_from", "date_to", "scope_mode", "province_codes"}),
+        2,
+    ),
 }
 
 
@@ -309,9 +415,7 @@ class ClickHouseHttpQueryClient:
         }
         request_parameters.update(
             {
-                f"param_{key}": self._encode_array(value)
-                if isinstance(value, list)
-                else value
+                f"param_{key}": self._encode_array(value) if isinstance(value, list) else value
                 for key, value in parameters.items()
             }
         )
@@ -354,6 +458,96 @@ class ClickHouseHttpQueryClient:
 class ClickHouseHotspotRepository:
     def __init__(self, client: QueryClient) -> None:
         self._client = client
+
+    @staticmethod
+    def _aggregate_parameters(
+        product_id: str,
+        date_from: date,
+        date_to: date,
+        scope_mode: str,
+        province_codes: tuple[str, ...],
+    ) -> dict[str, str | list[str]]:
+        if product_id != PRODUCT_ID or date_to < date_from or (date_to - date_from).days >= 366:
+            raise ValueError("unsupported product or date range")
+        if scope_mode == "country":
+            if province_codes:
+                raise ValueError("country scope requires an empty province set")
+        elif scope_mode == "province_set":
+            if not 1 <= len(province_codes) <= 38 or len(set(province_codes)) != len(
+                province_codes
+            ):
+                raise ValueError("invalid province set")
+            if any(
+                len(code) != 2 or not code.isascii() or not code.isdecimal()
+                for code in province_codes
+            ):
+                raise ValueError("invalid province code")
+        else:
+            raise ValueError("invalid scope mode")
+        return {
+            "product_id": product_id,
+            "date_from": date_from.isoformat(),
+            "date_to": date_to.isoformat(),
+            "scope_mode": scope_mode,
+            "province_codes": list(province_codes),
+        }
+
+    async def daily_counts(
+        self,
+        *,
+        product_id: str,
+        date_from: date,
+        date_to: date,
+        scope_mode: str,
+        province_codes: tuple[str, ...],
+    ) -> tuple[_DailyCountRow, ...]:
+        params = self._aggregate_parameters(
+            product_id, date_from, date_to, scope_mode, province_codes
+        )
+        rows = self._validate_rows(
+            _DailyCountRow, await self._client.query(QueryName.DAILY_COUNTS, params)
+        )
+        if len(rows) > 366 or len({row.date_utc for row in rows}) != len(rows):
+            raise dependency_unavailable("Analytics daily counts are inconsistent.")
+        return tuple(rows)
+
+    async def observation_stats(
+        self,
+        *,
+        product_id: str,
+        date_from: date,
+        date_to: date,
+        scope_mode: str,
+        province_codes: tuple[str, ...],
+    ) -> _ObservationStatsRow | None:
+        params = self._aggregate_parameters(
+            product_id, date_from, date_to, scope_mode, province_codes
+        )
+        rows = self._validate_rows(
+            _ObservationStatsRow, await self._client.query(QueryName.OBSERVATION_STATS, params)
+        )
+        if len(rows) > 1:
+            raise dependency_unavailable("Analytics contract versions are inconsistent.")
+        return rows[0] if rows else None
+
+    async def category_counts(
+        self,
+        *,
+        product_id: str,
+        date_from: date,
+        date_to: date,
+        scope_mode: str,
+        province_codes: tuple[str, ...],
+    ) -> _CategoryCountRow | None:
+        params = self._aggregate_parameters(
+            product_id, date_from, date_to, scope_mode, province_codes
+        )
+        rows = self._validate_rows(
+            _CategoryCountRow, await self._client.query(QueryName.CATEGORY_COUNTS, params)
+        )
+        if len(rows) > 1:
+            raise dependency_unavailable("Analytics contract versions are inconsistent.")
+        return rows[0] if rows else None
 
     async def metadata(self) -> RepositoryMetadata:
         raw_provinces = await self._client.query(QueryName.PROVINCES, {})

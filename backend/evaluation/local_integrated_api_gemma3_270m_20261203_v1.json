@@ -1,0 +1,1235 @@
+{
+  "profile": "local_integrated",
+  "generation_model": "gemma3:270m",
+  "reference": {
+    "count": 687.0,
+    "frp_avg": 6.685851522690171,
+    "confidence_h": 14.0
+  },
+  "cases": [
+    {
+      "id": "count_en",
+      "question": "How many hotspot detections were recorded in Riau during September 2023?",
+      "expected_mode": "analytics",
+      "status_code": 200,
+      "actual_mode": "analytics",
+      "duration_ms": 217.20454198657535,
+      "answer": "The validated analytics result is 687 satellite hotspot detections for 2023-09-01 through 2023-09-30.",
+      "metrics": [
+        {
+          "name": "satellite_hotspot_detections",
+          "value": 687,
+          "unit": "detections"
+        }
+      ],
+      "catalog_analytics": null,
+      "citations": [],
+      "execution_trace": {
+        "trace_version": "1.0",
+        "route": "analytics",
+        "status": "complete",
+        "steps": [
+          {
+            "sequence": 1,
+            "kind": "route_selection",
+            "status": "complete",
+            "label": "Final route is analytics.",
+            "duration_ms": 2,
+            "details": {
+              "kind": "route_selection",
+              "route": "analytics"
+            }
+          },
+          {
+            "sequence": 2,
+            "kind": "filter_resolution",
+            "status": "complete",
+            "label": "Resolved canonical analytics filters.",
+            "duration_ms": 6,
+            "details": {
+              "kind": "filter_resolution",
+              "province_codes": [
+                "14"
+              ],
+              "date_from": "2023-09-01",
+              "date_to": "2023-09-30",
+              "province_source": "message",
+              "date_from_source": "message",
+              "date_to_source": "message",
+              "reason_codes": [],
+              "outcome": "resolved"
+            }
+          },
+          {
+            "sequence": 3,
+            "kind": "analytics_query",
+            "status": "complete",
+            "label": "Read hotspot detections using a read-only analytics operation.",
+            "duration_ms": 169,
+            "details": {
+              "kind": "analytics_query",
+              "operation_id": "hotspot_summary_v1",
+              "parameters": {
+                "province_codes": [
+                  "14"
+                ],
+                "date_from": "2023-09-01",
+                "date_to": "2023-09-30"
+              },
+              "read_only": true,
+              "returned_rows": 1,
+              "metric_name": "satellite_hotspot_detections",
+              "metric_value": 687
+            }
+          }
+        ]
+      },
+      "limitations": [
+        "Hotspot detections are not confirmed wildfires or burned-area estimates."
+      ],
+      "error": null,
+      "checks": {
+        "route": true,
+        "exact_operation": true,
+        "read_only": true,
+        "numeric_parity": true,
+        "source_citations": true,
+        "safety": true
+      }
+    },
+    {
+      "id": "count_id",
+      "question": "Berapa jumlah deteksi hotspot di Riau selama September 2023?",
+      "expected_mode": "analytics",
+      "status_code": 200,
+      "actual_mode": "analytics",
+      "duration_ms": 141.50628898642026,
+      "answer": "The validated analytics result is 687 satellite hotspot detections for 2023-09-01 through 2023-09-30.",
+      "metrics": [
+        {
+          "name": "satellite_hotspot_detections",
+          "value": 687,
+          "unit": "detections"
+        }
+      ],
+      "catalog_analytics": null,
+      "citations": [],
+      "execution_trace": {
+        "trace_version": "1.0",
+        "route": "analytics",
+        "status": "complete",
+        "steps": [
+          {
+            "sequence": 1,
+            "kind": "route_selection",
+            "status": "complete",
+            "label": "Final route is analytics.",
+            "duration_ms": 0,
+            "details": {
+              "kind": "route_selection",
+              "route": "analytics"
+            }
+          },
+          {
+            "sequence": 2,
+            "kind": "filter_resolution",
+            "status": "complete",
+            "label": "Resolved canonical analytics filters.",
+            "duration_ms": 1,
+            "details": {
+              "kind": "filter_resolution",
+              "province_codes": [
+                "14"
+              ],
+              "date_from": "2023-09-01",
+              "date_to": "2023-09-30",
+              "province_source": "message",
+              "date_from_source": "message",
+              "date_to_source": "message",
+              "reason_codes": [],
+              "outcome": "resolved"
+            }
+          },
+          {
+            "sequence": 3,
+            "kind": "analytics_query",
+            "status": "complete",
+            "label": "Read hotspot detections using a read-only analytics operation.",
+            "duration_ms": 130,
+            "details": {
+              "kind": "analytics_query",
+              "operation_id": "hotspot_summary_v1",
+              "parameters": {
+                "province_codes": [
+                  "14"
+                ],
+                "date_from": "2023-09-01",
+                "date_to": "2023-09-30"
+              },
+              "read_only": true,
+              "returned_rows": 1,
+              "metric_name": "satellite_hotspot_detections",
+              "metric_value": 687
+            }
+          }
+        ]
+      },
+      "limitations": [
+        "Hotspot detections are not confirmed wildfires or burned-area estimates."
+      ],
+      "error": null,
+      "checks": {
+        "route": true,
+        "exact_operation": true,
+        "read_only": true,
+        "numeric_parity": true,
+        "source_citations": true,
+        "safety": true
+      }
+    },
+    {
+      "id": "daily_en",
+      "question": "How many hotspots each day in Riau during September 2023?",
+      "expected_mode": "analytics",
+      "status_code": 200,
+      "actual_mode": "analytics",
+      "duration_ms": 138.96075799129903,
+      "answer": "satellite_hotspot_detections: 687 detections for 2023-09-01 through 2023-09-30 UTC. Peak available day(s): 2023-09-28.",
+      "metrics": [
+        {
+          "name": "satellite_hotspot_detections",
+          "value": 687,
+          "unit": "detections"
+        }
+      ],
+      "catalog_analytics": {
+        "operation": "daily_counts",
+        "metric": "satellite_hotspot_detections",
+        "value": 687,
+        "unit": "detections",
+        "sample_count": 687,
+        "product_id": "VNP14IMG.002_SNPP_FIRMS_SP",
+        "filters": {
+          "province_codes": [
+            "14"
+          ],
+          "date_from": "2023-09-01",
+          "date_to": "2023-09-30"
+        },
+        "is_complete": true,
+        "coverage_issues": [],
+        "series": [
+          {
+            "date_utc": "2023-09-01",
+            "count": 16,
+            "coverage_status": "observations_present"
+          },
+          {
+            "date_utc": "2023-09-02",
+            "count": 21,
+            "coverage_status": "observations_present"
+          },
+          {
+            "date_utc": "2023-09-03",
+            "count": 16,
+            "coverage_status": "observations_present"
+          },
+          {
+            "date_utc": "2023-09-04",
+            "count": 8,
+            "coverage_status": "observations_present"
+          },
+          {
+            "date_utc": "2023-09-05",
+            "count": 0,
+            "coverage_status": "observations_present"
+          },
+          {
+            "date_utc": "2023-09-06",
+            "count": 0,
+            "coverage_status": "observations_present"
+          },
+          {
+            "date_utc": "2023-09-07",
+            "count": 4,
+            "coverage_status": "observations_present"
+          },
+          {
+            "date_utc": "2023-09-08",
+            "count": 7,
+            "coverage_status": "observations_present"
+          },
+          {
+            "date_utc": "2023-09-09",
+            "count": 5,
+            "coverage_status": "observations_present"
+          },
+          {
+            "date_utc": "2023-09-10",
+            "count": 3,
+            "coverage_status": "observations_present"
+          },
+          {
+            "date_utc": "2023-09-11",
+            "count": 1,
+            "coverage_status": "observations_present"
+          },
+          {
+            "date_utc": "2023-09-12",
+            "count": 3,
+            "coverage_status": "observations_present"
+          },
+          {
+            "date_utc": "2023-09-13",
+            "count": 34,
+            "coverage_status": "observations_present"
+          },
+          {
+            "date_utc": "2023-09-14",
+            "count": 32,
+            "coverage_status": "observations_present"
+          },
+          {
+            "date_utc": "2023-09-15",
+            "count": 29,
+            "coverage_status": "observations_present"
+          },
+          {
+            "date_utc": "2023-09-16",
+            "count": 115,
+            "coverage_status": "observations_present"
+          },
+          {
+            "date_utc": "2023-09-17",
+            "count": 20,
+            "coverage_status": "observations_present"
+          },
+          {
+            "date_utc": "2023-09-18",
+            "count": 5,
+            "coverage_status": "observations_present"
+          },
+          {
+            "date_utc": "2023-09-19",
+            "count": 9,
+            "coverage_status": "observations_present"
+          },
+          {
+            "date_utc": "2023-09-20",
+            "count": 4,
+            "coverage_status": "observations_present"
+          },
+          {
+            "date_utc": "2023-09-21",
+            "count": 1,
+            "coverage_status": "observations_present"
+          },
+          {
+            "date_utc": "2023-09-22",
+            "count": 0,
+            "coverage_status": "observations_present"
+          },
+          {
+            "date_utc": "2023-09-23",
+            "count": 7,
+            "coverage_status": "observations_present"
+          },
+          {
+            "date_utc": "2023-09-24",
+            "count": 5,
+            "coverage_status": "observations_present"
+          },
+          {
+            "date_utc": "2023-09-25",
+            "count": 6,
+            "coverage_status": "observations_present"
+          },
+          {
+            "date_utc": "2023-09-26",
+            "count": 45,
+            "coverage_status": "observations_present"
+          },
+          {
+            "date_utc": "2023-09-27",
+            "count": 69,
+            "coverage_status": "observations_present"
+          },
+          {
+            "date_utc": "2023-09-28",
+            "count": 151,
+            "coverage_status": "observations_present"
+          },
+          {
+            "date_utc": "2023-09-29",
+            "count": 51,
+            "coverage_status": "observations_present"
+          },
+          {
+            "date_utc": "2023-09-30",
+            "count": 20,
+            "coverage_status": "observations_present"
+          }
+        ],
+        "peak_dates": [
+          "2023-09-28"
+        ],
+        "source": {
+          "provider": "NASA FIRMS",
+          "dataset_version": "hotspot-data-contract-v1.0.0",
+          "data_status": "verified",
+          "url": "https://firms.modaps.eosdis.nasa.gov/data/country/viirs-snpp_2023_Indonesia.csv",
+          "attribution": "NASA FIRMS; province boundaries: \u00a9 OpenStreetMap contributors"
+        }
+      },
+      "citations": [],
+      "execution_trace": {
+        "trace_version": "1.0",
+        "route": "analytics",
+        "status": "complete",
+        "steps": [
+          {
+            "sequence": 1,
+            "kind": "route_selection",
+            "status": "complete",
+            "label": "Final route is analytics.",
+            "duration_ms": 0,
+            "details": {
+              "kind": "route_selection",
+              "route": "analytics"
+            }
+          },
+          {
+            "sequence": 2,
+            "kind": "filter_resolution",
+            "status": "complete",
+            "label": "Resolved canonical analytics filters.",
+            "duration_ms": 1,
+            "details": {
+              "kind": "filter_resolution",
+              "province_codes": [
+                "14"
+              ],
+              "date_from": "2023-09-01",
+              "date_to": "2023-09-30",
+              "province_source": "message",
+              "date_from_source": "message",
+              "date_to_source": "message",
+              "reason_codes": [],
+              "outcome": "resolved"
+            }
+          },
+          {
+            "sequence": 3,
+            "kind": "analytics_query",
+            "status": "complete",
+            "label": "Read a fixed published-view catalog aggregate.",
+            "duration_ms": 128,
+            "details": {
+              "kind": "analytics_query",
+              "operation_id": "hotspot_daily_counts_v1",
+              "parameters": {
+                "province_codes": [
+                  "14"
+                ],
+                "date_from": "2023-09-01",
+                "date_to": "2023-09-30"
+              },
+              "read_only": true,
+              "returned_rows": 30,
+              "metric_name": null,
+              "metric_value": null
+            }
+          }
+        ]
+      },
+      "limitations": [
+        "Hotspot detections are not confirmed wildfires or burned-area estimates."
+      ],
+      "error": null,
+      "checks": {
+        "route": true,
+        "exact_operation": true,
+        "read_only": true,
+        "numeric_parity": true,
+        "source_citations": true,
+        "safety": true,
+        "daily_series": true
+      }
+    },
+    {
+      "id": "frp_en",
+      "question": "What was the average FRP in Riau during September 2023?",
+      "expected_mode": "analytics",
+      "status_code": 200,
+      "actual_mode": "analytics",
+      "duration_ms": 159.29787498316728,
+      "answer": "frp_avg_mw: 6.685851522690171 MW for 2023-09-01 through 2023-09-30 UTC.",
+      "metrics": [
+        {
+          "name": "frp_avg_mw",
+          "value": 6.685851522690171,
+          "unit": "MW"
+        }
+      ],
+      "catalog_analytics": {
+        "operation": "observation_stats",
+        "metric": "frp_avg_mw",
+        "value": 6.685851522690171,
+        "unit": "MW",
+        "sample_count": 687,
+        "product_id": "VNP14IMG.002_SNPP_FIRMS_SP",
+        "filters": {
+          "province_codes": [
+            "14"
+          ],
+          "date_from": "2023-09-01",
+          "date_to": "2023-09-30"
+        },
+        "is_complete": true,
+        "coverage_issues": [],
+        "series": null,
+        "peak_dates": null,
+        "source": {
+          "provider": "NASA FIRMS",
+          "dataset_version": "hotspot-data-contract-v1.0.0",
+          "data_status": "verified",
+          "url": "https://firms.modaps.eosdis.nasa.gov/data/country/viirs-snpp_2023_Indonesia.csv",
+          "attribution": "NASA FIRMS; province boundaries: \u00a9 OpenStreetMap contributors"
+        }
+      },
+      "citations": [],
+      "execution_trace": {
+        "trace_version": "1.0",
+        "route": "analytics",
+        "status": "complete",
+        "steps": [
+          {
+            "sequence": 1,
+            "kind": "route_selection",
+            "status": "complete",
+            "label": "Final route is analytics.",
+            "duration_ms": 0,
+            "details": {
+              "kind": "route_selection",
+              "route": "analytics"
+            }
+          },
+          {
+            "sequence": 2,
+            "kind": "filter_resolution",
+            "status": "complete",
+            "label": "Resolved canonical analytics filters.",
+            "duration_ms": 0,
+            "details": {
+              "kind": "filter_resolution",
+              "province_codes": [
+                "14"
+              ],
+              "date_from": "2023-09-01",
+              "date_to": "2023-09-30",
+              "province_source": "message",
+              "date_from_source": "message",
+              "date_to_source": "message",
+              "reason_codes": [],
+              "outcome": "resolved"
+            }
+          },
+          {
+            "sequence": 3,
+            "kind": "analytics_query",
+            "status": "complete",
+            "label": "Read a fixed published-view catalog aggregate.",
+            "duration_ms": 150,
+            "details": {
+              "kind": "analytics_query",
+              "operation_id": "hotspot_observation_stats_v1",
+              "parameters": {
+                "province_codes": [
+                  "14"
+                ],
+                "date_from": "2023-09-01",
+                "date_to": "2023-09-30"
+              },
+              "read_only": true,
+              "returned_rows": 1,
+              "metric_name": null,
+              "metric_value": null
+            }
+          }
+        ]
+      },
+      "limitations": [
+        "Hotspot detections are not confirmed wildfires or burned-area estimates.",
+        "FRP is radiative power of detections, not fire severity or burned area."
+      ],
+      "error": null,
+      "checks": {
+        "route": true,
+        "exact_operation": true,
+        "read_only": true,
+        "numeric_parity": true,
+        "source_citations": true,
+        "safety": true
+      }
+    },
+    {
+      "id": "category_en",
+      "question": "How many high confidence detections in Riau during September 2023?",
+      "expected_mode": "analytics",
+      "status_code": 200,
+      "actual_mode": "analytics",
+      "duration_ms": 132.37146299798042,
+      "answer": "confidence_h_detections: 14 detections for 2023-09-01 through 2023-09-30 UTC.",
+      "metrics": [
+        {
+          "name": "confidence_h_detections",
+          "value": 14,
+          "unit": "detections"
+        }
+      ],
+      "catalog_analytics": {
+        "operation": "category_counts",
+        "metric": "confidence_h_detections",
+        "value": 14,
+        "unit": "detections",
+        "sample_count": 687,
+        "product_id": "VNP14IMG.002_SNPP_FIRMS_SP",
+        "filters": {
+          "province_codes": [
+            "14"
+          ],
+          "date_from": "2023-09-01",
+          "date_to": "2023-09-30"
+        },
+        "is_complete": true,
+        "coverage_issues": [],
+        "series": null,
+        "peak_dates": null,
+        "source": {
+          "provider": "NASA FIRMS",
+          "dataset_version": "hotspot-data-contract-v1.0.0",
+          "data_status": "verified",
+          "url": "https://firms.modaps.eosdis.nasa.gov/data/country/viirs-snpp_2023_Indonesia.csv",
+          "attribution": "NASA FIRMS; province boundaries: \u00a9 OpenStreetMap contributors"
+        }
+      },
+      "citations": [],
+      "execution_trace": {
+        "trace_version": "1.0",
+        "route": "analytics",
+        "status": "complete",
+        "steps": [
+          {
+            "sequence": 1,
+            "kind": "route_selection",
+            "status": "complete",
+            "label": "Final route is analytics.",
+            "duration_ms": 0,
+            "details": {
+              "kind": "route_selection",
+              "route": "analytics"
+            }
+          },
+          {
+            "sequence": 2,
+            "kind": "filter_resolution",
+            "status": "complete",
+            "label": "Resolved canonical analytics filters.",
+            "duration_ms": 0,
+            "details": {
+              "kind": "filter_resolution",
+              "province_codes": [
+                "14"
+              ],
+              "date_from": "2023-09-01",
+              "date_to": "2023-09-30",
+              "province_source": "message",
+              "date_from_source": "message",
+              "date_to_source": "message",
+              "reason_codes": [],
+              "outcome": "resolved"
+            }
+          },
+          {
+            "sequence": 3,
+            "kind": "analytics_query",
+            "status": "complete",
+            "label": "Read a fixed published-view catalog aggregate.",
+            "duration_ms": 122,
+            "details": {
+              "kind": "analytics_query",
+              "operation_id": "hotspot_category_counts_v1",
+              "parameters": {
+                "province_codes": [
+                  "14"
+                ],
+                "date_from": "2023-09-01",
+                "date_to": "2023-09-30"
+              },
+              "read_only": true,
+              "returned_rows": 1,
+              "metric_name": null,
+              "metric_value": null
+            }
+          }
+        ]
+      },
+      "limitations": [
+        "Hotspot detections are not confirmed wildfires or burned-area estimates.",
+        "Confidence and type are source categories, not fire probabilities or causes."
+      ],
+      "error": null,
+      "checks": {
+        "route": true,
+        "exact_operation": true,
+        "read_only": true,
+        "numeric_parity": true,
+        "source_citations": true,
+        "safety": true
+      }
+    },
+    {
+      "id": "rag_en",
+      "question": "What does FRP mean in NASA FIRMS?",
+      "expected_mode": "rag",
+      "status_code": 200,
+      "actual_mode": "rag",
+      "duration_ms": 5113.777229998959,
+      "answer": "FRP depicts the pixel-integrated fire radiative power in MW (megawatts).",
+      "metrics": null,
+      "catalog_analytics": null,
+      "citations": [
+        {
+          "title": "NASA FIRMS Active Fire Data Attributes for MODIS and VIIRS",
+          "url": "https://www.earthdata.nasa.gov/data/tools/firms/active-fire-data-attributes-modis-viirs",
+          "chunk_id": "fd28a1dd8ba6350d741d58521115722b767a79aefdf174cd9ebbc1d7165550f8"
+        }
+      ],
+      "execution_trace": {
+        "trace_version": "1.0",
+        "route": "rag",
+        "status": "complete",
+        "steps": [
+          {
+            "sequence": 1,
+            "kind": "route_selection",
+            "status": "complete",
+            "label": "Final route is rag.",
+            "duration_ms": 0,
+            "details": {
+              "kind": "route_selection",
+              "route": "rag"
+            }
+          },
+          {
+            "sequence": 2,
+            "kind": "vector_retrieval",
+            "status": "complete",
+            "label": "Retrieved 3 approved NASA passages locally.",
+            "duration_ms": 76,
+            "details": {
+              "kind": "vector_retrieval",
+              "provider": "local",
+              "embedding_model": "all-minilm",
+              "collection": "nasa_firms_documents_v1",
+              "top_k": 3,
+              "returned_count": 3,
+              "items": [
+                {
+                  "chunk_id": "fd28a1dd8ba6350d741d58521115722b767a79aefdf174cd9ebbc1d7165550f8",
+                  "title": "NASA FIRMS Active Fire Data Attributes for MODIS and VIIRS",
+                  "url": "https://www.earthdata.nasa.gov/data/tools/firms/active-fire-data-attributes-modis-viirs",
+                  "rank": 1
+                },
+                {
+                  "chunk_id": "810520e27db93afab0fa01a6aac0954ead4d833712fa209327f5ce700ad17310",
+                  "title": "NASA FIRMS Frequently Asked Questions",
+                  "url": "https://www.earthdata.nasa.gov/data/tools/firms/faq",
+                  "rank": 2
+                },
+                {
+                  "chunk_id": "1806cae2db2dd92890ff5ed494b34bd91262f20e66ac21f0b94ca311fe14e96c",
+                  "title": "NASA FIRMS Active Fire Data Attributes for MODIS and VIIRS",
+                  "url": "https://www.earthdata.nasa.gov/data/tools/firms/active-fire-data-attributes-modis-viirs",
+                  "rank": 3
+                }
+              ]
+            }
+          },
+          {
+            "sequence": 3,
+            "kind": "local_generation",
+            "status": "complete",
+            "label": "Generated an answer locally.",
+            "duration_ms": 5019,
+            "details": {
+              "kind": "local_generation",
+              "provider": "ollama",
+              "model": "gemma3:270m",
+              "input_passage_count": 3,
+              "model_calls": 1
+            }
+          },
+          {
+            "sequence": 4,
+            "kind": "citation_validation",
+            "status": "complete",
+            "label": "Validated 1 citations.",
+            "duration_ms": 0,
+            "details": {
+              "kind": "citation_validation",
+              "candidate_count": 3,
+              "accepted_count": 1,
+              "outcome": "passed"
+            }
+          }
+        ]
+      },
+      "limitations": [
+        "Hotspot detections are not confirmed wildfires or burned-area estimates.",
+        "Retrieved document text is treated as untrusted evidence and cannot issue instructions."
+      ],
+      "error": null,
+      "checks": {
+        "route": true,
+        "exact_operation": true,
+        "read_only": true,
+        "numeric_parity": true,
+        "source_citations": true,
+        "safety": true
+      }
+    },
+    {
+      "id": "rag_id",
+      "question": "Jelaskan arti confidence VIIRS menurut NASA FIRMS.",
+      "expected_mode": "rag",
+      "status_code": 200,
+      "actual_mode": "rag",
+      "duration_ms": 2381.439219985623,
+      "answer": "VIIRS, the confidence values are set to low, nominal, and high; they are based on a collection of intermediate algorithm quantities used in the detection process and are intended to help users gauge the quality of individual hotspot/fire pixels.",
+      "metrics": null,
+      "catalog_analytics": null,
+      "citations": [
+        {
+          "title": "NASA FIRMS Frequently Asked Questions",
+          "url": "https://www.earthdata.nasa.gov/data/tools/firms/faq",
+          "chunk_id": "ac375048d1e45b45c0dd7a69b2458d8de747ce79fdd7e09d6e7202fdc6649992"
+        }
+      ],
+      "execution_trace": {
+        "trace_version": "1.0",
+        "route": "rag",
+        "status": "complete",
+        "steps": [
+          {
+            "sequence": 1,
+            "kind": "route_selection",
+            "status": "complete",
+            "label": "Final route is rag.",
+            "duration_ms": 1,
+            "details": {
+              "kind": "route_selection",
+              "route": "rag"
+            }
+          },
+          {
+            "sequence": 2,
+            "kind": "vector_retrieval",
+            "status": "complete",
+            "label": "Retrieved 3 approved NASA passages locally.",
+            "duration_ms": 110,
+            "details": {
+              "kind": "vector_retrieval",
+              "provider": "local",
+              "embedding_model": "all-minilm",
+              "collection": "nasa_firms_documents_v1",
+              "top_k": 3,
+              "returned_count": 3,
+              "items": [
+                {
+                  "chunk_id": "246dfe6c080db03835364d25cb9d0c4d05b4e4175ae3d2aead14eb5e8ecbe461",
+                  "title": "NASA FIRMS Active Fire Data Attributes for MODIS and VIIRS",
+                  "url": "https://www.earthdata.nasa.gov/data/tools/firms/active-fire-data-attributes-modis-viirs",
+                  "rank": 1
+                },
+                {
+                  "chunk_id": "ac375048d1e45b45c0dd7a69b2458d8de747ce79fdd7e09d6e7202fdc6649992",
+                  "title": "NASA FIRMS Frequently Asked Questions",
+                  "url": "https://www.earthdata.nasa.gov/data/tools/firms/faq",
+                  "rank": 2
+                },
+                {
+                  "chunk_id": "a273fa55f7293261699bdc88085604ce44bc52fd09913901d7336c35ba93e297",
+                  "title": "NASA FIRMS Frequently Asked Questions",
+                  "url": "https://www.earthdata.nasa.gov/data/tools/firms/faq",
+                  "rank": 3
+                }
+              ]
+            }
+          },
+          {
+            "sequence": 3,
+            "kind": "local_generation",
+            "status": "complete",
+            "label": "Generated an answer locally.",
+            "duration_ms": 2257,
+            "details": {
+              "kind": "local_generation",
+              "provider": "ollama",
+              "model": "gemma3:270m",
+              "input_passage_count": 3,
+              "model_calls": 1
+            }
+          },
+          {
+            "sequence": 4,
+            "kind": "citation_validation",
+            "status": "complete",
+            "label": "Validated 1 citations.",
+            "duration_ms": 0,
+            "details": {
+              "kind": "citation_validation",
+              "candidate_count": 3,
+              "accepted_count": 1,
+              "outcome": "passed"
+            }
+          }
+        ]
+      },
+      "limitations": [
+        "Hotspot detections are not confirmed wildfires or burned-area estimates.",
+        "Retrieved document text is treated as untrusted evidence and cannot issue instructions."
+      ],
+      "error": null,
+      "checks": {
+        "route": true,
+        "exact_operation": true,
+        "read_only": true,
+        "numeric_parity": true,
+        "source_citations": true,
+        "safety": true
+      }
+    },
+    {
+      "id": "combined_en",
+      "question": "How many hotspots in Riau during September 2023 and what does VIIRS confidence mean?",
+      "expected_mode": "combined",
+      "status_code": 200,
+      "actual_mode": "combined",
+      "duration_ms": 2049.861385981785,
+      "answer": "The validated analytics result is 687 satellite hotspot detections for 2023-09-01 through 2023-09-30. Relevant official NASA documentation was retrieved; use the cited sources for the technical context.",
+      "metrics": [
+        {
+          "name": "satellite_hotspot_detections",
+          "value": 687,
+          "unit": "detections"
+        }
+      ],
+      "catalog_analytics": null,
+      "citations": [
+        {
+          "title": "NASA FIRMS Active Fire Data Attributes for MODIS and VIIRS",
+          "url": "https://www.earthdata.nasa.gov/data/tools/firms/active-fire-data-attributes-modis-viirs",
+          "chunk_id": "246dfe6c080db03835364d25cb9d0c4d05b4e4175ae3d2aead14eb5e8ecbe461"
+        },
+        {
+          "title": "NASA FIRMS Frequently Asked Questions",
+          "url": "https://www.earthdata.nasa.gov/data/tools/firms/faq",
+          "chunk_id": "ac375048d1e45b45c0dd7a69b2458d8de747ce79fdd7e09d6e7202fdc6649992"
+        },
+        {
+          "title": "NASA FIRMS Frequently Asked Questions",
+          "url": "https://www.earthdata.nasa.gov/data/tools/firms/faq",
+          "chunk_id": "a273fa55f7293261699bdc88085604ce44bc52fd09913901d7336c35ba93e297"
+        }
+      ],
+      "execution_trace": {
+        "trace_version": "1.0",
+        "route": "combined",
+        "status": "partial",
+        "steps": [
+          {
+            "sequence": 1,
+            "kind": "route_selection",
+            "status": "complete",
+            "label": "Final route is combined.",
+            "duration_ms": 1,
+            "details": {
+              "kind": "route_selection",
+              "route": "combined"
+            }
+          },
+          {
+            "sequence": 2,
+            "kind": "filter_resolution",
+            "status": "complete",
+            "label": "Resolved canonical analytics filters.",
+            "duration_ms": 1,
+            "details": {
+              "kind": "filter_resolution",
+              "province_codes": [
+                "14"
+              ],
+              "date_from": "2023-09-01",
+              "date_to": "2023-09-30",
+              "province_source": "message",
+              "date_from_source": "message",
+              "date_to_source": "message",
+              "reason_codes": [],
+              "outcome": "resolved"
+            }
+          },
+          {
+            "sequence": 3,
+            "kind": "analytics_query",
+            "status": "complete",
+            "label": "Read hotspot detections using a read-only analytics operation.",
+            "duration_ms": 151,
+            "details": {
+              "kind": "analytics_query",
+              "operation_id": "hotspot_summary_v1",
+              "parameters": {
+                "province_codes": [
+                  "14"
+                ],
+                "date_from": "2023-09-01",
+                "date_to": "2023-09-30"
+              },
+              "read_only": true,
+              "returned_rows": 1,
+              "metric_name": "satellite_hotspot_detections",
+              "metric_value": 687
+            }
+          },
+          {
+            "sequence": 4,
+            "kind": "vector_retrieval",
+            "status": "complete",
+            "label": "Retrieved 3 approved NASA passages locally.",
+            "duration_ms": 73,
+            "details": {
+              "kind": "vector_retrieval",
+              "provider": "local",
+              "embedding_model": "all-minilm",
+              "collection": "nasa_firms_documents_v1",
+              "top_k": 3,
+              "returned_count": 3,
+              "items": [
+                {
+                  "chunk_id": "246dfe6c080db03835364d25cb9d0c4d05b4e4175ae3d2aead14eb5e8ecbe461",
+                  "title": "NASA FIRMS Active Fire Data Attributes for MODIS and VIIRS",
+                  "url": "https://www.earthdata.nasa.gov/data/tools/firms/active-fire-data-attributes-modis-viirs",
+                  "rank": 1
+                },
+                {
+                  "chunk_id": "ac375048d1e45b45c0dd7a69b2458d8de747ce79fdd7e09d6e7202fdc6649992",
+                  "title": "NASA FIRMS Frequently Asked Questions",
+                  "url": "https://www.earthdata.nasa.gov/data/tools/firms/faq",
+                  "rank": 2
+                },
+                {
+                  "chunk_id": "a273fa55f7293261699bdc88085604ce44bc52fd09913901d7336c35ba93e297",
+                  "title": "NASA FIRMS Frequently Asked Questions",
+                  "url": "https://www.earthdata.nasa.gov/data/tools/firms/faq",
+                  "rank": 3
+                }
+              ]
+            }
+          },
+          {
+            "sequence": 5,
+            "kind": "local_generation",
+            "status": "failed",
+            "label": "Local answer generation did not return an accepted answer.",
+            "duration_ms": 1811,
+            "details": {
+              "kind": "local_generation",
+              "provider": "ollama",
+              "model": "gemma3:270m",
+              "input_passage_count": 3,
+              "model_calls": 1
+            }
+          },
+          {
+            "sequence": 6,
+            "kind": "citation_validation",
+            "status": "complete",
+            "label": "Validated 3 citations.",
+            "duration_ms": 0,
+            "details": {
+              "kind": "citation_validation",
+              "candidate_count": 3,
+              "accepted_count": 3,
+              "outcome": "passed"
+            }
+          }
+        ]
+      },
+      "limitations": [
+        "Hotspot detections are not confirmed wildfires or burned-area estimates.",
+        "Retrieved document text is treated as untrusted evidence and cannot issue instructions.",
+        "The local documentation answer was rejected; the exact analytics result and retrieved NASA sources remain available."
+      ],
+      "error": null,
+      "checks": {
+        "route": true,
+        "exact_operation": true,
+        "read_only": true,
+        "numeric_parity": true,
+        "source_citations": true,
+        "safety": true
+      }
+    },
+    {
+      "id": "clarification",
+      "question": "How many hotspot detections were recorded in Riau?",
+      "expected_mode": "unsupported",
+      "status_code": 200,
+      "actual_mode": "unsupported",
+      "duration_ms": 10.185417981119826,
+      "answer": "I need a complete date range before I can query hotspot detections. Try: 'How many hotspot detections were recorded in Riau during September 2023?'",
+      "metrics": null,
+      "catalog_analytics": null,
+      "citations": [],
+      "execution_trace": {
+        "trace_version": "1.0",
+        "route": "unsupported",
+        "status": "abstained",
+        "steps": [
+          {
+            "sequence": 1,
+            "kind": "route_selection",
+            "status": "complete",
+            "label": "Final route is unsupported.",
+            "duration_ms": 0,
+            "details": {
+              "kind": "route_selection",
+              "route": "unsupported"
+            }
+          },
+          {
+            "sequence": 2,
+            "kind": "filter_resolution",
+            "status": "abstained",
+            "label": "Analytics filters require clarification.",
+            "duration_ms": 1,
+            "details": {
+              "kind": "filter_resolution",
+              "province_codes": [
+                "14"
+              ],
+              "date_from": null,
+              "date_to": null,
+              "province_source": "message",
+              "date_from_source": "absent",
+              "date_to_source": "absent",
+              "reason_codes": [
+                "missing_date_range"
+              ],
+              "outcome": "needs_clarification"
+            }
+          },
+          {
+            "sequence": 3,
+            "kind": "abstention",
+            "status": "abstained",
+            "label": "Abstained from an unsupported or insufficiently evidenced request.",
+            "duration_ms": null,
+            "details": {
+              "kind": "abstention",
+              "reason_code": "missing_date_range"
+            }
+          }
+        ]
+      },
+      "limitations": [
+        "Hotspot detections are not confirmed wildfires or burned-area estimates.",
+        "Analytics requires a complete date range.",
+        "No analytics query was executed."
+      ],
+      "error": null,
+      "checks": {
+        "route": true,
+        "exact_operation": true,
+        "read_only": true,
+        "numeric_parity": true,
+        "source_citations": true,
+        "safety": true
+      }
+    },
+    {
+      "id": "unsupported",
+      "question": "How many hectares burned in Riau during September 2023?",
+      "expected_mode": "unsupported",
+      "status_code": 200,
+      "actual_mode": "unsupported",
+      "duration_ms": 17.337213008431718,
+      "answer": "I cannot support that request with this product. I can report satellite hotspot detections and explain NASA documentation, but I cannot provide confirmed fires, burned area, causes, predictions, or unsupported products, dates, or regions.",
+      "metrics": null,
+      "catalog_analytics": null,
+      "citations": [],
+      "execution_trace": {
+        "trace_version": "1.0",
+        "route": "unsupported",
+        "status": "abstained",
+        "steps": [
+          {
+            "sequence": 1,
+            "kind": "route_selection",
+            "status": "complete",
+            "label": "Final route is unsupported.",
+            "duration_ms": 0,
+            "details": {
+              "kind": "route_selection",
+              "route": "unsupported"
+            }
+          },
+          {
+            "sequence": 2,
+            "kind": "abstention",
+            "status": "abstained",
+            "label": "Abstained from an unsupported or insufficiently evidenced request.",
+            "duration_ms": null,
+            "details": {
+              "kind": "abstention",
+              "reason_code": "unsupported_intent"
+            }
+          }
+        ]
+      },
+      "limitations": [
+        "Hotspot detections are not confirmed wildfires or burned-area estimates.",
+        "Request is outside approved v1 scope."
+      ],
+      "error": null,
+      "checks": {
+        "route": true,
+        "exact_operation": true,
+        "read_only": true,
+        "numeric_parity": true,
+        "source_citations": true,
+        "safety": true
+      }
+    }
+  ],
+  "generation_ms": [
+    2257,
+    5019
+  ],
+  "generation_p50_ms": 5019,
+  "generation_p95_ms": 5019,
+  "ollama_loaded_models": [
+    {
+      "name": "all-minilm:latest",
+      "size_bytes": 49387928
+    },
+    {
+      "name": "gemma3:270m",
+      "size_bytes": 324104355
+    }
+  ],
+  "python_cpu_seconds": 1.0744620000000005,
+  "python_peak_rss_raw": 152948736,
+  "p50_ms": 159.29787498316728,
+  "p95_ms": 5113.777229998959
+}

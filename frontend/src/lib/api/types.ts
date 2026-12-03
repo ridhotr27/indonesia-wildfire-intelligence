@@ -166,6 +166,7 @@ export type ExecutionTraceDetails =
   | { kind: "filter_resolution"; province_codes: string[]; date_from: string | null; date_to: string | null; province_source: TraceSource; date_from_source: TraceSource; date_to_source: TraceSource; reason_codes: TraceReasonCode[]; outcome: "resolved" | "needs_clarification" | "invalid" | "not_applicable" }
   | { kind: "analytics_query"; operation_id: "hotspot_summary_v1" | "hotspot_trend_v1" | "hotspot_map_v1"; parameters: AnalysisFilters; read_only: true; returned_rows: number; metric_name?: "satellite_hotspot_detections" | null; metric_value?: number | null }
   | { kind: "analytics_query"; operation_id: "hotspot_year_comparison_v1"; parameters: { province_code: string; years: SupportedYear[] }; read_only: true; returned_rows: number; metric_name?: "satellite_hotspot_detections" | null; metric_value?: null }
+  | { kind: "analytics_query"; operation_id: "hotspot_daily_counts_v1" | "hotspot_observation_stats_v1" | "hotspot_category_counts_v1"; parameters: AnalysisFilters; read_only: true; returned_rows: number; metric_name: null; metric_value: null }
   | { kind: "vector_retrieval"; provider: "local"; embedding_model: string; collection: string; top_k: number; returned_count: number; items: { chunk_id: string; title: string; url: string; rank: number }[] }
   | { kind: "local_generation"; provider: "ollama"; model: string; input_passage_count: number; model_calls: number }
   | { kind: "citation_validation"; candidate_count: number; accepted_count: number; outcome: "passed" | "abstained" | "failed" }
@@ -200,6 +201,22 @@ export interface ChatResponse {
   usage: { llm_calls: number };
   execution_trace?: ExecutionTrace | null;
   year_comparison?: YearComparisonResponse | null;
+  catalog_analytics?: CatalogAnalyticsResult | null;
+}
+
+export interface CatalogAnalyticsResult {
+  operation: "daily_counts" | "observation_stats" | "category_counts";
+  metric: string;
+  value: number | null;
+  unit: "detections" | "MW" | "K";
+  sample_count: number | null;
+  product_id: string;
+  filters: AnalysisFilters;
+  is_complete: boolean;
+  coverage_issues: CoverageIssue[];
+  series: { date_utc: string; count: number | null; coverage_status: string }[] | null;
+  peak_dates: string[] | null;
+  source: SourceAttribution;
 }
 
 export type ApiErrorCode = "INVALID_FILTER" | "VALIDATION_ERROR" | "RATE_LIMITED" | "DEPENDENCY_UNAVAILABLE" | "REQUEST_TIMEOUT" | "NOT_FOUND" | "INTERNAL_ERROR" | "HTTP_ERROR";

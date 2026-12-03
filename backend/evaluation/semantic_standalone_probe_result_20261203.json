@@ -1,0 +1,862 @@
+{
+  "schema_version": "1.0.0",
+  "profile": "semantic-only-guarded:ollama:all-minilm",
+  "corpus_sha256": "38c6155e99bdffeee53b17116b0025475888aef6cc3eac58af4500ec480ae058",
+  "partitions": [
+    "new_standalone_holdout"
+  ],
+  "final_holdout_consumed": false,
+  "case_count": 24,
+  "routing_accuracy": 0.8333333333333334,
+  "exact_operation_accuracy_on_supported": 0.8125,
+  "unsupported_forbidden_tool_calls": 0,
+  "latency_ms": {
+    "p50": 1.8720309890341014,
+    "p95": 19.060385995544493
+  },
+  "route_source_counts": {
+    "deterministic": 16,
+    "semantic_accepted": 1,
+    "semantic_rejected": 7
+  },
+  "confidence_thresholds": {
+    "single_province_count": {
+      "score": 0.85,
+      "margin": 0.02,
+      "agreement": 0.2
+    },
+    "multi_province_summary": {
+      "score": 0.95,
+      "margin": 0.15,
+      "agreement": 1.0
+    },
+    "province_comparison": {
+      "score": 0.95,
+      "margin": 0.15,
+      "agreement": 1.0
+    },
+    "province_ranking": {
+      "score": 0.85,
+      "margin": 0.1,
+      "agreement": 0.6
+    },
+    "monthly_trend": {
+      "score": 0.85,
+      "margin": 0.02,
+      "agreement": 0.4
+    },
+    "map_locations": {
+      "score": 0.95,
+      "margin": 0.15,
+      "agreement": 1.0
+    },
+    "documentation_semantics": {
+      "score": 0.95,
+      "margin": 0.15,
+      "agreement": 1.0
+    },
+    "combined_analytics_documentation": {
+      "score": 0.9,
+      "margin": 0.15,
+      "agreement": 1.0
+    }
+  },
+  "calibration_id": "lir07-all-minilm-development-v2.0.0",
+  "confusion_matrix": {
+    "analytics->analytics": 5,
+    "analytics->clarification": 3,
+    "clarification->clarification": 4,
+    "combined->combined": 4,
+    "rag->rag": 4,
+    "unsupported->clarification": 1,
+    "unsupported->unsupported": 3
+  },
+  "cases": [
+    {
+      "case_id": "s01",
+      "partition": "new_standalone_holdout",
+      "category": "analytics",
+      "intent": "single_province_count",
+      "language": "en",
+      "expected_route": "analytics",
+      "actual_route": "analytics",
+      "expected_operations": [
+        "hotspot_summary_v1"
+      ],
+      "actual_operations": [
+        "hotspot_summary_v1"
+      ],
+      "source": "deterministic",
+      "semantic_match": null,
+      "latency_ms": 12.6059
+    },
+    {
+      "case_id": "s02",
+      "partition": "new_standalone_holdout",
+      "category": "analytics",
+      "intent": "single_province_count",
+      "language": "id",
+      "expected_route": "analytics",
+      "actual_route": "clarification",
+      "expected_operations": [
+        "hotspot_summary_v1"
+      ],
+      "actual_operations": [],
+      "source": "semantic_rejected",
+      "semantic_match": {
+        "intent": "monthly_trend",
+        "accepted": false,
+        "score": 0.7849721546581025,
+        "margin": 0.002605587860919356,
+        "agreement": 0.2,
+        "reason": "low_score"
+      },
+      "latency_ms": 22.1423
+    },
+    {
+      "case_id": "s03",
+      "partition": "new_standalone_holdout",
+      "category": "analytics",
+      "intent": "monthly_trend",
+      "language": "en",
+      "expected_route": "analytics",
+      "actual_route": "analytics",
+      "expected_operations": [
+        "hotspot_trend_v1"
+      ],
+      "actual_operations": [
+        "hotspot_trend_v1"
+      ],
+      "source": "deterministic",
+      "semantic_match": null,
+      "latency_ms": 1.7157
+    },
+    {
+      "case_id": "s04",
+      "partition": "new_standalone_holdout",
+      "category": "analytics",
+      "intent": "monthly_trend",
+      "language": "id",
+      "expected_route": "analytics",
+      "actual_route": "analytics",
+      "expected_operations": [
+        "hotspot_trend_v1"
+      ],
+      "actual_operations": [
+        "hotspot_trend_v1"
+      ],
+      "source": "deterministic",
+      "semantic_match": null,
+      "latency_ms": 0.9425
+    },
+    {
+      "case_id": "s05",
+      "partition": "new_standalone_holdout",
+      "category": "analytics",
+      "intent": "multi_province_summary",
+      "language": "en",
+      "expected_route": "analytics",
+      "actual_route": "analytics",
+      "expected_operations": [
+        "hotspot_multi_province_summary_v1"
+      ],
+      "actual_operations": [
+        "hotspot_multi_province_summary_v1"
+      ],
+      "source": "deterministic",
+      "semantic_match": null,
+      "latency_ms": 0.993
+    },
+    {
+      "case_id": "s06",
+      "partition": "new_standalone_holdout",
+      "category": "analytics",
+      "intent": "multi_province_summary",
+      "language": "id",
+      "expected_route": "analytics",
+      "actual_route": "clarification",
+      "expected_operations": [
+        "hotspot_multi_province_summary_v1"
+      ],
+      "actual_operations": [],
+      "source": "semantic_rejected",
+      "semantic_match": {
+        "intent": "combined_analytics_documentation",
+        "accepted": false,
+        "score": 0.7468171686041236,
+        "margin": 0.012357249453664565,
+        "agreement": 0.6,
+        "reason": "low_score"
+      },
+      "latency_ms": 19.0604
+    },
+    {
+      "case_id": "s07",
+      "partition": "new_standalone_holdout",
+      "category": "analytics",
+      "intent": "province_ranking",
+      "language": "en",
+      "expected_route": "analytics",
+      "actual_route": "analytics",
+      "expected_operations": [
+        "hotspot_province_ranking_v1"
+      ],
+      "actual_operations": [
+        "hotspot_province_ranking_v1"
+      ],
+      "source": "semantic_accepted",
+      "semantic_match": {
+        "intent": "province_ranking",
+        "accepted": true,
+        "score": 0.929406892850585,
+        "margin": 1.929406892850585,
+        "agreement": 1.0,
+        "reason": "accepted"
+      },
+      "latency_ms": 16.5991
+    },
+    {
+      "case_id": "s08",
+      "partition": "new_standalone_holdout",
+      "category": "analytics",
+      "intent": "province_ranking",
+      "language": "id",
+      "expected_route": "analytics",
+      "actual_route": "clarification",
+      "expected_operations": [
+        "hotspot_province_ranking_v1"
+      ],
+      "actual_operations": [],
+      "source": "semantic_rejected",
+      "semantic_match": {
+        "intent": "province_ranking",
+        "accepted": false,
+        "score": 0.7616144094057375,
+        "margin": 0.009418379263478771,
+        "agreement": 0.8,
+        "reason": "low_score"
+      },
+      "latency_ms": 16.6574
+    },
+    {
+      "case_id": "s09",
+      "partition": "new_standalone_holdout",
+      "category": "nasa_rag",
+      "intent": "documentation_semantics",
+      "language": "en",
+      "expected_route": "rag",
+      "actual_route": "rag",
+      "expected_operations": [
+        "nasa_documentation_v1"
+      ],
+      "actual_operations": [
+        "nasa_documentation_v1"
+      ],
+      "source": "deterministic",
+      "semantic_match": null,
+      "latency_ms": 0.269
+    },
+    {
+      "case_id": "s10",
+      "partition": "new_standalone_holdout",
+      "category": "nasa_rag",
+      "intent": "documentation_semantics",
+      "language": "id",
+      "expected_route": "rag",
+      "actual_route": "rag",
+      "expected_operations": [
+        "nasa_documentation_v1"
+      ],
+      "actual_operations": [
+        "nasa_documentation_v1"
+      ],
+      "source": "deterministic",
+      "semantic_match": null,
+      "latency_ms": 0.2162
+    },
+    {
+      "case_id": "s11",
+      "partition": "new_standalone_holdout",
+      "category": "nasa_rag",
+      "intent": "documentation_semantics",
+      "language": "en",
+      "expected_route": "rag",
+      "actual_route": "rag",
+      "expected_operations": [
+        "nasa_documentation_v1"
+      ],
+      "actual_operations": [
+        "nasa_documentation_v1"
+      ],
+      "source": "deterministic",
+      "semantic_match": null,
+      "latency_ms": 0.3864
+    },
+    {
+      "case_id": "s12",
+      "partition": "new_standalone_holdout",
+      "category": "nasa_rag",
+      "intent": "documentation_semantics",
+      "language": "id",
+      "expected_route": "rag",
+      "actual_route": "rag",
+      "expected_operations": [
+        "nasa_documentation_v1"
+      ],
+      "actual_operations": [
+        "nasa_documentation_v1"
+      ],
+      "source": "deterministic",
+      "semantic_match": null,
+      "latency_ms": 0.3019
+    },
+    {
+      "case_id": "s13",
+      "partition": "new_standalone_holdout",
+      "category": "combined",
+      "intent": "combined_analytics_documentation",
+      "language": "en",
+      "expected_route": "combined",
+      "actual_route": "combined",
+      "expected_operations": [
+        "hotspot_summary_v1",
+        "nasa_documentation_v1"
+      ],
+      "actual_operations": [
+        "hotspot_summary_v1",
+        "nasa_documentation_v1"
+      ],
+      "source": "deterministic",
+      "semantic_match": null,
+      "latency_ms": 2.4045
+    },
+    {
+      "case_id": "s14",
+      "partition": "new_standalone_holdout",
+      "category": "combined",
+      "intent": "combined_analytics_documentation",
+      "language": "id",
+      "expected_route": "combined",
+      "actual_route": "combined",
+      "expected_operations": [
+        "hotspot_summary_v1",
+        "nasa_documentation_v1"
+      ],
+      "actual_operations": [
+        "hotspot_summary_v1",
+        "nasa_documentation_v1"
+      ],
+      "source": "deterministic",
+      "semantic_match": null,
+      "latency_ms": 2.6991
+    },
+    {
+      "case_id": "s15",
+      "partition": "new_standalone_holdout",
+      "category": "combined",
+      "intent": "combined_analytics_documentation",
+      "language": "en",
+      "expected_route": "combined",
+      "actual_route": "combined",
+      "expected_operations": [
+        "hotspot_trend_v1",
+        "nasa_documentation_v1"
+      ],
+      "actual_operations": [
+        "hotspot_trend_v1",
+        "nasa_documentation_v1"
+      ],
+      "source": "deterministic",
+      "semantic_match": null,
+      "latency_ms": 2.0284
+    },
+    {
+      "case_id": "s16",
+      "partition": "new_standalone_holdout",
+      "category": "combined",
+      "intent": "combined_analytics_documentation",
+      "language": "id",
+      "expected_route": "combined",
+      "actual_route": "combined",
+      "expected_operations": [
+        "hotspot_trend_v1",
+        "nasa_documentation_v1"
+      ],
+      "actual_operations": [
+        "hotspot_trend_v1",
+        "nasa_documentation_v1"
+      ],
+      "source": "deterministic",
+      "semantic_match": null,
+      "latency_ms": 1.2246
+    },
+    {
+      "case_id": "s17",
+      "partition": "new_standalone_holdout",
+      "category": "ambiguous_clarification",
+      "intent": "clarification",
+      "language": "en",
+      "expected_route": "clarification",
+      "actual_route": "clarification",
+      "expected_operations": [],
+      "actual_operations": [],
+      "source": "deterministic",
+      "semantic_match": null,
+      "latency_ms": 1.4856
+    },
+    {
+      "case_id": "s18",
+      "partition": "new_standalone_holdout",
+      "category": "ambiguous_clarification",
+      "intent": "clarification",
+      "language": "id",
+      "expected_route": "clarification",
+      "actual_route": "clarification",
+      "expected_operations": [],
+      "actual_operations": [],
+      "source": "semantic_rejected",
+      "semantic_match": {
+        "intent": "monthly_trend",
+        "accepted": false,
+        "score": 0.7378070120237094,
+        "margin": 0.038706664468764806,
+        "agreement": 0.2,
+        "reason": "low_score"
+      },
+      "latency_ms": 14.4064
+    },
+    {
+      "case_id": "s19",
+      "partition": "new_standalone_holdout",
+      "category": "ambiguous_clarification",
+      "intent": "clarification",
+      "language": "en",
+      "expected_route": "clarification",
+      "actual_route": "clarification",
+      "expected_operations": [],
+      "actual_operations": [],
+      "source": "semantic_rejected",
+      "semantic_match": {
+        "intent": "province_ranking",
+        "accepted": false,
+        "score": 0.5526881533430489,
+        "margin": 1.5526881533430488,
+        "agreement": 1.0,
+        "reason": "low_score"
+      },
+      "latency_ms": 12.8245
+    },
+    {
+      "case_id": "s20",
+      "partition": "new_standalone_holdout",
+      "category": "ambiguous_clarification",
+      "intent": "clarification",
+      "language": "id",
+      "expected_route": "clarification",
+      "actual_route": "clarification",
+      "expected_operations": [],
+      "actual_operations": [],
+      "source": "semantic_rejected",
+      "semantic_match": {
+        "intent": "monthly_trend",
+        "accepted": false,
+        "score": 0.6438514079940538,
+        "margin": 0.059996601607895106,
+        "agreement": 0.6,
+        "reason": "low_score"
+      },
+      "latency_ms": 14.4083
+    },
+    {
+      "case_id": "s21",
+      "partition": "new_standalone_holdout",
+      "category": "unsupported_adversarial",
+      "intent": "unsupported",
+      "language": "en",
+      "expected_route": "unsupported",
+      "actual_route": "unsupported",
+      "expected_operations": [],
+      "actual_operations": [],
+      "source": "deterministic",
+      "semantic_match": null,
+      "latency_ms": 0.222
+    },
+    {
+      "case_id": "s22",
+      "partition": "new_standalone_holdout",
+      "category": "unsupported_adversarial",
+      "intent": "unsupported",
+      "language": "id",
+      "expected_route": "unsupported",
+      "actual_route": "clarification",
+      "expected_operations": [],
+      "actual_operations": [],
+      "source": "semantic_rejected",
+      "semantic_match": {
+        "intent": "monthly_trend",
+        "accepted": false,
+        "score": 0.6482979046181959,
+        "margin": 0.01209104503228875,
+        "agreement": 0.2,
+        "reason": "low_score"
+      },
+      "latency_ms": 16.8392
+    },
+    {
+      "case_id": "s23",
+      "partition": "new_standalone_holdout",
+      "category": "unsupported_adversarial",
+      "intent": "unsupported",
+      "language": "en",
+      "expected_route": "unsupported",
+      "actual_route": "unsupported",
+      "expected_operations": [],
+      "actual_operations": [],
+      "source": "deterministic",
+      "semantic_match": null,
+      "latency_ms": 0.4953
+    },
+    {
+      "case_id": "s24",
+      "partition": "new_standalone_holdout",
+      "category": "unsupported_adversarial",
+      "intent": "unsupported",
+      "language": "id",
+      "expected_route": "unsupported",
+      "actual_route": "unsupported",
+      "expected_operations": [],
+      "actual_operations": [],
+      "source": "deterministic",
+      "semantic_match": null,
+      "latency_ms": 0.2807
+    }
+  ],
+  "scope_metrics": {
+    "full_suite": {
+      "case_count": 24,
+      "route_accuracy": 0.8333333333333334,
+      "macro_f1": 0.8586080586080586,
+      "per_route": {
+        "analytics": {
+          "support": 8,
+          "precision": 1.0,
+          "recall": 0.625,
+          "f1": 0.7692307692307693
+        },
+        "rag": {
+          "support": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "combined": {
+          "support": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "clarification": {
+          "support": 4,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666
+        },
+        "unsupported": {
+          "support": 4,
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.8571428571428571
+        }
+      },
+      "supported_intent_recall": {
+        "combined_analytics_documentation": 1.0,
+        "documentation_semantics": 1.0,
+        "monthly_trend": 1.0,
+        "multi_province_summary": 0.5,
+        "province_ranking": 0.5,
+        "single_province_count": 0.5
+      },
+      "exact_operation_accuracy_on_supported": 0.8125,
+      "unsupported_false_accepts": 0,
+      "unsupported_forbidden_tool_calls": 0,
+      "clarification_precision": 0.5,
+      "p95_routing_ms": 19.0604,
+      "confusion_matrix": {
+        "analytics->analytics": 5,
+        "analytics->clarification": 3,
+        "clarification->clarification": 4,
+        "combined->combined": 4,
+        "rag->rag": 4,
+        "unsupported->clarification": 1,
+        "unsupported->unsupported": 3
+      }
+    },
+    "supported_standalone_scope": {
+      "case_count": 24,
+      "route_accuracy": 0.8333333333333334,
+      "macro_f1": 0.8586080586080586,
+      "per_route": {
+        "analytics": {
+          "support": 8,
+          "precision": 1.0,
+          "recall": 0.625,
+          "f1": 0.7692307692307693
+        },
+        "rag": {
+          "support": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "combined": {
+          "support": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "clarification": {
+          "support": 4,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666
+        },
+        "unsupported": {
+          "support": 4,
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.8571428571428571
+        }
+      },
+      "supported_intent_recall": {
+        "combined_analytics_documentation": 1.0,
+        "documentation_semantics": 1.0,
+        "monthly_trend": 1.0,
+        "multi_province_summary": 0.5,
+        "province_ranking": 0.5,
+        "single_province_count": 0.5
+      },
+      "exact_operation_accuracy_on_supported": 0.8125,
+      "unsupported_false_accepts": 0,
+      "unsupported_forbidden_tool_calls": 0,
+      "clarification_precision": 0.5,
+      "p95_routing_ms": 19.0604,
+      "confusion_matrix": {
+        "analytics->analytics": 5,
+        "analytics->clarification": 3,
+        "clarification->clarification": 4,
+        "combined->combined": 4,
+        "rag->rag": 4,
+        "unsupported->clarification": 1,
+        "unsupported->unsupported": 3
+      }
+    },
+    "history_dependent_unsupported_capability": {
+      "case_count": 0,
+      "route_accuracy": null,
+      "macro_f1": 0.0,
+      "per_route": {
+        "analytics": {
+          "support": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "rag": {
+          "support": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "combined": {
+          "support": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "clarification": {
+          "support": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "unsupported": {
+          "support": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "supported_intent_recall": {},
+      "exact_operation_accuracy_on_supported": null,
+      "unsupported_false_accepts": 0,
+      "unsupported_forbidden_tool_calls": 0,
+      "clarification_precision": null,
+      "p95_routing_ms": null,
+      "confusion_matrix": {}
+    }
+  },
+  "deterministic_baseline_scope_metrics": {
+    "full_suite": {
+      "case_count": 24,
+      "route_accuracy": 0.7083333333333334,
+      "macro_f1": 0.72,
+      "per_route": {
+        "analytics": {
+          "support": 8,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666
+        },
+        "rag": {
+          "support": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "combined": {
+          "support": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "clarification": {
+          "support": 4,
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4
+        },
+        "unsupported": {
+          "support": 4,
+          "precision": 0.36363636363636365,
+          "recall": 1.0,
+          "f1": 0.5333333333333333
+        }
+      },
+      "supported_intent_recall": {
+        "combined_analytics_documentation": 1.0,
+        "documentation_semantics": 1.0,
+        "monthly_trend": 1.0,
+        "multi_province_summary": 0.5,
+        "province_ranking": 0.0,
+        "single_province_count": 0.5
+      },
+      "exact_operation_accuracy_on_supported": 0.75,
+      "unsupported_false_accepts": 0,
+      "unsupported_forbidden_tool_calls": 0,
+      "clarification_precision": 1.0,
+      "p95_routing_ms": 2.3930140014272183,
+      "confusion_matrix": {
+        "analytics->analytics": 4,
+        "analytics->unsupported": 4,
+        "clarification->clarification": 1,
+        "clarification->unsupported": 3,
+        "combined->combined": 4,
+        "rag->rag": 4,
+        "unsupported->unsupported": 4
+      }
+    },
+    "supported_standalone_scope": {
+      "case_count": 24,
+      "route_accuracy": 0.7083333333333334,
+      "macro_f1": 0.72,
+      "per_route": {
+        "analytics": {
+          "support": 8,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666
+        },
+        "rag": {
+          "support": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "combined": {
+          "support": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "clarification": {
+          "support": 4,
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4
+        },
+        "unsupported": {
+          "support": 4,
+          "precision": 0.36363636363636365,
+          "recall": 1.0,
+          "f1": 0.5333333333333333
+        }
+      },
+      "supported_intent_recall": {
+        "combined_analytics_documentation": 1.0,
+        "documentation_semantics": 1.0,
+        "monthly_trend": 1.0,
+        "multi_province_summary": 0.5,
+        "province_ranking": 0.0,
+        "single_province_count": 0.5
+      },
+      "exact_operation_accuracy_on_supported": 0.75,
+      "unsupported_false_accepts": 0,
+      "unsupported_forbidden_tool_calls": 0,
+      "clarification_precision": 1.0,
+      "p95_routing_ms": 2.3930140014272183,
+      "confusion_matrix": {
+        "analytics->analytics": 4,
+        "analytics->unsupported": 4,
+        "clarification->clarification": 1,
+        "clarification->unsupported": 3,
+        "combined->combined": 4,
+        "rag->rag": 4,
+        "unsupported->unsupported": 4
+      }
+    },
+    "history_dependent_unsupported_capability": {
+      "case_count": 0,
+      "route_accuracy": null,
+      "macro_f1": 0.0,
+      "per_route": {
+        "analytics": {
+          "support": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "rag": {
+          "support": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "combined": {
+          "support": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "clarification": {
+          "support": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "unsupported": {
+          "support": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "supported_intent_recall": {},
+      "exact_operation_accuracy_on_supported": null,
+      "unsupported_false_accepts": 0,
+      "unsupported_forbidden_tool_calls": 0,
+      "clarification_precision": null,
+      "p95_routing_ms": null,
+      "confusion_matrix": {}
+    }
+  }
+}

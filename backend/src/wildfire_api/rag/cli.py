@@ -16,7 +16,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--location", default=":memory:")
     parser.add_argument("--collection", default="nasa_firms_documents_v1")
     parser.add_argument("--query", action="append", default=[])
-    parser.add_argument("--embedding-provider", choices=("hashing", "ollama"), default="hashing")
+    parser.add_argument("--embedding-provider", choices=("hashing", "ollama"), default="ollama")
     parser.add_argument("--embedding-model", default="all-minilm")
     parser.add_argument("--ollama-url", default="http://127.0.0.1:11434")
     parser.add_argument(
@@ -27,12 +27,12 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--chunking-profile",
         choices=("recursive-character-1400-200-v1", "structure-title-1400-200-v1"),
-        default="recursive-character-1400-200-v1",
+        default="structure-title-1400-200-v1",
     )
     parser.add_argument(
         "--retrieval-profile",
         choices=("dense", "dense_guarded", "hybrid_rrf"),
-        default="dense_guarded",
+        default="hybrid_rrf",
     )
     return parser.parse_args(argv)
 

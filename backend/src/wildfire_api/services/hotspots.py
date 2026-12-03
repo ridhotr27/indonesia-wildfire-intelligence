@@ -16,6 +16,12 @@ from wildfire_api.contracts.api_v1_2_proposal import (
 )
 from wildfire_api.core.errors import invalid_filter
 from wildfire_api.repositories.hotspots import CoverageRecord, HotspotRepository, RepositoryMetadata
+from wildfire_api.schemas.catalog import (
+    CatalogAnalyticsResult,
+    CatalogMetric,
+    CatalogOperation,
+    DailyCatalogPoint,
+)
 from wildfire_api.schemas.common import CoverageIssue, Filters, SourceInfo
 from wildfire_api.schemas.hotspots import (
     GeoJsonFeature,
@@ -46,6 +52,119 @@ class HotspotService:
         self._repository = repository
         self._max_date_range_days = max_date_range_days
         self._max_features = max_features
+
+    async def catalog_analytics(
+        self,
+        *,
+        operation: CatalogOperation,
+        metric: CatalogMetric,
+        product_id: str,
+        province_codes: tuple[str, ...],
+        date_from: date,
+        date_to: date,
+    ) -> CatalogAnalyticsResult:
+        metadata = await self._validate_scope(product_id, province_codes, date_from, date_to)
+        coverage = await self._repository.coverage(
+            product_id=product_id, date_from=date_from, date_to=date_to
+        )
+        completed = self._complete_coverage(coverage, date_from, date_to)
+        issues = self._coverage_issues(list(completed.values()))
+        available = any(self._is_available(row) for row in completed.values())
+        scope_mode = "province_set" if province_codes else "country"
+        parameters = dict(
+            product_id=product_id,
+            date_from=date_from,
+            date_to=date_to,
+            scope_mode=scope_mode,
+            province_codes=province_codes,
+        )
+        value: int | float | None = None
+        sample_count: int | None = None
+        series: list[DailyCatalogPoint] | None = None
+        peak_dates: list[date] | None = None
+        if operation == "daily_counts":
+            if metric != "satellite_hotspot_detections":
+                raise invalid_filter("Invalid daily count metric")
+            counts = {
+                row.date_utc: row.detection_count
+                for row in await self._repository.daily_counts(**parameters)
+            }
+            series = [
+                DailyCatalogPoint(
+                    date_utc=day,
+                    count=(counts.get(day, 0) if self._is_available(row) else None),
+                    coverage_status=row.coverage_status,
+                )
+                for day, row in completed.items()
+            ]
+            if available:
+                value = sum(point.count or 0 for point in series)
+                sample_count = value
+                highest = max(point.count for point in series if point.count is not None)
+                peak_dates = [point.date_utc for point in series if point.count == highest]
+        elif operation == "observation_stats":
+            fields = {
+                "frp_avg_mw": ("avg_frp_mw", "MW"),
+                "frp_max_mw": ("max_frp_mw", "MW"),
+                "zero_frp_detections": ("zero_frp_count", "detections"),
+                "brightness_i4_avg_kelvin": ("avg_i4_kelvin", "K"),
+                "brightness_i4_max_kelvin": ("max_i4_kelvin", "K"),
+                "brightness_i5_avg_kelvin": ("avg_i5_kelvin", "K"),
+                "brightness_i5_max_kelvin": ("max_i5_kelvin", "K"),
+            }
+            if metric not in fields:
+                raise invalid_filter("Invalid observation statistic")
+            row = await self._repository.observation_stats(**parameters)
+            sample_count = row.detection_count if row and available else 0 if available else None
+            value = (
+                getattr(row, fields[metric][0])
+                if row and available
+                else 0
+                if available and metric == "zero_frp_detections"
+                else None
+            )
+        elif operation == "category_counts":
+            fields = {
+                "confidence_l_detections": "confidence_l",
+                "confidence_n_detections": "confidence_n",
+                "confidence_h_detections": "confidence_h",
+                "type_0_detections": "type_0",
+                "type_1_detections": "type_1",
+                "type_2_detections": "type_2",
+                "type_3_detections": "type_3",
+                "day_detections": "day_count",
+                "night_detections": "night_count",
+            }
+            if metric not in fields:
+                raise invalid_filter("Invalid category metric")
+            row = await self._repository.category_counts(**parameters)
+            sample_count = row.detection_count if row and available else 0 if available else None
+            value = getattr(row, fields[metric]) if row and available else 0 if available else None
+        else:
+            raise invalid_filter("Unsupported catalog operation")
+        unit = (
+            "MW"
+            if metric.startswith("frp_")
+            else "K"
+            if metric.startswith("brightness_")
+            else "detections"
+        )
+        return CatalogAnalyticsResult(
+            operation=operation,
+            metric=metric,
+            value=value,
+            unit=unit,
+            sample_count=sample_count,
+            product_id=product_id,
+            filters=Filters(
+                province_codes=list(province_codes), date_from=date_from, date_to=date_to
+            ),
+            is_complete=not issues,
+            coverage_issues=issues,
+            series=series,
+            peak_dates=peak_dates,
+            source=self._source(metadata),
+        )
 
     async def metadata(self, request_id: str) -> MetadataResponse:
         metadata = await self._repository.metadata()

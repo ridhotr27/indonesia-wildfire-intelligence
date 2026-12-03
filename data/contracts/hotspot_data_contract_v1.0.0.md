@@ -97,6 +97,27 @@ Allowed quality flags are `zero_frp`, `source_exact_duplicate`, `geo_unassigned`
 `geo_multiple_match`, `known_coverage_gap_context`, and
 `source_category_unexpected`. A flag never silently removes an observation.
 
+### Local catalog aggregate semantics (additive consumer contract)
+
+`DAILY_COUNTS` groups exact-deduplicated published detections by UTC acquisition
+date. Missing product/day coverage is null, never zero; `zero_detections_verified`
+may be shown as zero. Peak dates tie deterministically and exclude unavailable days.
+
+`OBSERVATION_STATS` uses the published observation values without imputation:
+arithmetic average and maximum of `frp_mw` in MW and `brightness_i4_kelvin` /
+`brightness_i5_kelvin` in Kelvin, plus a count of exact zero-FRP detections.
+An empty observation set has null average and maximum. FRP is radiative power
+of detected thermal anomalies, not burned area, severity, or total fire energy;
+brightness is not ambient temperature.
+
+`CATEGORY_COUNTS` counts the existing `l/n/h` confidence codes, source type
+codes `0` through `3`, and `D/N` day/night codes. Each family must reconcile
+to the detection count. Confidence is a source category, not probability;
+numeric type codes are displayed without inferred fire-cause labels. These
+aggregates use the same active product, date range, and assigned-province
+scope as observation counts. Explicit country scope includes detections without
+one province assignment. Product/day coverage caveats apply to every result.
+
 ### `analytics_daily_coverage_v1`
 
 | Column | Logical type | Nullable | Rule |

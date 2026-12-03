@@ -250,6 +250,168 @@ def test_query_catalog_is_static_select_only_and_has_no_user_values() -> None:
 
 
 @pytest.mark.asyncio
+async def test_expanded_catalog_binds_scope_and_validates_counts() -> None:
+    class AggregateClient:
+        def __init__(self) -> None:
+            self.calls: list[tuple[QueryName, Mapping[str, object]]] = []
+
+        async def query(
+            self, name: QueryName, parameters: Mapping[str, object]
+        ) -> list[dict[str, Any]]:
+            self.calls.append((name, parameters))
+            if name == QueryName.DAILY_COUNTS:
+                return [
+                    {"contract_version": "1.0.0", "date_utc": "2023-07-25", "detection_count": 2}
+                ]
+            if name == QueryName.OBSERVATION_STATS:
+                return [
+                    {
+                        "contract_version": "1.0.0",
+                        "detection_count": 2,
+                        "avg_frp_mw": 3.5,
+                        "max_frp_mw": 7,
+                        "zero_frp_count": 1,
+                        "avg_i4_kelvin": 300,
+                        "max_i4_kelvin": 310,
+                        "avg_i5_kelvin": 290,
+                        "max_i5_kelvin": 300,
+                    }
+                ]
+            if name == QueryName.CATEGORY_COUNTS:
+                return [
+                    {
+                        "contract_version": "1.0.0",
+                        "detection_count": 2,
+                        "confidence_l": 1,
+                        "confidence_n": 1,
+                        "confidence_h": 0,
+                        "type_0": 2,
+                        "type_1": 0,
+                        "type_2": 0,
+                        "type_3": 0,
+                        "day_count": 1,
+                        "night_count": 1,
+                    }
+                ]
+            raise AssertionError(name)
+
+    client = AggregateClient()
+    repository = ClickHouseHotspotRepository(client)
+    arguments = dict(
+        product_id=PRODUCT_ID,
+        date_from=date(2023, 7, 25),
+        date_to=date(2023, 7, 25),
+        scope_mode="province_set",
+        province_codes=("14",),
+    )
+    assert (await repository.daily_counts(**arguments))[0].detection_count == 2
+    assert (await repository.observation_stats(**arguments)).zero_frp_count == 1
+    assert (await repository.category_counts(**arguments)).night_count == 1
+    assert [name for name, _ in client.calls] == [
+        QueryName.DAILY_COUNTS,
+        QueryName.OBSERVATION_STATS,
+        QueryName.CATEGORY_COUNTS,
+    ]
+    assert all(
+        params["scope_mode"] == "province_set" and params["province_codes"] == ["14"]
+        for _, params in client.calls
+    )
+
+
+@pytest.mark.asyncio
+async def test_expanded_catalog_rejects_invalid_scope_before_query() -> None:
+    client = FixtureQueryClient()
+    repository = ClickHouseHotspotRepository(client)
+    for scope_mode, codes in (
+        ("country", ("14",)),
+        ("province_set", ()),
+        ("province_set", ("14' OR 1=1",)),
+    ):
+        with pytest.raises(ValueError):
+            await repository.daily_counts(
+                product_id=PRODUCT_ID,
+                date_from=date(2023, 1, 1),
+                date_to=date(2023, 1, 1),
+                scope_mode=scope_mode,
+                province_codes=codes,
+            )
+    assert client.calls == []
+
+
+@pytest.mark.asyncio
+async def test_expanded_catalog_rejects_invalid_aggregate_rows() -> None:
+    class BadAggregateClient:
+        async def query(
+            self, name: QueryName, parameters: Mapping[str, object]
+        ) -> list[dict[str, Any]]:
+            if name == QueryName.OBSERVATION_STATS:
+                return [
+                    {
+                        "contract_version": "1.0.0",
+                        "detection_count": 1,
+                        "avg_frp_mw": 1,
+                        "max_frp_mw": 1,
+                        "zero_frp_count": 2,
+                        "avg_i4_kelvin": 300,
+                        "max_i4_kelvin": 300,
+                        "avg_i5_kelvin": 290,
+                        "max_i5_kelvin": 290,
+                    }
+                ]
+            if name == QueryName.CATEGORY_COUNTS:
+                return [
+                    {
+                        "contract_version": "1.0.0",
+                        "detection_count": 1,
+                        "confidence_l": 0,
+                        "confidence_n": 0,
+                        "confidence_h": 0,
+                        "type_0": 1,
+                        "type_1": 0,
+                        "type_2": 0,
+                        "type_3": 0,
+                        "day_count": 1,
+                        "night_count": 0,
+                    }
+                ]
+            raise AssertionError(name)
+
+    repository = ClickHouseHotspotRepository(BadAggregateClient())
+    arguments = dict(
+        product_id=PRODUCT_ID,
+        date_from=date(2023, 7, 25),
+        date_to=date(2023, 7, 25),
+        scope_mode="country",
+        province_codes=(),
+    )
+    with pytest.raises(AppError):
+        await repository.observation_stats(**arguments)
+    with pytest.raises(AppError):
+        await repository.category_counts(**arguments)
+
+
+@pytest.mark.asyncio
+async def test_expanded_catalog_returns_null_for_empty_aggregate() -> None:
+    class EmptyClient:
+        async def query(
+            self, name: QueryName, parameters: Mapping[str, object]
+        ) -> list[dict[str, Any]]:
+            assert name in {QueryName.OBSERVATION_STATS, QueryName.CATEGORY_COUNTS}
+            return []
+
+    repository = ClickHouseHotspotRepository(EmptyClient())
+    arguments = dict(
+        product_id=PRODUCT_ID,
+        date_from=date(2023, 7, 26),
+        date_to=date(2023, 7, 27),
+        scope_mode="country",
+        province_codes=(),
+    )
+    assert await repository.observation_stats(**arguments) is None
+    assert await repository.category_counts(**arguments) is None
+
+
+@pytest.mark.asyncio
 async def test_http_client_enforces_readonly_and_parameter_binding() -> None:
     captured: list[httpx.Request] = []
 

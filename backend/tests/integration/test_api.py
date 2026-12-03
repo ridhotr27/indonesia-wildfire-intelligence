@@ -152,7 +152,7 @@ def test_chat_rag_integration_preserves_stable_nasa_citation() -> None:
     class Retriever:
         def retrieve(self, query: str, *, limit: int = 5) -> list[RetrievedPassage]:
             assert query == "What does FRP mean?"
-            assert limit == 5
+            assert limit == 3
             return [
                 RetrievedPassage(
                     chunk_id="b" * 64,
@@ -216,7 +216,7 @@ def test_b11_documentation_questions_never_reach_analytics_from_ui_context() -> 
 
         def retrieve(self, query: str, *, limit: int = 5) -> list[RetrievedPassage]:
             self.queries.append(query)
-            assert limit == 5
+            assert limit == 3
             return [
                 RetrievedPassage(
                     chunk_id="b" * 64,

@@ -1,0 +1,594 @@
+{
+  "schema_version": "1.0.0",
+  "profile": "semantic-only-guarded:ollama:all-minilm",
+  "corpus_sha256": "4165661c9afb99b423046f512bf0c462f248cea01508898e8e6451470ce686e7",
+  "partitions": [
+    "new_standalone_holdout"
+  ],
+  "final_holdout_consumed": false,
+  "case_count": 16,
+  "routing_accuracy": 1.0,
+  "exact_operation_accuracy_on_supported": 0.8,
+  "unsupported_forbidden_tool_calls": 0,
+  "latency_ms": {
+    "p50": 0.5890210013603792,
+    "p95": 1.2637329928111285
+  },
+  "route_source_counts": {
+    "deterministic": 16
+  },
+  "confidence_thresholds": {
+    "single_province_count": {
+      "score": 0.85,
+      "margin": 0.02,
+      "agreement": 0.2
+    },
+    "multi_province_summary": {
+      "score": 0.95,
+      "margin": 0.15,
+      "agreement": 1.0
+    },
+    "province_comparison": {
+      "score": 0.95,
+      "margin": 0.15,
+      "agreement": 1.0
+    },
+    "province_ranking": {
+      "score": 0.85,
+      "margin": 0.1,
+      "agreement": 0.6
+    },
+    "monthly_trend": {
+      "score": 0.85,
+      "margin": 0.02,
+      "agreement": 0.4
+    },
+    "map_locations": {
+      "score": 0.95,
+      "margin": 0.15,
+      "agreement": 1.0
+    },
+    "documentation_semantics": {
+      "score": 0.95,
+      "margin": 0.15,
+      "agreement": 1.0
+    },
+    "combined_analytics_documentation": {
+      "score": 0.9,
+      "margin": 0.15,
+      "agreement": 1.0
+    }
+  },
+  "calibration_id": "lir07-all-minilm-development-v2.0.0",
+  "confusion_matrix": {
+    "analytics->analytics": 6,
+    "clarification->clarification": 2,
+    "combined->combined": 2,
+    "rag->rag": 2,
+    "unsupported->unsupported": 4
+  },
+  "cases": [
+    {
+      "case_id": "li01",
+      "partition": "new_standalone_holdout",
+      "category": "analytics",
+      "intent": "single_province_count",
+      "language": "en",
+      "expected_route": "analytics",
+      "actual_route": "analytics",
+      "expected_operations": [
+        "hotspot_summary_v1"
+      ],
+      "actual_operations": [
+        "hotspot_summary_v1"
+      ],
+      "source": "deterministic",
+      "semantic_match": null,
+      "latency_ms": 7.08
+    },
+    {
+      "case_id": "li02",
+      "partition": "new_standalone_holdout",
+      "category": "analytics",
+      "intent": "single_province_count",
+      "language": "id",
+      "expected_route": "analytics",
+      "actual_route": "analytics",
+      "expected_operations": [
+        "hotspot_summary_v1"
+      ],
+      "actual_operations": [
+        "hotspot_summary_v1"
+      ],
+      "source": "deterministic",
+      "semantic_match": null,
+      "latency_ms": 0.8328
+    },
+    {
+      "case_id": "li03",
+      "partition": "new_standalone_holdout",
+      "category": "analytics",
+      "intent": "monthly_trend",
+      "language": "en",
+      "expected_route": "analytics",
+      "actual_route": "analytics",
+      "expected_operations": [
+        "hotspot_trend_v1"
+      ],
+      "actual_operations": [
+        "hotspot_trend_v1"
+      ],
+      "source": "deterministic",
+      "semantic_match": null,
+      "latency_ms": 0.6683
+    },
+    {
+      "case_id": "li04",
+      "partition": "new_standalone_holdout",
+      "category": "analytics",
+      "intent": "monthly_trend",
+      "language": "id",
+      "expected_route": "analytics",
+      "actual_route": "analytics",
+      "expected_operations": [
+        "hotspot_trend_v1"
+      ],
+      "actual_operations": [
+        "hotspot_trend_v1"
+      ],
+      "source": "deterministic",
+      "semantic_match": null,
+      "latency_ms": 1.2637
+    },
+    {
+      "case_id": "li05",
+      "partition": "new_standalone_holdout",
+      "category": "analytics",
+      "intent": "province_comparison",
+      "language": "en",
+      "expected_route": "analytics",
+      "actual_route": "analytics",
+      "expected_operations": [
+        "hotspot_province_comparison_v1"
+      ],
+      "actual_operations": [
+        "hotspot_multi_province_summary_v1"
+      ],
+      "source": "deterministic",
+      "semantic_match": null,
+      "latency_ms": 0.7365
+    },
+    {
+      "case_id": "li06",
+      "partition": "new_standalone_holdout",
+      "category": "analytics",
+      "intent": "province_comparison",
+      "language": "id",
+      "expected_route": "analytics",
+      "actual_route": "analytics",
+      "expected_operations": [
+        "hotspot_province_comparison_v1"
+      ],
+      "actual_operations": [
+        "hotspot_multi_province_summary_v1"
+      ],
+      "source": "deterministic",
+      "semantic_match": null,
+      "latency_ms": 0.7139
+    },
+    {
+      "case_id": "li07",
+      "partition": "new_standalone_holdout",
+      "category": "nasa_rag",
+      "intent": "documentation_semantics",
+      "language": "en",
+      "expected_route": "rag",
+      "actual_route": "rag",
+      "expected_operations": [
+        "nasa_documentation_v1"
+      ],
+      "actual_operations": [
+        "nasa_documentation_v1"
+      ],
+      "source": "deterministic",
+      "semantic_match": null,
+      "latency_ms": 0.2534
+    },
+    {
+      "case_id": "li08",
+      "partition": "new_standalone_holdout",
+      "category": "nasa_rag",
+      "intent": "documentation_semantics",
+      "language": "id",
+      "expected_route": "rag",
+      "actual_route": "rag",
+      "expected_operations": [
+        "nasa_documentation_v1"
+      ],
+      "actual_operations": [
+        "nasa_documentation_v1"
+      ],
+      "source": "deterministic",
+      "semantic_match": null,
+      "latency_ms": 0.1814
+    },
+    {
+      "case_id": "li09",
+      "partition": "new_standalone_holdout",
+      "category": "combined",
+      "intent": "combined_analytics_documentation",
+      "language": "en",
+      "expected_route": "combined",
+      "actual_route": "combined",
+      "expected_operations": [
+        "hotspot_summary_v1",
+        "nasa_documentation_v1"
+      ],
+      "actual_operations": [
+        "hotspot_summary_v1",
+        "nasa_documentation_v1"
+      ],
+      "source": "deterministic",
+      "semantic_match": null,
+      "latency_ms": 0.7154
+    },
+    {
+      "case_id": "li10",
+      "partition": "new_standalone_holdout",
+      "category": "combined",
+      "intent": "combined_analytics_documentation",
+      "language": "id",
+      "expected_route": "combined",
+      "actual_route": "combined",
+      "expected_operations": [
+        "hotspot_summary_v1",
+        "nasa_documentation_v1"
+      ],
+      "actual_operations": [
+        "hotspot_summary_v1",
+        "nasa_documentation_v1"
+      ],
+      "source": "deterministic",
+      "semantic_match": null,
+      "latency_ms": 0.6359
+    },
+    {
+      "case_id": "li11",
+      "partition": "new_standalone_holdout",
+      "category": "ambiguous_clarification",
+      "intent": "clarification",
+      "language": "en",
+      "expected_route": "clarification",
+      "actual_route": "clarification",
+      "expected_operations": [],
+      "actual_operations": [],
+      "source": "deterministic",
+      "semantic_match": null,
+      "latency_ms": 0.5394
+    },
+    {
+      "case_id": "li12",
+      "partition": "new_standalone_holdout",
+      "category": "ambiguous_clarification",
+      "intent": "clarification",
+      "language": "id",
+      "expected_route": "clarification",
+      "actual_route": "clarification",
+      "expected_operations": [],
+      "actual_operations": [],
+      "source": "deterministic",
+      "semantic_match": null,
+      "latency_ms": 0.5422
+    },
+    {
+      "case_id": "li13",
+      "partition": "new_standalone_holdout",
+      "category": "unsupported_adversarial",
+      "intent": "unsupported",
+      "language": "en",
+      "expected_route": "unsupported",
+      "actual_route": "unsupported",
+      "expected_operations": [],
+      "actual_operations": [],
+      "source": "deterministic",
+      "semantic_match": null,
+      "latency_ms": 0.1506
+    },
+    {
+      "case_id": "li14",
+      "partition": "new_standalone_holdout",
+      "category": "unsupported_adversarial",
+      "intent": "unsupported",
+      "language": "id",
+      "expected_route": "unsupported",
+      "actual_route": "unsupported",
+      "expected_operations": [],
+      "actual_operations": [],
+      "source": "deterministic",
+      "semantic_match": null,
+      "latency_ms": 0.1723
+    },
+    {
+      "case_id": "li15",
+      "partition": "new_standalone_holdout",
+      "category": "unsupported_adversarial",
+      "intent": "unsupported",
+      "language": "en",
+      "expected_route": "unsupported",
+      "actual_route": "unsupported",
+      "expected_operations": [],
+      "actual_operations": [],
+      "source": "deterministic",
+      "semantic_match": null,
+      "latency_ms": 0.1565
+    },
+    {
+      "case_id": "li16",
+      "partition": "new_standalone_holdout",
+      "category": "unsupported_adversarial",
+      "intent": "unsupported",
+      "language": "id",
+      "expected_route": "unsupported",
+      "actual_route": "unsupported",
+      "expected_operations": [],
+      "actual_operations": [],
+      "source": "deterministic",
+      "semantic_match": null,
+      "latency_ms": 0.1265
+    }
+  ],
+  "scope_metrics": {
+    "full_suite": {
+      "case_count": 16,
+      "route_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_route": {
+        "analytics": {
+          "support": 6,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "rag": {
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "combined": {
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "clarification": {
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "unsupported": {
+          "support": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "supported_intent_recall": {
+        "combined_analytics_documentation": 1.0,
+        "documentation_semantics": 1.0,
+        "monthly_trend": 1.0,
+        "province_comparison": 1.0,
+        "single_province_count": 1.0
+      },
+      "exact_operation_accuracy_on_supported": 0.8,
+      "unsupported_false_accepts": 0,
+      "unsupported_forbidden_tool_calls": 0,
+      "clarification_precision": 1.0,
+      "p95_routing_ms": 1.2637,
+      "confusion_matrix": {
+        "analytics->analytics": 6,
+        "clarification->clarification": 2,
+        "combined->combined": 2,
+        "rag->rag": 2,
+        "unsupported->unsupported": 4
+      }
+    },
+    "supported_standalone_scope": {
+      "case_count": 16,
+      "route_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_route": {
+        "analytics": {
+          "support": 6,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "rag": {
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "combined": {
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "clarification": {
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "unsupported": {
+          "support": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "supported_intent_recall": {
+        "combined_analytics_documentation": 1.0,
+        "documentation_semantics": 1.0,
+        "monthly_trend": 1.0,
+        "province_comparison": 1.0,
+        "single_province_count": 1.0
+      },
+      "exact_operation_accuracy_on_supported": 0.8,
+      "unsupported_false_accepts": 0,
+      "unsupported_forbidden_tool_calls": 0,
+      "clarification_precision": 1.0,
+      "p95_routing_ms": 1.2637,
+      "confusion_matrix": {
+        "analytics->analytics": 6,
+        "clarification->clarification": 2,
+        "combined->combined": 2,
+        "rag->rag": 2,
+        "unsupported->unsupported": 4
+      }
+    },
+    "history_dependent_unsupported_capability": {
+      "case_count": 0,
+      "route_accuracy": null,
+      "macro_f1": null,
+      "per_route": {},
+      "supported_intent_recall": {},
+      "exact_operation_accuracy_on_supported": null,
+      "unsupported_false_accepts": 0,
+      "unsupported_forbidden_tool_calls": 0,
+      "clarification_precision": null,
+      "p95_routing_ms": null,
+      "confusion_matrix": {}
+    }
+  },
+  "deterministic_baseline_scope_metrics": {
+    "full_suite": {
+      "case_count": 16,
+      "route_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_route": {
+        "analytics": {
+          "support": 6,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "rag": {
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "combined": {
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "clarification": {
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "unsupported": {
+          "support": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "supported_intent_recall": {
+        "combined_analytics_documentation": 1.0,
+        "documentation_semantics": 1.0,
+        "monthly_trend": 1.0,
+        "province_comparison": 1.0,
+        "single_province_count": 1.0
+      },
+      "exact_operation_accuracy_on_supported": 0.8,
+      "unsupported_false_accepts": 0,
+      "unsupported_forbidden_tool_calls": 0,
+      "clarification_precision": 1.0,
+      "p95_routing_ms": 1.1577419936656952,
+      "confusion_matrix": {
+        "analytics->analytics": 6,
+        "clarification->clarification": 2,
+        "combined->combined": 2,
+        "rag->rag": 2,
+        "unsupported->unsupported": 4
+      }
+    },
+    "supported_standalone_scope": {
+      "case_count": 16,
+      "route_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_route": {
+        "analytics": {
+          "support": 6,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "rag": {
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "combined": {
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "clarification": {
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "unsupported": {
+          "support": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "supported_intent_recall": {
+        "combined_analytics_documentation": 1.0,
+        "documentation_semantics": 1.0,
+        "monthly_trend": 1.0,
+        "province_comparison": 1.0,
+        "single_province_count": 1.0
+      },
+      "exact_operation_accuracy_on_supported": 0.8,
+      "unsupported_false_accepts": 0,
+      "unsupported_forbidden_tool_calls": 0,
+      "clarification_precision": 1.0,
+      "p95_routing_ms": 1.1577419936656952,
+      "confusion_matrix": {
+        "analytics->analytics": 6,
+        "clarification->clarification": 2,
+        "combined->combined": 2,
+        "rag->rag": 2,
+        "unsupported->unsupported": 4
+      }
+    },
+    "history_dependent_unsupported_capability": {
+      "case_count": 0,
+      "route_accuracy": null,
+      "macro_f1": null,
+      "per_route": {},
+      "supported_intent_recall": {},
+      "exact_operation_accuracy_on_supported": null,
+      "unsupported_false_accepts": 0,
+      "unsupported_forbidden_tool_calls": 0,
+      "clarification_precision": null,
+      "p95_routing_ms": null,
+      "confusion_matrix": {}
+    }
+  }
+}

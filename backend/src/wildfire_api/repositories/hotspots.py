@@ -61,10 +61,69 @@ class RepositoryMetadata:
     data_status: Literal["mock", "verified"]
 
 
+class DailyCountRecord(Protocol):
+    date_utc: date
+    detection_count: int
+
+
+class ObservationStatsRecord(Protocol):
+    detection_count: int
+    avg_frp_mw: float
+    max_frp_mw: float
+    zero_frp_count: int
+    avg_i4_kelvin: float
+    max_i4_kelvin: float
+    avg_i5_kelvin: float
+    max_i5_kelvin: float
+
+
+class CategoryCountRecord(Protocol):
+    detection_count: int
+    confidence_l: int
+    confidence_n: int
+    confidence_h: int
+    type_0: int
+    type_1: int
+    type_2: int
+    type_3: int
+    day_count: int
+    night_count: int
+
+
 class HotspotRepository(Protocol):
     """Read-only boundary implemented later by parameterized ClickHouse queries."""
 
     async def metadata(self) -> RepositoryMetadata: ...
+
+    async def daily_counts(
+        self,
+        *,
+        product_id: str,
+        date_from: date,
+        date_to: date,
+        scope_mode: str,
+        province_codes: tuple[str, ...],
+    ) -> tuple[DailyCountRecord, ...]: ...
+
+    async def observation_stats(
+        self,
+        *,
+        product_id: str,
+        date_from: date,
+        date_to: date,
+        scope_mode: str,
+        province_codes: tuple[str, ...],
+    ) -> ObservationStatsRecord | None: ...
+
+    async def category_counts(
+        self,
+        *,
+        product_id: str,
+        date_from: date,
+        date_to: date,
+        scope_mode: str,
+        province_codes: tuple[str, ...],
+    ) -> CategoryCountRecord | None: ...
 
     async def count_by_month(
         self,

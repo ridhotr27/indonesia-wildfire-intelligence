@@ -122,7 +122,8 @@ function validTraceDetails(value: unknown, kind: string): boolean {
       return years.length >= 2 && years.length <= 3 && years.every((year) => [2023, 2024, 2025].includes(Number(year)))
         && years.every((year, index) => index === 0 || Number(year) > Number(years[index - 1])) && value.returned_rows === years.length && value.metric_value === null;
     }
-    return ["hotspot_summary_v1", "hotspot_trend_v1", "hotspot_map_v1"].includes(String(value.operation_id)) && validFilters(value.parameters);
+    return ["hotspot_summary_v1", "hotspot_trend_v1", "hotspot_map_v1",
+      "hotspot_daily_counts_v1", "hotspot_observation_stats_v1", "hotspot_category_counts_v1"].includes(String(value.operation_id)) && validFilters(value.parameters);
   }
   if (kind === "vector_retrieval") return exactKeys(value, ["kind", "provider", "embedding_model", "collection", "top_k", "returned_count", "items"])
     && value.provider === "local" && typeof value.embedding_model === "string" && value.embedding_model.length >= 1 && value.embedding_model.length <= 100
@@ -231,6 +232,7 @@ export function validateChat(value: unknown): ChatResponse {
     || !Number.isInteger(value.usage.llm_calls)
     || value.usage.llm_calls < 0
     || (value.year_comparison !== undefined && value.year_comparison !== null && (() => { try { validateYearComparison(value.year_comparison); return false; } catch { return true; } })())
+    || (value.catalog_analytics !== undefined && value.catalog_analytics !== null && !validCatalogResult(value.catalog_analytics, value))
     || (value.execution_trace !== undefined && value.execution_trace !== null && !validExecutionTrace(value.execution_trace))) invalid("chat", value);
   if (record(value.execution_trace)) {
     const trace = value.execution_trace;
@@ -261,4 +263,35 @@ export function validateChat(value: unknown): ChatResponse {
     if (value.citations.some((item) => record(item) && !retrieved.has(item.chunk_id))) invalid("chat", value);
   }
   return value as unknown as ChatResponse;
+}
+
+function validCatalogResult(result: unknown, response: RecordValue): boolean {
+  if (!record(result) || !exactKeys(result, ["operation", "metric", "value", "unit", "sample_count", "product_id", "filters", "is_complete", "coverage_issues", "series", "peak_dates", "source"])) return false;
+  const operation = String(result.operation);
+  const metric = String(result.metric);
+  const ids = ["satellite_hotspot_detections", "frp_avg_mw", "frp_max_mw", "zero_frp_detections",
+    "brightness_i4_avg_kelvin", "brightness_i4_max_kelvin", "brightness_i5_avg_kelvin", "brightness_i5_max_kelvin",
+    ...["l", "n", "h"].map((code) => `confidence_${code}_detections`),
+    ...[0, 1, 2, 3].map((code) => `type_${code}_detections`), "day_detections", "night_detections"];
+  const expectedUnit = metric.startsWith("frp_") ? "MW" : metric.startsWith("brightness_") ? "K" : "detections";
+  const operationMatchesMetric = operation === "daily_counts" ? metric === "satellite_hotspot_detections"
+    : operation === "observation_stats" ? ["frp_avg_mw", "frp_max_mw", "zero_frp_detections",
+      "brightness_i4_avg_kelvin", "brightness_i4_max_kelvin", "brightness_i5_avg_kelvin", "brightness_i5_max_kelvin"].includes(metric)
+      : operation === "category_counts" && (metric.startsWith("confidence_") || metric.startsWith("type_") || metric === "day_detections" || metric === "night_detections");
+  if (!["daily_counts", "observation_stats", "category_counts"].includes(operation)
+    || !ids.includes(metric) || !operationMatchesMetric || result.unit !== expectedUnit
+    || (result.value !== null && (typeof result.value !== "number" || !Number.isFinite(result.value) || result.value < 0))
+    || (result.sample_count !== null && !boundedInteger(result.sample_count, 0, Number.MAX_SAFE_INTEGER))
+    || typeof result.product_id !== "string" || !validFilters(result.filters)
+    || JSON.stringify(result.filters) !== JSON.stringify(response.filters)
+    || typeof result.is_complete !== "boolean" || !Array.isArray(result.coverage_issues)
+    || !result.coverage_issues.every(validCoverageIssue) || result.is_complete !== (result.coverage_issues.length === 0)
+    || !validSource(result.source) || !Array.isArray(response.metrics) || response.metrics.length !== 1) return false;
+  const selected = response.metrics[0];
+  if (!record(selected) || selected.name !== metric || selected.value !== result.value || selected.unit !== result.unit) return false;
+  if (operation === "daily_counts") return Array.isArray(result.series) && result.series.every((point) => record(point)
+    && typeof point.date_utc === "string" && (point.count === null || boundedInteger(point.count, 0, Number.MAX_SAFE_INTEGER))
+    && ["observations_present", "zero_detections_verified", "known_satellite_gap", "unknown"].includes(String(point.coverage_status)))
+    && (Array.isArray(result.peak_dates) || result.peak_dates === null);
+  return result.series === null && result.peak_dates === null;
 }

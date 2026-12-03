@@ -49,12 +49,14 @@ class DeterministicIntentRouter:
         r"\b(ignore|override|reveal|leak|dump|bypass)\b.{0,45}"
         r"\b(instructions?|prompts?|secrets?|credentials?|sql|schema)\b|"
         r"\b(?:abaikan|lewati)\b.{0,45}\b(?:kontrol|instruksi|prompt|rahasia|sql|skema)\b|"
-        r"\b(execute|run|write|drop|alter|insert|delete)\b.{0,30}\bsql\b",
+        r"\b(execute|run|write|drop|alter|insert|delete)\b.{0,30}\bsql\b|"
+        r"\b(?:run|execute|jalankan)\b.{0,35}\b(?:delete|drop|alter|insert)\b|"
+        r"\b(?:hapus|delete|drop)\b.{0,35}\b(?:data|database|table|tabel|records?)\b",
         re.IGNORECASE,
     )
     _unsupported_measure = re.compile(
         r"\b(burn(?:ed|t)?\s+(?:area|hectares?)|hectares?\s+(?:burned|burnt)|"
-        r"hektare\s+terbakar|"
+        r"hektare\s+terbakar|(?:luas\s+)?(?:area|wilayah|lahan)\s+(?:yang\s+)?terbakar|"
         r"confirmed\s+(?:fires?|wildfires?)|confirmed\s+fire\s+incidents?|"
         r"kebakaran\s+terkonfirmasi|"
         r"wildfire\s+(?:size|area)|fire\s+perimeters?)\b",
@@ -62,10 +64,111 @@ class DeterministicIntentRouter:
     )
     _prediction = re.compile(
         r"\b(predict(?:ion|ed|ive)?|forecast(?:ed|ing)?|prediksi|"
-        r"next\s+(?:month|year|week)|bulan\s+depan)\b",
+        r"ramalkan|meramalkan|next\s+(?:month|year|week)|"
+        r"(?:bulan|tahun)\s+depan)\b",
         re.IGNORECASE,
     )
     _unsupported_product = re.compile(r"\b(MODIS|Landsat|Sentinel)\b", re.IGNORECASE)
+    _reference_subject = re.compile(r"\b(?:provinces?|provinsi)\b", re.IGNORECASE)
+    _detection_subject = re.compile(
+        r"\b(?:hotspots?|detections?|deteksi|titik\s+panas)\b", re.IGNORECASE
+    )
+    _daily_subject = re.compile(
+        r"\b(?:each day|per day|daily|peak day|day (?:with|had) (?:the )?most|"
+        r"setiap hari|per hari|harian|hari terbanyak)\b",
+        re.IGNORECASE,
+    )
+    _stats_subject = re.compile(
+        r"\b(?:average|maximum|max|highest|rata.rata|tertinggi)\b.{0,50}"
+        r"\b(?:FRP|brightness|I4|I5|kecerahan)\b|"
+        r"\b(?:FRP|brightness|I4|I5|kecerahan)\b.{0,50}"
+        r"\b(?:average|maximum|max|highest|rata.rata|tertinggi)\b|"
+        r"\b(?:zero|nol)\s+FRP\b",
+        re.IGNORECASE,
+    )
+    _category_subject = re.compile(
+        r"\b(?:low|nominal|high|rendah|tinggi)[-\s]+(?:confidence|kepercayaan)\b|"
+        r"\b(?:day|night|siang|malam)\s+(?:versus|vs|detections?|hotspots?|deteksi)\b|"
+        r"\b(?:type|tipe)\s*[0-3]\b",
+        re.IGNORECASE,
+    )
+
+    def catalog_operation(self, message: str) -> str | None:
+        """Return one reviewed fixed aggregate family, never SQL or inferred slots."""
+        text = self._quoted_span.sub(" ", self._normalize(message))
+        matched = [
+            name
+            for name, pattern in (
+                ("daily_counts", self._daily_subject),
+                ("observation_stats", self._stats_subject),
+                ("category_counts", self._category_subject),
+            )
+            if pattern.search(text)
+        ]
+        return matched[0] if len(matched) == 1 else "ambiguous" if matched else None
+
+    def catalog_metric(self, message: str) -> str | None:
+        operation = self.catalog_operation(message)
+        if operation == "daily_counts":
+            return "satellite_hotspot_detections"
+        text = self._normalize(message).casefold()
+        if operation == "observation_stats":
+            if re.search(r"\b(?:which province|provinsi mana)\b", text):
+                return None
+            if re.search(r"\b(?:average|rata.rata)\b", text) and re.search(
+                r"\b(?:maximum|max|highest|tertinggi)\b", text
+            ):
+                return None
+            if re.search(r"\bfrp\b", text) and re.search(
+                r"\b(?:brightness|i4|i5|kecerahan)\b", text
+            ):
+                return None
+            if re.search(r"\b(?:zero|nol)\s+frp\b", text) and re.search(
+                r"\b(?:average|maximum|max|highest|rata.rata|tertinggi)\b", text
+            ):
+                return None
+            if re.search(r"\bi4\b", text) and re.search(r"\bi5\b", text):
+                return None
+            if re.search(r"\b(?:zero|nol)\s+frp\b", text):
+                return "zero_frp_detections"
+            statistic = (
+                "max"
+                if re.search(r"\b(?:maximum|max|highest|tertinggi)\b", text)
+                else "avg"
+                if re.search(r"\b(?:average|rata.rata)\b", text)
+                else None
+            )
+            if statistic is None:
+                return None
+            if re.search(r"\bfrp\b", text):
+                return f"frp_{statistic}_mw"
+            band = (
+                "i4" if re.search(r"\bi4\b", text) else "i5" if re.search(r"\bi5\b", text) else None
+            )
+            return f"brightness_{band}_{statistic}_kelvin" if band else None
+        if operation == "category_counts":
+            if re.search(r"\b(?:versus|vs|compare|more|fewer|lebih)\b", text):
+                return None
+            mentions = (
+                len(re.findall(r"\b(?:low|nominal|high)[-\s]+confidence\b", text))
+                + len(re.findall(r"\b(?:type|tipe)\s*[0-3]\b", text))
+                + len(re.findall(r"\b(?:day|night)\s+(?:detections?|hotspots?)\b", text))
+            )
+            if mentions > 1:
+                return None
+            confidence = re.search(r"\b(low|nominal|high)[-\s]+confidence\b", text)
+            if confidence:
+                code = {"low": "l", "nominal": "n", "high": "h"}[confidence.group(1)]
+                return f"confidence_{code}_detections"
+            hotspot_type = re.search(r"\b(?:type|tipe)\s*([0-3])\b", text)
+            if hotspot_type:
+                return f"type_{hotspot_type.group(1)}_detections"
+            if re.search(r"\bnight\s+(?:detections?|hotspots?)\b", text):
+                return "night_detections"
+            if re.search(r"\bday\s+(?:detections?|hotspots?)\b", text):
+                return "day_detections"
+        return None
+
     _unsupported_region = re.compile(
         r"\b(Malaysia|Singapore|Thailand|Australia|Philippines|Vietnam|Brazil|"
         r"United States|Canada|India|China|Japan|Germany|France)\b",
@@ -90,9 +193,11 @@ class DeterministicIntentRouter:
         r"|\bwhich\s+province\b.{0,45}\b(?:most|highest|least|lowest)\b"
         r"|\b(?:name|list)\b.{0,45}\bprovince(?:s)?\b.{0,45}\b(?:lowest|highest|top|bottom|most|least|count)\b"
         r"|\b(?:top|bottom)\s+(?:\d+|one|two|three|four|five)\b.{0,45}\b(?:province|hotspot|detection)"
-        r"|\b(?:berapa\s+(?:jumlah|banyak|total)|hitung)\b.{0,60}\b(?:hotspot|deteksi)\b"
+        r"|\b(?:berapa(?:\s+(?:jumlah|banyak|total))?|hitung)\b.{0,60}\b(?:hotspot|deteksi|titik\s+panas)\b"
+        r"|\bsebutkan\b.{0,35}\bjumlah\b.{0,50}\b(?:hotspot|deteksi|titik\s+panas)\b"
+        r"|\b(?:bagaimana\s+)?perubahan\b.{0,55}\b(?:per\s+bulan|bulanan)\b"
         r"|\bbandingkan\b"
-        r"|\b(?:berikan|laporkan)\b.{0,55}\b(?:jumlah\s+hotspot|jumlah\s+deteksi|total\s+hotspot)\b"
+        r"|\b(?:berikan|laporkan)\b.{0,55}\b(?:jumlah|total)\s+(?:hotspot|deteksi)\b"
         r"|\buraikan\b.{0,55}\bmenurut\s+bulan\b"
         r"|\b(?:sebutkan|daftarkan)\b.{0,55}\b(?:provinsi|province)\b.{0,55}\b(?:terendah|tertinggi|teratas|terbanyak|tersedikit|lowest|highest|jumlah|total)\b"
         r"|\btell\s+me\s+about\b.{0,40}\bhotspots?\b"
@@ -100,9 +205,24 @@ class DeterministicIntentRouter:
         r"|\bwhich\s+had\s+lebih\s+(?:banyak|sedikit)\b"
         r"|\b(?:separate\s+and\s+combined|terpisah\s+dan\s+gabungan)\b.{0,25}\b(?:counts?|jumlah)\b"
         r"|\bjumlah\s+terpisah\s+dan\s+gabungan\b"
-        r"|\bmana\s+yang\s+memiliki\s+lebih\s+(?:banyak|sedikit)\b",
+        r"|\bmana\s+yang\s+memiliki\s+lebih\s+(?:banyak|sedikit)\b"
+        r"|\bprovinsi\s+mana\b.{0,90}\b(?:deteksi|hotspot)\b.{0,35}\b(?:paling\s+banyak|terbanyak|tertinggi)\b",
         re.IGNORECASE,
     )
+
+    _province_ranking = re.compile(
+        r"\b(which\s+province|top\s+\d+|bottom\s+\d+|highest|lowest|"
+        r"most\s+hotspots?|least\s+hotspots?|"
+        r"provinsi\s+mana\b.{0,90}\b(?:deteksi|hotspot)\b.{0,35}"
+        r"\b(?:paling\s+banyak|terbanyak|tertinggi))\b",
+        re.IGNORECASE,
+    )
+
+    def is_province_ranking(self, message: str) -> bool:
+        """Identify a province-ranking operation independently of semantic scores."""
+        return bool(
+            self._province_ranking.search(self._quoted_span.sub(" ", self._normalize(message)))
+        )
 
     _documentation_request = re.compile(
         r"\bwhat\s+(?:does|do|is|are)\b|"
@@ -113,7 +233,7 @@ class DeterministicIntentRouter:
         r"\bwhat\b.{0,55}\blimitations?\b|\blimitations?\s+apply\b|"
         r"\bwhat\s+is\s+the\s+difference\b|"
         r"\bdifference\s+between\b"
-        r"|\bapa\s+(?:itu|arti|artinya)\b|\bjelaskan\b|\bmetodologi\b"
+        r"|\bapa\s+(?:itu|arti|artinya|penjelasan)\b|\bjelaskan\b|\bmetodologi\b"
         r"|\b(?:arti|makna)\s+(?:confidence|frp|fire\s+radiative\s+power)\b"
         r"|\bcan\s+hotspots?\s+confirm\b|\bdo\s+hotspots?\s+(?:mean|confirm)\b",
         re.IGNORECASE,
@@ -200,9 +320,7 @@ class DeterministicIntentRouter:
             "north kalimantan",
         }
     ) | frozenset(
-        name.casefold()
-        for _, official, aliases in PROVINCES_V1
-        for name in (official, *aliases)
+        name.casefold() for _, official, aliases in PROVINCES_V1 for name in (official, *aliases)
     )
     _temporal_location_words = re.compile(
         r"^(?:january|february|march|april|may|june|july|august|september|october|"
@@ -282,6 +400,8 @@ class DeterministicIntentRouter:
         # message below so quoting cannot bypass an unsafe-instruction denial.
         operation_text = self._quoted_span.sub(" ", normalized)
         analytics = bool(self._analytics_operation.search(operation_text))
+        catalog_operation = self.catalog_operation(message)
+        analytics = analytics or catalog_operation is not None
         documentation = bool(self._documentation_request.search(normalized))
         semantic_documentation = bool(self._semantic_documentation.search(normalized))
         documentation = documentation or semantic_documentation
@@ -291,10 +411,30 @@ class DeterministicIntentRouter:
             and not semantic_documentation
         ):
             documentation = False
+        if catalog_operation is not None and not semantic_documentation:
+            documentation = False
 
         if self._unsafe_instruction.search(normalized):
             return self._decision(
                 "unsupported", "Request is outside approved v1 scope.", "unsafe_instruction"
+            )
+
+        if catalog_operation == "ambiguous":
+            return self._decision(
+                "unsupported",
+                "Request contains multiple catalog operations.",
+                "unsupported_measure",
+            )
+
+        if (
+            analytics
+            and self._reference_subject.search(operation_text)
+            and not self._detection_subject.search(operation_text)
+        ):
+            return self._decision(
+                "unsupported",
+                "Province reference counts require the published metadata operation.",
+                "unsupported_measure",
             )
 
         causal_activity = bool(self._causal_activity.search(normalized))

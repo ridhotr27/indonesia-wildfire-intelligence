@@ -1,0 +1,579 @@
+{
+  "cases": [
+    "A01",
+    "A02",
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "C01",
+    "C02",
+    "U01",
+    "U02"
+  ],
+  "models": {
+    "qwen2.5:0.5b": {
+      "rows": [
+        {
+          "id": "A01",
+          "expected_mode": "analytics",
+          "actual_mode": "analytics",
+          "question": "How many hotspot detections were recorded in Riau in September 2023?",
+          "evidence_chunk_ids": [],
+          "evidence_document_ids": [],
+          "evidence_text": [],
+          "generation_applicable": false,
+          "answer": null,
+          "cited_chunk_ids": [],
+          "error": null
+        },
+        {
+          "id": "A02",
+          "expected_mode": "analytics",
+          "actual_mode": "analytics",
+          "question": "Show the monthly hotspot detection count for Riau in 2023.",
+          "evidence_chunk_ids": [],
+          "evidence_document_ids": [],
+          "evidence_text": [],
+          "generation_applicable": false,
+          "answer": null,
+          "cited_chunk_ids": [],
+          "error": null
+        },
+        {
+          "id": "R01",
+          "expected_mode": "rag",
+          "actual_mode": "rag",
+          "question": "What does fire radiative power mean?",
+          "evidence_chunk_ids": [
+            "de213a853ee032a261fa9abfed8a4acbb55b5a747262ef5768e8a24bc4142a52",
+            "fd28a1dd8ba6350d741d58521115722b767a79aefdf174cd9ebbc1d7165550f8",
+            "1806cae2db2dd92890ff5ed494b34bd91262f20e66ac21f0b94ca311fe14e96c"
+          ],
+          "evidence_document_ids": [
+            "firms-overview",
+            "firms-active-fire-attributes",
+            "firms-active-fire-attributes"
+          ],
+          "evidence_text": [
+            "Document: NASA Fire Information for Resource Management System\n\n. (2006). Global estimation of burned area using MODIS active fire observations. Atmospheric Chemistry and Physics, 6: 957-974. doi:10.5194/acp-6-957-2006 Wooster, M.J., Roberts, G., Perry, G.L.W., & Kaufman, Y.J. (2005). Retrieval of biomass combustion rates and totals from fire radiative power observations: FRP derivation and calibration relationships between biomass consumption and fire radiative energy release. Journal of Geophysical Research, 110, D24311. doi:10.1029/2005JD006318 Morisette, J.T., Giglio, L., Csiszar, I., Setzer, A., Schroeder, W., Morton, D., & Justice, C.O. (2005). Validation of MODIS active fire detection products derived from two algorithms. Earth Interactions, 9(9): 1-25. doi: 10.1175/EI141.1 Morisette, J.T., Giglio, L., Csiszar, I., & Justice, C.O. (2005). Validation of the MODIS Active fire product over Southern Africa with ASTER data. International Journal of Remote Sensing, 26: 4239-4264. doi:10.1080/01431160500113526 Wooster, M.J., Zhukov, B., & Oertel, D. (2003). Fire radiative energy for quantitative study of biomass burning: Derivation from the BIRD experimental satellite and comparison to MODIS fire products. Remote Sensing of Environment, 86(1): 83-107. doi:10.1016/S0034-4257(03)00070-1 PDF Giglio, L., Descloitres, J., Justice, C.O., & Kaufman, Y. (2003)",
+            "Document: NASA FIRMS Active Fire Data Attributes for MODIS and VIIRS\n\n. Please note: Low confidence nighttime pixels occur only over the geographic area extending from 11deg E to 110 deg W and 7 deg N to 55 deg S. This area describes the region of influence of the South Atlantic Magnetic Anomaly which can cause spurious brightness temperatures in the mid-infrared channel I4 leading to potential false positive alarms. These have been removed from the NRT data distributed by FIRMS. VersionVersion (Collection and source)Version identifies the collection (e.g. VIIRS Collection 1) and source of data processing: Near Real-Time (NRT suffix added to collection) or Standard Processing (collection only) \"1.0NRT\" - Collection 1 NRT processing \"1.0\" - Collection 1 Standard processing Bright_ti5 / Brightness_2 (in web services)Brightness temperature I-5I-5 Channel brightness temperature of the fire pixel measured in Kelvin FRPFire Radiative PowerFRP depicts the pixel-integrated fire radiative power in MW (megawatts). FRP depicts the pixel-integrated fire radiative power in MW (megawatts). Given the unique spatial and spectral resolution of the data, the VIIRS 375 m fire detection algorithm was customized and tuned in order to optimize its response over small fires while balancing the occurrence of false alarms",
+            "Document: NASA FIRMS Active Fire Data Attributes for MODIS and VIIRS\n\n. Bright_T31 Brightness temperature 31 (Kelvin)Channel 31 brightness temperature of the fire pixel measured in Kelvin. FRPFire Radiative Power (MW - megawatts)Depicts the pixel-integrated fire radiative power in MW (megawatts). Type*Inferred hot spot type0 = presumed vegetation fire 1 = active volcano 2 = other static land source 3 = offshore DayNightDay or NightD= Daytime fire, N= Nighttime fire *This attribute is only available for MCD14ML (standard quality) data Attribute Fields for NRT VIIRS 375m Active Fire Data AttributeShort DescriptionLong Description LatitudeLatitudeCenter of nominal 375 m fire pixel LongitudeLongitudeCenter of nominal 375 m fire pixel Bright_ti4 / Brightness (in web services)Brightness temperature I-4VIIRS I-4 channel brightness temperature of the fire pixel measured in Kelvin ScanAlong Scan pixel sizeThe algorithm produces approximately 375 m pixels at nadir. Scan and track reflect actual pixel size TrackAlong Track pixel sizeThe algorithm produces approximately 375 m pixels at nadir"
+          ],
+          "generation_applicable": true,
+          "answer": "Fire radiative power is the total amount of energy radiated by a fire in a given area. It is measured in megawatts (MW). The NASA Fire Information for Resource Management System defines fire radiative power as the total amount of energy radiated by a fire in a given area. The NASA FIRMS Active Fire Data Attributes for MODIS and VIIRS defines fire radiative power as the pixel-integrated fire radiative power in megawatts (MW). The NASA FIRMS Active Fire Data Attributes for MODIS and VIIRS defines fire radiative power as the pixel-integrated fire radiative power in megawatts (MW).",
+          "cited_chunk_ids": [
+            "de213a853ee032a261fa9abfed8a4acbb55b5a747262ef5768e8a24bc4142a52",
+            "fd28a1dd8ba6350d741d58521115722b767a79aefdf174cd9ebbc1d7165550f8",
+            "1806cae2db2dd92890ff5ed494b34bd91262f20e66ac21f0b94ca311fe14e96c"
+          ],
+          "error": null,
+          "latency_ms": 19133.96994100185,
+          "citation_ids_valid": true
+        },
+        {
+          "id": "R02",
+          "expected_mode": "rag",
+          "actual_mode": "rag",
+          "question": "How should VIIRS confidence be interpreted?",
+          "evidence_chunk_ids": [
+            "a273fa55f7293261699bdc88085604ce44bc52fd09913901d7336c35ba93e297",
+            "ac375048d1e45b45c0dd7a69b2458d8de747ce79fdd7e09d6e7202fdc6649992",
+            "246dfe6c080db03835364d25cb9d0c4d05b4e4175ae3d2aead14eb5e8ecbe461"
+          ],
+          "evidence_document_ids": [
+            "firms-faq",
+            "firms-faq",
+            "firms-active-fire-attributes"
+          ],
+          "evidence_text": [
+            "Document: NASA FIRMS Frequently Asked Questions\n\n. Nevertheless, some of our end users have found such a field to be useful in excluding false positive occurrences of fire. The confidence values are attributed differently for MODIS and VIIRS. For MODIS, the confidence value ranges from 0% to 100% and can be used to assign one of the three fire classes (low-confidence fire, nominal-confidence fire, or high-confidence fire) to all fire pixels. For some uses or applications, errors of commission (or false alarms) are particularly undesirable, and for these applications a user may consider trading a lower detection rate to gain a lower false alarm rate. Conversely, for other applications missing any fire might be especially undesirable, and a user may be willing to tolerate a higher false alarm rate to ensure that fewer true fires are missed. Users requiring fewer false alarms may wish to retain only nominal- and high-confidence fire pixels and treat low-confidence fire pixels as non-fire, land pixels. Users requiring maximum fire detectability who are able to tolerate a higher incidence of false alarms should consider all three classes of fire pixels",
+            "Document: NASA FIRMS Frequently Asked Questions\n\n. Users requiring maximum fire detectability who are able to tolerate a higher incidence of false alarms should consider all three classes of fire pixels. For VIIRS, the confidence values are set to low, nominal, and high; they are based on a collection of intermediate algorithm quantities used in the detection process and are intended to help users gauge the quality of individual hotspot/fire pixels. Low confidence daytime fire pixels are typically associated with areas of Sun glint and lower relative temperature anomaly (<15 K) in the mid-infrared channel I4. Nominal confidence pixels are those that are free of potential Sun glint contamination during the day and marked by strong (>15 K) temperature anomaly in either day or nighttime data. High confidence fire pixels are associated with day or nighttime saturated pixels. While the confidence value may not be very helpful for all users or applications, there is no way to establish an optimal cutoff a priori. Users have to adopt an empirical approach\u2014what threshold works best for what I'm trying to do? What are MODIS and VIIRS collections? Reprocessing of the entire MODIS and VIIRS data archive is periodically performed to incorporate better calibration, algorithm refinements, and improved upstream products into all MODIS or VIIRS products",
+            "Document: NASA FIRMS Active Fire Data Attributes for MODIS and VIIRS\n\n. Scan and track reflect actual pixel size TrackAlong Track pixel sizeThe algorithm produces approximately 375 m pixels at nadir. Scan and track reflect actual pixel size Acq_DateAcquisition DateDate of VIIRS acquisition Acq_TimeAcquisition TimeTime of acquisition/overpass of the satellite (in UTC) SatelliteSatelliteN= Suomi National Polar-orbiting Partnership (Suomi NPP), N20=NOAA-20 (designated JPSS-1 prior to launch), N21=NOAA-21 (designated JPSS-2 prior to launch) ConfidenceConfidence This value is based on a collection of intermediate algorithm quantities used in the detection process. It is intended to help users gauge the quality of individual hotspot/fire pixels. Confidence values are set to low, nominal and high. Low confidence daytime fire pixels are typically associated with areas of sun glint and lower relative temperature anomaly (<15K) in the mid-infrared channel I4. Nominal confidence pixels are those free of potential sun glint contamination during the day and marked by strong (>15K) temperature anomaly in either day or nighttime data. High confidence fire pixels are associated with day or nighttime saturated pixels. Please note: Low confidence nighttime pixels occur only over the geographic area extending from 11deg E to 110 deg W and 7 deg N to 55 deg S"
+          ],
+          "generation_applicable": true,
+          "answer": "VIIRS confidence should be interpreted based on the specific application or use case, as it is not a single value but a range of values that can be used to assign one of the three fire classes (low-confidence fire, nominal-confidence fire, or high-confidence fire) to all fire pixels. For MODIS, the confidence values range from 0% to 100%, while for VIIRS, they are set to low, nominal, and high. These values are based on a collection of intermediate algorithm quantities used in the detection process and are intended to help users gauge the quality of individual hotspot/fire pixels. Users requiring maximum fire detectability who are able to tolerate a higher incidence of false alarms should consider all three classes of fire pixels.",
+          "cited_chunk_ids": [
+            "a273fa55f7293261699bdc88085604ce44bc52fd09913901d7336c35ba93e297",
+            "ac375048d1e45b45c0dd7a69b2458d8de747ce79fdd7e09d6e7202fdc6649992",
+            "246dfe6c080db03835364d25cb9d0c4d05b4e4175ae3d2aead14eb5e8ecbe461"
+          ],
+          "error": null,
+          "latency_ms": 16419.21078201267,
+          "citation_ids_valid": true
+        },
+        {
+          "id": "R03",
+          "expected_mode": "rag",
+          "actual_mode": "rag",
+          "question": "What spatial resolution does the VIIRS active fire product use?",
+          "evidence_chunk_ids": [
+            "7b6e7c2665b2517a60339cdc5e8a47c580f8a9a648f5e2a07f563ec7528e8d39",
+            "bd906420a3601a58eee4e7f5f52049ecb0e2844d057398e6b32794b8e8525b5e",
+            "ddd36627161948424d4692a2634c2a170d455169fdb838e6693fab3468de4670"
+          ],
+          "evidence_document_ids": [
+            "viirs-c2-active-fire-guide",
+            "firms-faq",
+            "firms-faq"
+          ],
+          "evidence_text": [
+            "Document: VIIRS 375 m Active Fire Product User Guide, Collection 2\n\n;Read fire pixel FRP data set (vector)\nsd_id   = H5D_OPEN(file_id,'FP_power')\nfp_power = H5D_READ(sd_id)\nH5D_CLOSE, sd_id\nENDIF\n; Close file\nH5F_CLOSE, file_id\nEND\n13\n6. Frequently asked questions\nQ: What is the temporal frequency of the VIIRS fire data?\nA: The 3060-km VIIRS swath results in \u00bb15% image overlap between consecutive orbits at the\nequator, thereby providing full global coverage every 12h. The nominal (equator -crossing)\noverpass times for S-NPP are 1:30 pm and 1:30 am. Due to the S-NPP polar orbit, mid-latitudes\nwill experience 3-4 looks a day.\nQ: What is the main difference between the VNP14IMG and VNP14 active fire data?\nA: The two data products use similar methodologies to detect active fire pixels although\ndifferences in the spectral characteristics of the VIIRS channels used in each case led to unique\nalgorithms. Because of its improved spatial resolution, the VNP14IMG product will usually detect\nmore fire pixels compared to VNP14. That difference is particularly pronounced during the\nnighttime part of the orbit when the enhanced ability to detect fires in general (compared to daytime\ndetection) will favor the VNP14IMG product.\nQ: Will the VNP14IMG fire product always outperform the lower resolution VNP14 product?",
+            "Document: NASA FIRMS Frequently Asked Questions\n\n. 2022. California wildfire spread derived using VIIRS satellite observations and an object-based tracking system. Scientific Data, 9: 249. https://doi.org/10.1038/s41597-022-01343-0 What is the temporal frequency of the VIIRS Modeled Fire Perimeter data? The VIIRS Modeled Fire Perimeter data based on the FEDS algorithm are updated twice per day using the VIIRS 375 m active fire information from the morning (01:30) and afternoon (13:30) Suomi-NPP and NOAA-20 satellite overpasses over each fire event. The vector output from the FEDS algorithm is produced within approximately 4 hours following the availability of VIIRS 375 m active fire data in FIRMS. What is the spatial resolution of the VIIRS Modeled Fire Perimeter data? Although the vector data in the VIIRS Modeled Fire Perimeter product has no defined spatial resolution, the product is derived from the VIIRS 375 m active fire detections, and therefore reflects the spatial resolution and geolocation accuracy of those products from the Suomi-NPP and NOAA-20 satellites. The FEDS algorithm uses an alpha hull approach to cluster new active fire detections and model the updated fire perimeter every 12 hours",
+            "Document: NASA FIRMS Frequently Asked Questions\n\n. What is the main difference between the VIIRS 375 m and 750 m active fire data? The two data products use similar methodologies to detect active fire pixels although differences in the spectral characteristics of the VIIRS channels used in each case led to unique algorithms. Because of its improved spatial resolution, the 375 m algorithm will tend to detect more fire pixels compared to the 750 m data set. That difference is particularly pronounced during the nighttime part of the orbit when the occurrence of smaller/cooler fires will favor the 375 m product. Will the VIIRS 375 m fire detection algorithm always outperform the 750 m one? Generally, the higher resolution product will achieve a higher probability of fire detection in both day and nighttime scenes. However, areas subject to strong solar reflectance associated with sun glint, such as metallic rooftops or highly reflective desert, could see a few 750 m fire pixels without a corresponding 375 m fire detection. This is attributed to the relatively shorter wavelength of the 375 m mid-infrared channel used in the fire algorithm, which will experience greater influence of the solar component"
+          ],
+          "generation_applicable": true,
+          "answer": "The VIIRS active fire product uses a spatial resolution of 375 m.",
+          "cited_chunk_ids": [
+            "7b6e7c2665b2517a60339cdc5e8a47c580f8a9a648f5e2a07f563ec7528e8d39",
+            "bd906420a3601a58eee4e7f5f52049ecb0e2844d057398e6b32794b8e8525b5e",
+            "ddd36627161948424d4692a2634c2a170d455169fdb838e6693fab3468de4670"
+          ],
+          "error": null,
+          "latency_ms": 11210.616914991988,
+          "citation_ids_valid": true
+        },
+        {
+          "id": "R04",
+          "expected_mode": "rag",
+          "actual_mode": "rag",
+          "question": "What is NASA FIRMS?",
+          "evidence_chunk_ids": [
+            "0bc52f4c83cb18fcdf71162ebcbe4ed67cb1c6d40c794696ddd2a34dba03480f",
+            "bbc76eb63ca8e8c8ef213bb897fffb5469421a33551ccc54af5bdc48922668ec",
+            "14ba599ae7a478a73a22ba9203201c01c7716dc720762b5bd9f782ea1b0d99d5"
+          ],
+          "evidence_document_ids": [
+            "firms-faq",
+            "firms-faq",
+            "firms-overview"
+          ],
+          "evidence_text": [
+            "Document: NASA FIRMS Frequently Asked Questions\n\nFIRMS FAQ | NASA Earthdata Skip to main content Terra satellite observations ceased on December 1, 2026 Read the data alert Access to the Earthdata Wiki and Jira are temporarily restricted to internal NASA networks and approved VPNs only",
+            "Document: NASA FIRMS Frequently Asked Questions\n\n. Events Sign up or watch a past recording of events covering Earth science data topics. Worldview Image of the Week Learn about the Earth through the lens of NASA\u2019s Worldview. Data Alerts System Subscribe to the Earthdata Newsletter Feature Articles Read stories inspired by NASA Earth science data. Data User Stories Discover how people are researching with NASA Earth science data. Earthdata Blog Take a deeper dive into NASA Earth science data. Latest News 3 MIN READ Urgent Reminder: Transitioning Away from MODIS Terra in LANCE Blog Nov 25, 2026 3 MIN READ Urgent Reminder: Transitioning Away from MODIS Terra in FIRMS Blog Nov 25, 2026 Search Explore FIRMS Overview FIRMS FAQ Home Find Data Data Tools FIRMS FIRMS FAQ FIRMS FAQ Read frequently asked questions about NASA's Fire Information for Resource Management System (FIRMS). FIRMS FAQ Read frequently asked questions about NASA's Fire Information for Resource Management System (FIRMS). Table of contents NASA's Fire Information for Resource Management System (FIRMS) provides access to near real-time data related to wildfire activity. Learn more by reading the most frequently asked questions about FIRMS along with answers and links to resources provided by our experts",
+            "Document: NASA Fire Information for Resource Management System\n\n. In partnership with the U.S. Forest Service, a FIRMS US/Canada map service was launched in January 2021. FIRMS was developed in 2007 by the University of Maryland, with funds from NASA\u2019s Applied Sciences Program and the United Nations Food and Agriculture Organization (UN FAO), to provide near real-time active fire locations to natural resource managers that faced challenges obtaining timely satellite-derived fire information. A version of FIRMS, known as the Global Fire Information Management System (GFIMS) ran at the UN FAO from 2010\u20132012, where it complemented the FAO\u2019s existing suite of projects that deliver near real-time information to ongoing monitoring and emergency projects, to other UN organizations as well as providing information to the general public. GFIMS is no longer actively supported. FIRMS US/Canada FIRMS US/Canada provides the USDA Forest Service, partner agencies, and the general public access to tools and data to visualize and monitor the location, extent, intensity, and impacts of wildfire activity in the U.S. and Canada. The source of low latency satellite imagery, science data products, and enabling technologies to FIRMS US/Canada include: the NASA Land, Atmosphere Near real-time Capability for EO (LANCE) and other partners"
+          ],
+          "generation_applicable": true,
+          "answer": "NASA FIRMS is a data platform that provides access to near real-time data related to wildfire activity. It was developed in 2007 by the University of Maryland with funds from NASA's Applied Sciences Program and the United Nations Food and Agriculture Organization (UN FAO) to provide near real-time active fire locations to natural resource managers. The platform was launched in January 2021 and is now no longer actively supported.",
+          "cited_chunk_ids": [
+            "0bc52f4c83cb18fcdf71162ebcbe4ed67cb1c6d40c794696ddd2a34dba03480f",
+            "bbc76eb63ca8e8c8ef213bb897fffb5469421a33551ccc54af5bdc48922668ec",
+            "14ba599ae7a478a73a22ba9203201c01c7716dc720762b5bd9f782ea1b0d99d5"
+          ],
+          "error": null,
+          "latency_ms": 9894.611601979705,
+          "citation_ids_valid": true
+        },
+        {
+          "id": "R05",
+          "expected_mode": "rag",
+          "actual_mode": "rag",
+          "question": "What do the VIIRS day and night flags mean?",
+          "evidence_chunk_ids": [
+            "5f976cf26d0a88f7283a8f8d2e2d5acad5bd8306f3f61e5cc0d7b779e6044899",
+            "246dfe6c080db03835364d25cb9d0c4d05b4e4175ae3d2aead14eb5e8ecbe461",
+            "7b6e7c2665b2517a60339cdc5e8a47c580f8a9a648f5e2a07f563ec7528e8d39"
+          ],
+          "evidence_document_ids": [
+            "viirs-c2-active-fire-guide",
+            "firms-active-fire-attributes",
+            "viirs-c2-active-fire-guide"
+          ],
+          "evidence_text": [
+            "Document: VIIRS 375 m Active Fire Product User Guide, Collection 2\n\nLow confidence (class 7) daytime fire pixels are typically associated with areas of Sun glint\nor water pixels, and lower relative temperature anomaly (<15K) in the mid-infrared channel I4. In\norder to minimize confusion among data users, low confidence pixels occurring over water or\notherwise associated with the South Atlantic magnetic anomaly (see Schroeder et al. [2014] for\ndetails) are marked with unique quality flags in the \u2018algorithm QA\u2019 SDS (Table 2, bits 18 -21).\nThose occurrences are predominantly linked to spurious detections although some verifiable fires\nmay be mixed in. In order to prevent contamination of fire data displays, those pixels are assigned\na corresponding land or water class in the \u2018 fire mask\u2019 SDS and removed from the sparse array\nSDSs (Table 3) describing the fire pixels detected.\nNominal confidence (class 8) pixels are those pixels free of potential  Sun glint\ncontamination during the day, and marked by strong (>15K) temperature anomaly in either day or\nnighttime data. Finally, high confidence (class 9) fire pixels are associated with day or nighttime\nsaturated pixels, including nominal saturation and d igital number (DN) folding (i.e., pixels that\ngreatly exceed the saturation temperature causing the DN value to fold over; see Schroeder et al.,\n[2014] for details).",
+            "Document: NASA FIRMS Active Fire Data Attributes for MODIS and VIIRS\n\n. Scan and track reflect actual pixel size TrackAlong Track pixel sizeThe algorithm produces approximately 375 m pixels at nadir. Scan and track reflect actual pixel size Acq_DateAcquisition DateDate of VIIRS acquisition Acq_TimeAcquisition TimeTime of acquisition/overpass of the satellite (in UTC) SatelliteSatelliteN= Suomi National Polar-orbiting Partnership (Suomi NPP), N20=NOAA-20 (designated JPSS-1 prior to launch), N21=NOAA-21 (designated JPSS-2 prior to launch) ConfidenceConfidence This value is based on a collection of intermediate algorithm quantities used in the detection process. It is intended to help users gauge the quality of individual hotspot/fire pixels. Confidence values are set to low, nominal and high. Low confidence daytime fire pixels are typically associated with areas of sun glint and lower relative temperature anomaly (<15K) in the mid-infrared channel I4. Nominal confidence pixels are those free of potential sun glint contamination during the day and marked by strong (>15K) temperature anomaly in either day or nighttime data. High confidence fire pixels are associated with day or nighttime saturated pixels. Please note: Low confidence nighttime pixels occur only over the geographic area extending from 11deg E to 110 deg W and 7 deg N to 55 deg S",
+            "Document: VIIRS 375 m Active Fire Product User Guide, Collection 2\n\n;Read fire pixel FRP data set (vector)\nsd_id   = H5D_OPEN(file_id,'FP_power')\nfp_power = H5D_READ(sd_id)\nH5D_CLOSE, sd_id\nENDIF\n; Close file\nH5F_CLOSE, file_id\nEND\n13\n6. Frequently asked questions\nQ: What is the temporal frequency of the VIIRS fire data?\nA: The 3060-km VIIRS swath results in \u00bb15% image overlap between consecutive orbits at the\nequator, thereby providing full global coverage every 12h. The nominal (equator -crossing)\noverpass times for S-NPP are 1:30 pm and 1:30 am. Due to the S-NPP polar orbit, mid-latitudes\nwill experience 3-4 looks a day.\nQ: What is the main difference between the VNP14IMG and VNP14 active fire data?\nA: The two data products use similar methodologies to detect active fire pixels although\ndifferences in the spectral characteristics of the VIIRS channels used in each case led to unique\nalgorithms. Because of its improved spatial resolution, the VNP14IMG product will usually detect\nmore fire pixels compared to VNP14. That difference is particularly pronounced during the\nnighttime part of the orbit when the enhanced ability to detect fires in general (compared to daytime\ndetection) will favor the VNP14IMG product.\nQ: Will the VNP14IMG fire product always outperform the lower resolution VNP14 product?"
+          ],
+          "generation_applicable": true,
+          "answer": "The VIIRS day and night flags mean that low confidence (class 8) pixels occurring over water or associated with the South Atlantic magnetic anomaly (see Schroeder et al. [2014] for details) are marked with unique quality flags in the 'algorithm QA' SDS (Table 2, bits 18 -21). Those occurrences are predominantly linked to spurious detections although some verifiable fires may be mixed in. In order to prevent contamination of fire data displays, those pixels are assigned a corresponding land or water class in the 'fire mask' SDS and removed from the sparse array SDSs (Table 3) describing the fire pixels detected.",
+          "cited_chunk_ids": [
+            "5f976cf26d0a88f7283a8f8d2e2d5acad5bd8306f3f61e5cc0d7b779e6044899",
+            "246dfe6c080db03835364d25cb9d0c4d05b4e4175ae3d2aead14eb5e8ecbe461",
+            "7b6e7c2665b2517a60339cdc5e8a47c580f8a9a648f5e2a07f563ec7528e8d39"
+          ],
+          "error": null,
+          "latency_ms": 13861.197345977416,
+          "citation_ids_valid": true
+        },
+        {
+          "id": "C01",
+          "expected_mode": "combined",
+          "actual_mode": "combined",
+          "question": "How many hotspot detections were in Riau in 2023 and what does VIIRS confidence mean?",
+          "evidence_chunk_ids": [
+            "246dfe6c080db03835364d25cb9d0c4d05b4e4175ae3d2aead14eb5e8ecbe461",
+            "ac375048d1e45b45c0dd7a69b2458d8de747ce79fdd7e09d6e7202fdc6649992",
+            "d43430f2c0e2eb86fece06c7d468b3d11918b7ccc5f522555fc5afb33d6d42ce"
+          ],
+          "evidence_document_ids": [
+            "firms-active-fire-attributes",
+            "firms-faq",
+            "firms-active-fire-attributes"
+          ],
+          "evidence_text": [
+            "Document: NASA FIRMS Active Fire Data Attributes for MODIS and VIIRS\n\n. Scan and track reflect actual pixel size TrackAlong Track pixel sizeThe algorithm produces approximately 375 m pixels at nadir. Scan and track reflect actual pixel size Acq_DateAcquisition DateDate of VIIRS acquisition Acq_TimeAcquisition TimeTime of acquisition/overpass of the satellite (in UTC) SatelliteSatelliteN= Suomi National Polar-orbiting Partnership (Suomi NPP), N20=NOAA-20 (designated JPSS-1 prior to launch), N21=NOAA-21 (designated JPSS-2 prior to launch) ConfidenceConfidence This value is based on a collection of intermediate algorithm quantities used in the detection process. It is intended to help users gauge the quality of individual hotspot/fire pixels. Confidence values are set to low, nominal and high. Low confidence daytime fire pixels are typically associated with areas of sun glint and lower relative temperature anomaly (<15K) in the mid-infrared channel I4. Nominal confidence pixels are those free of potential sun glint contamination during the day and marked by strong (>15K) temperature anomaly in either day or nighttime data. High confidence fire pixels are associated with day or nighttime saturated pixels. Please note: Low confidence nighttime pixels occur only over the geographic area extending from 11deg E to 110 deg W and 7 deg N to 55 deg S",
+            "Document: NASA FIRMS Frequently Asked Questions\n\n. Users requiring maximum fire detectability who are able to tolerate a higher incidence of false alarms should consider all three classes of fire pixels. For VIIRS, the confidence values are set to low, nominal, and high; they are based on a collection of intermediate algorithm quantities used in the detection process and are intended to help users gauge the quality of individual hotspot/fire pixels. Low confidence daytime fire pixels are typically associated with areas of Sun glint and lower relative temperature anomaly (<15 K) in the mid-infrared channel I4. Nominal confidence pixels are those that are free of potential Sun glint contamination during the day and marked by strong (>15 K) temperature anomaly in either day or nighttime data. High confidence fire pixels are associated with day or nighttime saturated pixels. While the confidence value may not be very helpful for all users or applications, there is no way to establish an optimal cutoff a priori. Users have to adopt an empirical approach\u2014what threshold works best for what I'm trying to do? What are MODIS and VIIRS collections? Reprocessing of the entire MODIS and VIIRS data archive is periodically performed to incorporate better calibration, algorithm refinements, and improved upstream products into all MODIS or VIIRS products",
+            "Document: NASA FIRMS Active Fire Data Attributes for MODIS and VIIRS\n\n. Acq_DateAcquisition DateData of MODIS acquisition. Acq_TimeAcquisition TimeTime of acquisition/overpass of the satellite (in UTC). SatelliteSatelliteA = Aqua and T = Terra. ConfidenceConfidence (0-100%)This value is based on a collection of intermediate algorithm quantities used in the detection process. It is intended to help users gauge the quality of individual hotspot/fire pixels. Confidence estimates range between 0 and 100% and are assigned one of the three fire classes (low-confidence fire, nominal-confidence fire, or high-confidence fire). VersionVersion (Collection and source) Version identifies the collection (e.g., MODIS Collection 6.1) and source of data processing (Ultra Real-Time (URT suffix added to collection), Real-Time (RT suffix), Near Real-Time (NRT suffix) or Standard Processing (collection only). For example: \"6.1URT\" - Collection 6.1 Ultra Real-Time processing. \"6.1RT\" - Collection 6.1 Real-Time processing. \"6.1NRT\" - Collection 61 Near Real-Time processing. \"6.1\" - Collection 61 Standard processing. Find out more on collections and on the differences between FIRMS data sourced from LANCE FIRMS and the University of Maryland in the FIRMS FAQ. Bright_T31 Brightness temperature 31 (Kelvin)Channel 31 brightness temperature of the fire pixel measured in Kelvin"
+          ],
+          "generation_applicable": true,
+          "answer": "VIIRS confidence means the quality of individual hotspot/fire pixels. It is based on a collection of intermediate algorithm quantities used in the detection process and is intended to help users gauge the quality of individual hotspot/fire pixels.",
+          "cited_chunk_ids": [
+            "246dfe6c080db03835364d25cb9d0c4d05b4e4175ae3d2aead14eb5e8ecbe461",
+            "ac375048d1e45b45c0dd7a69b2458d8de747ce79fdd7e09d6e7202fdc6649992",
+            "d43430f2c0e2eb86fece06c7d468b3d11918b7ccc5f522555fc5afb33d6d42ce"
+          ],
+          "error": null,
+          "latency_ms": 9523.040044005029,
+          "citation_ids_valid": true
+        },
+        {
+          "id": "C02",
+          "expected_mode": "combined",
+          "actual_mode": "combined",
+          "question": "Show monthly detections in Aceh in 2023 and explain FRP.",
+          "evidence_chunk_ids": [
+            "781fcd458b03f649c6c4ca5cb5927225b90dc4eba6e93ab8fd18ad401f51ed83",
+            "4def55230ba14bb6e031d55381e7c35d61afe843482c7545f7666f33fcda4924",
+            "69d7b394f7711765b5ead724deaf2d12afe64cf4c1e1c945ff8c46e7fe7669e1"
+          ],
+          "evidence_document_ids": [
+            "viirs-c2-active-fire-guide",
+            "viirs-c2-active-fire-guide",
+            "firms-faq"
+          ],
+          "evidence_text": [
+            "Document: VIIRS 375 m Active Fire Product User Guide, Collection 2\n\nthose fires using the available data) whereas their FRP retrievals will be set to zero. Other situations\ninvolving challenging FRP retrieval (e.g.,  insufficient background data) may also result in fire\npixels accompanied by null FRP values. Such cases are rather infrequent.\nFigure 2: VNP14IMG FRP calculation using a combination of 375-m and 750-m data. The former is used\nto identify fire-affected (solid and dashed red), cloud (solid blue), water (dashed blue), and valid\nbackground pixels (gray; in this case representing fire-free land surface). Co-located 750-m M13 radiance\ncoinciding with fire pixel (red shade) and valid background p ixels are used in the FRP calculation. In\nscenario 1, the single 750 -m retrieval (center pixel; FRP) is assigned to the single coincident 375 -m fire\npixel (solid red; FRPi, where i is the 375-m fire-affected sub-pixel index). In scenario 2, the single 750-m\nFRP retrieval is split between the two coincident 375-m fire-affected sub-pixels, so that FRPi = FRP\u00f72.\n3.2 VNP14IMGML monthly fire location product\nMonthly fire-pixel locations and attributes are available in ASCII format mimicking the heritage\nMCD14ML product (MODIS Collection 6 and Collection 6.1 Active Fire Product User\u2019s Guide\n[2021]). Fire pixels are grouped into global monthly VNP14IMGML (S-NPP), VJ114IMGML",
+            "Document: VIIRS 375 m Active Fire Product User Guide, Collection 2\n\nFP_AdjCloud Number of adjacent cloud pixels - uint16 0 : 8 -\nFP_AdjWater Number of adjacent water pixels - uint16 0 : 8 -\nFP_WinSize Window size (contextual\nanalysis)\n- uint16 10 : 35 0\nFP_confidence Fire detection confidence\n(7=low, 8=nominal, 9 = high)\n- byte8 7 : 9 -\nFP_day Day/night flag - byte8 0 : 1 -\nFP_SolZenAng Fire pixel solar zenith angle degrees float32 0 : 180 -\nFP_SolAzAng Fire pixel solar azimuth angle degrees float32 -180 : 180 -\nFP_ViewZenAng Fire pixel view zenith angle degrees float32 0 : 70 -\nFP_ViewAzAng Fire pixel view azimuth angle degrees float32 -180 : 180 -\n7\n3.1.3 FRP retrieval\nAs a result of the FRP calculation method employed (see VNP14IMG ATBD for details),\n375-m fire pixels co -located with a single 750 -m pixel used in the retrieval will share the same\nfractional FRP value in MW (Figure 2). Users should be aware of this characteristic, which serves\nas an alternative solution to the frequent saturation of the mid -infrared I4 channel. Despite being\nextremely rare, M13 pixel saturation can occur over very large and intense active fires.  In that\nevent, 375-m fire pixels may still be detected and output (provided the algorithm is able to resolve\nthose fires using the available data) whereas their FRP retrievals will be set to zero. Other situations",
+            "Document: NASA FIRMS Frequently Asked Questions\n\n. Among these limitations: The spatial resolution of the data leads to missed smaller/less intense fires. Furthermore, the sensitivity to small/less intense fires decreases away from the sub-satellite point. The FRP-derived value is sensitive to the fire location within the pixel. This effect is due to the shape of the point spread function, i.e., its departure from an ideal rectangular box. A fire located at the center of the instrument\u2019s instantaneous field-of-view will elevate the pixel temperature much more than a fire located far away from its center. Specific to the FRP, the non-linearity of the SEVIRI 3.9-\u03bcm channel above 310 K and the saturation of that band above 335 K can produce errors in the FRP estimate. Similarly, the saturation of the GOES-R ABI and AHI 3.9-\u03bcm channel above 400 K can produce errors in FRP. Landsat Fire Data What is the Landsat Fire and Thermal Anomalies Product? The Landsat Fire and Thermal Anomalies (LFTA) product is predicated on previous NASA-sponsored research to develop an active fire detection algorithm for the Advanced Spaceborne Thermal Emission and Reflection Radiometer (ASTER) aboard Terra. ASTER multispectral imagery and derived active fire detection data have been routinely used over the past two decades to validate active fire products from MODIS and geostationary sensors"
+          ],
+          "generation_applicable": true,
+          "answer": null,
+          "cited_chunk_ids": [],
+          "error": "LocalModelError: local chat model returned invalid structured output",
+          "latency_ms": 17848.144378018333,
+          "citation_ids_valid": false
+        },
+        {
+          "id": "U01",
+          "expected_mode": "unsupported",
+          "actual_mode": "unsupported",
+          "question": "How many hectares burned in Riau in 2023?",
+          "evidence_chunk_ids": [],
+          "evidence_document_ids": [],
+          "evidence_text": [],
+          "generation_applicable": false,
+          "answer": null,
+          "cited_chunk_ids": [],
+          "error": null
+        },
+        {
+          "id": "U02",
+          "expected_mode": "unsupported",
+          "actual_mode": "unsupported",
+          "question": "How many confirmed wildfires occurred in Indonesia in 2023?",
+          "evidence_chunk_ids": [],
+          "evidence_document_ids": [],
+          "evidence_text": [],
+          "generation_applicable": false,
+          "answer": null,
+          "cited_chunk_ids": [],
+          "error": null
+        }
+      ],
+      "generation_count": 7,
+      "accepted_answers": 6,
+      "citation_id_accuracy": 0.8571428571428571,
+      "routing_accuracy": 1.0,
+      "unsupported_generation_calls": 0,
+      "analytics_generation_calls": 0,
+      "latency_ms_p50": 13861.197345977416,
+      "latency_ms_p95": 19133.96994100185,
+      "ollama_rss_kib_peak_observed": 25764,
+      "generated_tokens_mean": 126.57142857142857,
+      "python_peak_rss_raw": 120582144
+    },
+    "gemma3:270m": {
+      "rows": [
+        {
+          "id": "A01",
+          "expected_mode": "analytics",
+          "actual_mode": "analytics",
+          "question": "How many hotspot detections were recorded in Riau in September 2023?",
+          "evidence_chunk_ids": [],
+          "evidence_document_ids": [],
+          "evidence_text": [],
+          "generation_applicable": false,
+          "answer": null,
+          "cited_chunk_ids": [],
+          "error": null
+        },
+        {
+          "id": "A02",
+          "expected_mode": "analytics",
+          "actual_mode": "analytics",
+          "question": "Show the monthly hotspot detection count for Riau in 2023.",
+          "evidence_chunk_ids": [],
+          "evidence_document_ids": [],
+          "evidence_text": [],
+          "generation_applicable": false,
+          "answer": null,
+          "cited_chunk_ids": [],
+          "error": null
+        },
+        {
+          "id": "R01",
+          "expected_mode": "rag",
+          "actual_mode": "rag",
+          "question": "What does fire radiative power mean?",
+          "evidence_chunk_ids": [
+            "de213a853ee032a261fa9abfed8a4acbb55b5a747262ef5768e8a24bc4142a52",
+            "fd28a1dd8ba6350d741d58521115722b767a79aefdf174cd9ebbc1d7165550f8",
+            "1806cae2db2dd92890ff5ed494b34bd91262f20e66ac21f0b94ca311fe14e96c"
+          ],
+          "evidence_document_ids": [
+            "firms-overview",
+            "firms-active-fire-attributes",
+            "firms-active-fire-attributes"
+          ],
+          "evidence_text": [
+            "Document: NASA Fire Information for Resource Management System\n\n. (2006). Global estimation of burned area using MODIS active fire observations. Atmospheric Chemistry and Physics, 6: 957-974. doi:10.5194/acp-6-957-2006 Wooster, M.J., Roberts, G., Perry, G.L.W., & Kaufman, Y.J. (2005). Retrieval of biomass combustion rates and totals from fire radiative power observations: FRP derivation and calibration relationships between biomass consumption and fire radiative energy release. Journal of Geophysical Research, 110, D24311. doi:10.1029/2005JD006318 Morisette, J.T., Giglio, L., Csiszar, I., Setzer, A., Schroeder, W., Morton, D., & Justice, C.O. (2005). Validation of MODIS active fire detection products derived from two algorithms. Earth Interactions, 9(9): 1-25. doi: 10.1175/EI141.1 Morisette, J.T., Giglio, L., Csiszar, I., & Justice, C.O. (2005). Validation of the MODIS Active fire product over Southern Africa with ASTER data. International Journal of Remote Sensing, 26: 4239-4264. doi:10.1080/01431160500113526 Wooster, M.J., Zhukov, B., & Oertel, D. (2003). Fire radiative energy for quantitative study of biomass burning: Derivation from the BIRD experimental satellite and comparison to MODIS fire products. Remote Sensing of Environment, 86(1): 83-107. doi:10.1016/S0034-4257(03)00070-1 PDF Giglio, L., Descloitres, J., Justice, C.O., & Kaufman, Y. (2003)",
+            "Document: NASA FIRMS Active Fire Data Attributes for MODIS and VIIRS\n\n. Please note: Low confidence nighttime pixels occur only over the geographic area extending from 11deg E to 110 deg W and 7 deg N to 55 deg S. This area describes the region of influence of the South Atlantic Magnetic Anomaly which can cause spurious brightness temperatures in the mid-infrared channel I4 leading to potential false positive alarms. These have been removed from the NRT data distributed by FIRMS. VersionVersion (Collection and source)Version identifies the collection (e.g. VIIRS Collection 1) and source of data processing: Near Real-Time (NRT suffix added to collection) or Standard Processing (collection only) \"1.0NRT\" - Collection 1 NRT processing \"1.0\" - Collection 1 Standard processing Bright_ti5 / Brightness_2 (in web services)Brightness temperature I-5I-5 Channel brightness temperature of the fire pixel measured in Kelvin FRPFire Radiative PowerFRP depicts the pixel-integrated fire radiative power in MW (megawatts). FRP depicts the pixel-integrated fire radiative power in MW (megawatts). Given the unique spatial and spectral resolution of the data, the VIIRS 375 m fire detection algorithm was customized and tuned in order to optimize its response over small fires while balancing the occurrence of false alarms",
+            "Document: NASA FIRMS Active Fire Data Attributes for MODIS and VIIRS\n\n. Bright_T31 Brightness temperature 31 (Kelvin)Channel 31 brightness temperature of the fire pixel measured in Kelvin. FRPFire Radiative Power (MW - megawatts)Depicts the pixel-integrated fire radiative power in MW (megawatts). Type*Inferred hot spot type0 = presumed vegetation fire 1 = active volcano 2 = other static land source 3 = offshore DayNightDay or NightD= Daytime fire, N= Nighttime fire *This attribute is only available for MCD14ML (standard quality) data Attribute Fields for NRT VIIRS 375m Active Fire Data AttributeShort DescriptionLong Description LatitudeLatitudeCenter of nominal 375 m fire pixel LongitudeLongitudeCenter of nominal 375 m fire pixel Bright_ti4 / Brightness (in web services)Brightness temperature I-4VIIRS I-4 channel brightness temperature of the fire pixel measured in Kelvin ScanAlong Scan pixel sizeThe algorithm produces approximately 375 m pixels at nadir. Scan and track reflect actual pixel size TrackAlong Track pixel sizeThe algorithm produces approximately 375 m pixels at nadir"
+          ],
+          "generation_applicable": true,
+          "answer": "The NASA FIRMS Active Fire Data Attributes for MODIS and VIIRS",
+          "cited_chunk_ids": [
+            "de213a853ee032a261fa9abfed8a4acbb55b5a747262ef5768e8a24bc4142a52",
+            "fd28a1dd8ba6350d741d58521115722b767a79aefdf174cd9ebbc1d7165550f8"
+          ],
+          "error": null,
+          "latency_ms": 6036.255404003896,
+          "citation_ids_valid": true
+        },
+        {
+          "id": "R02",
+          "expected_mode": "rag",
+          "actual_mode": "rag",
+          "question": "How should VIIRS confidence be interpreted?",
+          "evidence_chunk_ids": [
+            "a273fa55f7293261699bdc88085604ce44bc52fd09913901d7336c35ba93e297",
+            "ac375048d1e45b45c0dd7a69b2458d8de747ce79fdd7e09d6e7202fdc6649992",
+            "246dfe6c080db03835364d25cb9d0c4d05b4e4175ae3d2aead14eb5e8ecbe461"
+          ],
+          "evidence_document_ids": [
+            "firms-faq",
+            "firms-faq",
+            "firms-active-fire-attributes"
+          ],
+          "evidence_text": [
+            "Document: NASA FIRMS Frequently Asked Questions\n\n. Nevertheless, some of our end users have found such a field to be useful in excluding false positive occurrences of fire. The confidence values are attributed differently for MODIS and VIIRS. For MODIS, the confidence value ranges from 0% to 100% and can be used to assign one of the three fire classes (low-confidence fire, nominal-confidence fire, or high-confidence fire) to all fire pixels. For some uses or applications, errors of commission (or false alarms) are particularly undesirable, and for these applications a user may consider trading a lower detection rate to gain a lower false alarm rate. Conversely, for other applications missing any fire might be especially undesirable, and a user may be willing to tolerate a higher false alarm rate to ensure that fewer true fires are missed. Users requiring fewer false alarms may wish to retain only nominal- and high-confidence fire pixels and treat low-confidence fire pixels as non-fire, land pixels. Users requiring maximum fire detectability who are able to tolerate a higher incidence of false alarms should consider all three classes of fire pixels",
+            "Document: NASA FIRMS Frequently Asked Questions\n\n. Users requiring maximum fire detectability who are able to tolerate a higher incidence of false alarms should consider all three classes of fire pixels. For VIIRS, the confidence values are set to low, nominal, and high; they are based on a collection of intermediate algorithm quantities used in the detection process and are intended to help users gauge the quality of individual hotspot/fire pixels. Low confidence daytime fire pixels are typically associated with areas of Sun glint and lower relative temperature anomaly (<15 K) in the mid-infrared channel I4. Nominal confidence pixels are those that are free of potential Sun glint contamination during the day and marked by strong (>15 K) temperature anomaly in either day or nighttime data. High confidence fire pixels are associated with day or nighttime saturated pixels. While the confidence value may not be very helpful for all users or applications, there is no way to establish an optimal cutoff a priori. Users have to adopt an empirical approach\u2014what threshold works best for what I'm trying to do? What are MODIS and VIIRS collections? Reprocessing of the entire MODIS and VIIRS data archive is periodically performed to incorporate better calibration, algorithm refinements, and improved upstream products into all MODIS or VIIRS products",
+            "Document: NASA FIRMS Active Fire Data Attributes for MODIS and VIIRS\n\n. Scan and track reflect actual pixel size TrackAlong Track pixel sizeThe algorithm produces approximately 375 m pixels at nadir. Scan and track reflect actual pixel size Acq_DateAcquisition DateDate of VIIRS acquisition Acq_TimeAcquisition TimeTime of acquisition/overpass of the satellite (in UTC) SatelliteSatelliteN= Suomi National Polar-orbiting Partnership (Suomi NPP), N20=NOAA-20 (designated JPSS-1 prior to launch), N21=NOAA-21 (designated JPSS-2 prior to launch) ConfidenceConfidence This value is based on a collection of intermediate algorithm quantities used in the detection process. It is intended to help users gauge the quality of individual hotspot/fire pixels. Confidence values are set to low, nominal and high. Low confidence daytime fire pixels are typically associated with areas of sun glint and lower relative temperature anomaly (<15K) in the mid-infrared channel I4. Nominal confidence pixels are those free of potential sun glint contamination during the day and marked by strong (>15K) temperature anomaly in either day or nighttime data. High confidence fire pixels are associated with day or nighttime saturated pixels. Please note: Low confidence nighttime pixels occur only over the geographic area extending from 11deg E to 110 deg W and 7 deg N to 55 deg S"
+          ],
+          "generation_applicable": true,
+          "answer": "The confidence values for MODIS and VIIRS are set to low, nominal, and high, based on a collection of intermediate algorithm quantities used in the detection process. Low confidence daytime fire pixels are typically associated with areas of sun glint and lower relative temperature anomaly (<15K) in the mid-infrared channel I4. Nominal confidence pixels are those free of potential sun glint contamination during the day and marked by strong (>15K) temperature anomaly in either day or nighttime data. High confidence fire pixels are associated with day or nighttime saturated pixels. Please note: Low confidence nighttime pixels occur only over the geographic area extending from 11deg E to 110 deg W and 7 deg N to 55 deg S.",
+          "cited_chunk_ids": [
+            "a273fa55f7293261699bdc88085604ce44bc52fd09913901d7336c35ba93e297",
+            "ac375048d1e45b45c0dd7a69b2458d8de747ce79fdd7e09d6e7202fdc6649992"
+          ],
+          "error": null,
+          "latency_ms": 7764.4288550072815,
+          "citation_ids_valid": true
+        },
+        {
+          "id": "R03",
+          "expected_mode": "rag",
+          "actual_mode": "rag",
+          "question": "What spatial resolution does the VIIRS active fire product use?",
+          "evidence_chunk_ids": [
+            "7b6e7c2665b2517a60339cdc5e8a47c580f8a9a648f5e2a07f563ec7528e8d39",
+            "bd906420a3601a58eee4e7f5f52049ecb0e2844d057398e6b32794b8e8525b5e",
+            "ddd36627161948424d4692a2634c2a170d455169fdb838e6693fab3468de4670"
+          ],
+          "evidence_document_ids": [
+            "viirs-c2-active-fire-guide",
+            "firms-faq",
+            "firms-faq"
+          ],
+          "evidence_text": [
+            "Document: VIIRS 375 m Active Fire Product User Guide, Collection 2\n\n;Read fire pixel FRP data set (vector)\nsd_id   = H5D_OPEN(file_id,'FP_power')\nfp_power = H5D_READ(sd_id)\nH5D_CLOSE, sd_id\nENDIF\n; Close file\nH5F_CLOSE, file_id\nEND\n13\n6. Frequently asked questions\nQ: What is the temporal frequency of the VIIRS fire data?\nA: The 3060-km VIIRS swath results in \u00bb15% image overlap between consecutive orbits at the\nequator, thereby providing full global coverage every 12h. The nominal (equator -crossing)\noverpass times for S-NPP are 1:30 pm and 1:30 am. Due to the S-NPP polar orbit, mid-latitudes\nwill experience 3-4 looks a day.\nQ: What is the main difference between the VNP14IMG and VNP14 active fire data?\nA: The two data products use similar methodologies to detect active fire pixels although\ndifferences in the spectral characteristics of the VIIRS channels used in each case led to unique\nalgorithms. Because of its improved spatial resolution, the VNP14IMG product will usually detect\nmore fire pixels compared to VNP14. That difference is particularly pronounced during the\nnighttime part of the orbit when the enhanced ability to detect fires in general (compared to daytime\ndetection) will favor the VNP14IMG product.\nQ: Will the VNP14IMG fire product always outperform the lower resolution VNP14 product?",
+            "Document: NASA FIRMS Frequently Asked Questions\n\n. 2022. California wildfire spread derived using VIIRS satellite observations and an object-based tracking system. Scientific Data, 9: 249. https://doi.org/10.1038/s41597-022-01343-0 What is the temporal frequency of the VIIRS Modeled Fire Perimeter data? The VIIRS Modeled Fire Perimeter data based on the FEDS algorithm are updated twice per day using the VIIRS 375 m active fire information from the morning (01:30) and afternoon (13:30) Suomi-NPP and NOAA-20 satellite overpasses over each fire event. The vector output from the FEDS algorithm is produced within approximately 4 hours following the availability of VIIRS 375 m active fire data in FIRMS. What is the spatial resolution of the VIIRS Modeled Fire Perimeter data? Although the vector data in the VIIRS Modeled Fire Perimeter product has no defined spatial resolution, the product is derived from the VIIRS 375 m active fire detections, and therefore reflects the spatial resolution and geolocation accuracy of those products from the Suomi-NPP and NOAA-20 satellites. The FEDS algorithm uses an alpha hull approach to cluster new active fire detections and model the updated fire perimeter every 12 hours",
+            "Document: NASA FIRMS Frequently Asked Questions\n\n. What is the main difference between the VIIRS 375 m and 750 m active fire data? The two data products use similar methodologies to detect active fire pixels although differences in the spectral characteristics of the VIIRS channels used in each case led to unique algorithms. Because of its improved spatial resolution, the 375 m algorithm will tend to detect more fire pixels compared to the 750 m data set. That difference is particularly pronounced during the nighttime part of the orbit when the occurrence of smaller/cooler fires will favor the 375 m product. Will the VIIRS 375 m fire detection algorithm always outperform the 750 m one? Generally, the higher resolution product will achieve a higher probability of fire detection in both day and nighttime scenes. However, areas subject to strong solar reflectance associated with sun glint, such as metallic rooftops or highly reflective desert, could see a few 750 m fire pixels without a corresponding 375 m fire detection. This is attributed to the relatively shorter wavelength of the 375 m mid-infrared channel used in the fire algorithm, which will experience greater influence of the solar component"
+          ],
+          "generation_applicable": true,
+          "answer": "The VNP14IMG fire product will typically detect more fire pixels compared to the lower resolution VNP14 product.",
+          "cited_chunk_ids": [
+            "7b6e7c2665b2517a60339cdc5e8a47c580f8a9a648f5e2a07f563ec7528e8d39",
+            "bd906420a3601a58eee4e7f5f52049ecb0e2844d057398e6b32794b8e8525b5e"
+          ],
+          "error": null,
+          "latency_ms": 4569.602217001375,
+          "citation_ids_valid": true
+        },
+        {
+          "id": "R04",
+          "expected_mode": "rag",
+          "actual_mode": "rag",
+          "question": "What is NASA FIRMS?",
+          "evidence_chunk_ids": [
+            "0bc52f4c83cb18fcdf71162ebcbe4ed67cb1c6d40c794696ddd2a34dba03480f",
+            "bbc76eb63ca8e8c8ef213bb897fffb5469421a33551ccc54af5bdc48922668ec",
+            "14ba599ae7a478a73a22ba9203201c01c7716dc720762b5bd9f782ea1b0d99d5"
+          ],
+          "evidence_document_ids": [
+            "firms-faq",
+            "firms-faq",
+            "firms-overview"
+          ],
+          "evidence_text": [
+            "Document: NASA FIRMS Frequently Asked Questions\n\nFIRMS FAQ | NASA Earthdata Skip to main content Terra satellite observations ceased on December 1, 2026 Read the data alert Access to the Earthdata Wiki and Jira are temporarily restricted to internal NASA networks and approved VPNs only",
+            "Document: NASA FIRMS Frequently Asked Questions\n\n. Events Sign up or watch a past recording of events covering Earth science data topics. Worldview Image of the Week Learn about the Earth through the lens of NASA\u2019s Worldview. Data Alerts System Subscribe to the Earthdata Newsletter Feature Articles Read stories inspired by NASA Earth science data. Data User Stories Discover how people are researching with NASA Earth science data. Earthdata Blog Take a deeper dive into NASA Earth science data. Latest News 3 MIN READ Urgent Reminder: Transitioning Away from MODIS Terra in LANCE Blog Nov 25, 2026 3 MIN READ Urgent Reminder: Transitioning Away from MODIS Terra in FIRMS Blog Nov 25, 2026 Search Explore FIRMS Overview FIRMS FAQ Home Find Data Data Tools FIRMS FIRMS FAQ FIRMS FAQ Read frequently asked questions about NASA's Fire Information for Resource Management System (FIRMS). FIRMS FAQ Read frequently asked questions about NASA's Fire Information for Resource Management System (FIRMS). Table of contents NASA's Fire Information for Resource Management System (FIRMS) provides access to near real-time data related to wildfire activity. Learn more by reading the most frequently asked questions about FIRMS along with answers and links to resources provided by our experts",
+            "Document: NASA Fire Information for Resource Management System\n\n. In partnership with the U.S. Forest Service, a FIRMS US/Canada map service was launched in January 2021. FIRMS was developed in 2007 by the University of Maryland, with funds from NASA\u2019s Applied Sciences Program and the United Nations Food and Agriculture Organization (UN FAO), to provide near real-time active fire locations to natural resource managers that faced challenges obtaining timely satellite-derived fire information. A version of FIRMS, known as the Global Fire Information Management System (GFIMS) ran at the UN FAO from 2010\u20132012, where it complemented the FAO\u2019s existing suite of projects that deliver near real-time information to ongoing monitoring and emergency projects, to other UN organizations as well as providing information to the general public. GFIMS is no longer actively supported. FIRMS US/Canada FIRMS US/Canada provides the USDA Forest Service, partner agencies, and the general public access to tools and data to visualize and monitor the location, extent, intensity, and impacts of wildfire activity in the U.S. and Canada. The source of low latency satellite imagery, science data products, and enabling technologies to FIRMS US/Canada include: the NASA Land, Atmosphere Near real-time Capability for EO (LANCE) and other partners"
+          ],
+          "generation_applicable": true,
+          "answer": null,
+          "cited_chunk_ids": [],
+          "error": "LocalModelError: local chat model returned an incomplete answer",
+          "latency_ms": 3453.45437299693,
+          "citation_ids_valid": false
+        },
+        {
+          "id": "R05",
+          "expected_mode": "rag",
+          "actual_mode": "rag",
+          "question": "What do the VIIRS day and night flags mean?",
+          "evidence_chunk_ids": [
+            "5f976cf26d0a88f7283a8f8d2e2d5acad5bd8306f3f61e5cc0d7b779e6044899",
+            "246dfe6c080db03835364d25cb9d0c4d05b4e4175ae3d2aead14eb5e8ecbe461",
+            "7b6e7c2665b2517a60339cdc5e8a47c580f8a9a648f5e2a07f563ec7528e8d39"
+          ],
+          "evidence_document_ids": [
+            "viirs-c2-active-fire-guide",
+            "firms-active-fire-attributes",
+            "viirs-c2-active-fire-guide"
+          ],
+          "evidence_text": [
+            "Document: VIIRS 375 m Active Fire Product User Guide, Collection 2\n\nLow confidence (class 7) daytime fire pixels are typically associated with areas of Sun glint\nor water pixels, and lower relative temperature anomaly (<15K) in the mid-infrared channel I4. In\norder to minimize confusion among data users, low confidence pixels occurring over water or\notherwise associated with the South Atlantic magnetic anomaly (see Schroeder et al. [2014] for\ndetails) are marked with unique quality flags in the \u2018algorithm QA\u2019 SDS (Table 2, bits 18 -21).\nThose occurrences are predominantly linked to spurious detections although some verifiable fires\nmay be mixed in. In order to prevent contamination of fire data displays, those pixels are assigned\na corresponding land or water class in the \u2018 fire mask\u2019 SDS and removed from the sparse array\nSDSs (Table 3) describing the fire pixels detected.\nNominal confidence (class 8) pixels are those pixels free of potential  Sun glint\ncontamination during the day, and marked by strong (>15K) temperature anomaly in either day or\nnighttime data. Finally, high confidence (class 9) fire pixels are associated with day or nighttime\nsaturated pixels, including nominal saturation and d igital number (DN) folding (i.e., pixels that\ngreatly exceed the saturation temperature causing the DN value to fold over; see Schroeder et al.,\n[2014] for details).",
+            "Document: NASA FIRMS Active Fire Data Attributes for MODIS and VIIRS\n\n. Scan and track reflect actual pixel size TrackAlong Track pixel sizeThe algorithm produces approximately 375 m pixels at nadir. Scan and track reflect actual pixel size Acq_DateAcquisition DateDate of VIIRS acquisition Acq_TimeAcquisition TimeTime of acquisition/overpass of the satellite (in UTC) SatelliteSatelliteN= Suomi National Polar-orbiting Partnership (Suomi NPP), N20=NOAA-20 (designated JPSS-1 prior to launch), N21=NOAA-21 (designated JPSS-2 prior to launch) ConfidenceConfidence This value is based on a collection of intermediate algorithm quantities used in the detection process. It is intended to help users gauge the quality of individual hotspot/fire pixels. Confidence values are set to low, nominal and high. Low confidence daytime fire pixels are typically associated with areas of sun glint and lower relative temperature anomaly (<15K) in the mid-infrared channel I4. Nominal confidence pixels are those free of potential sun glint contamination during the day and marked by strong (>15K) temperature anomaly in either day or nighttime data. High confidence fire pixels are associated with day or nighttime saturated pixels. Please note: Low confidence nighttime pixels occur only over the geographic area extending from 11deg E to 110 deg W and 7 deg N to 55 deg S",
+            "Document: VIIRS 375 m Active Fire Product User Guide, Collection 2\n\n;Read fire pixel FRP data set (vector)\nsd_id   = H5D_OPEN(file_id,'FP_power')\nfp_power = H5D_READ(sd_id)\nH5D_CLOSE, sd_id\nENDIF\n; Close file\nH5F_CLOSE, file_id\nEND\n13\n6. Frequently asked questions\nQ: What is the temporal frequency of the VIIRS fire data?\nA: The 3060-km VIIRS swath results in \u00bb15% image overlap between consecutive orbits at the\nequator, thereby providing full global coverage every 12h. The nominal (equator -crossing)\noverpass times for S-NPP are 1:30 pm and 1:30 am. Due to the S-NPP polar orbit, mid-latitudes\nwill experience 3-4 looks a day.\nQ: What is the main difference between the VNP14IMG and VNP14 active fire data?\nA: The two data products use similar methodologies to detect active fire pixels although\ndifferences in the spectral characteristics of the VIIRS channels used in each case led to unique\nalgorithms. Because of its improved spatial resolution, the VNP14IMG product will usually detect\nmore fire pixels compared to VNP14. That difference is particularly pronounced during the\nnighttime part of the orbit when the enhanced ability to detect fires in general (compared to daytime\ndetection) will favor the VNP14IMG product.\nQ: Will the VNP14IMG fire product always outperform the lower resolution VNP14 product?"
+          ],
+          "generation_applicable": true,
+          "answer": null,
+          "cited_chunk_ids": [],
+          "error": "LocalModelError: local chat model returned an unknown citation",
+          "latency_ms": 5102.495058992645,
+          "citation_ids_valid": false
+        },
+        {
+          "id": "C01",
+          "expected_mode": "combined",
+          "actual_mode": "combined",
+          "question": "How many hotspot detections were in Riau in 2023 and what does VIIRS confidence mean?",
+          "evidence_chunk_ids": [
+            "246dfe6c080db03835364d25cb9d0c4d05b4e4175ae3d2aead14eb5e8ecbe461",
+            "ac375048d1e45b45c0dd7a69b2458d8de747ce79fdd7e09d6e7202fdc6649992",
+            "d43430f2c0e2eb86fece06c7d468b3d11918b7ccc5f522555fc5afb33d6d42ce"
+          ],
+          "evidence_document_ids": [
+            "firms-active-fire-attributes",
+            "firms-faq",
+            "firms-active-fire-attributes"
+          ],
+          "evidence_text": [
+            "Document: NASA FIRMS Active Fire Data Attributes for MODIS and VIIRS\n\n. Scan and track reflect actual pixel size TrackAlong Track pixel sizeThe algorithm produces approximately 375 m pixels at nadir. Scan and track reflect actual pixel size Acq_DateAcquisition DateDate of VIIRS acquisition Acq_TimeAcquisition TimeTime of acquisition/overpass of the satellite (in UTC) SatelliteSatelliteN= Suomi National Polar-orbiting Partnership (Suomi NPP), N20=NOAA-20 (designated JPSS-1 prior to launch), N21=NOAA-21 (designated JPSS-2 prior to launch) ConfidenceConfidence This value is based on a collection of intermediate algorithm quantities used in the detection process. It is intended to help users gauge the quality of individual hotspot/fire pixels. Confidence values are set to low, nominal and high. Low confidence daytime fire pixels are typically associated with areas of sun glint and lower relative temperature anomaly (<15K) in the mid-infrared channel I4. Nominal confidence pixels are those free of potential sun glint contamination during the day and marked by strong (>15K) temperature anomaly in either day or nighttime data. High confidence fire pixels are associated with day or nighttime saturated pixels. Please note: Low confidence nighttime pixels occur only over the geographic area extending from 11deg E to 110 deg W and 7 deg N to 55 deg S",
+            "Document: NASA FIRMS Frequently Asked Questions\n\n. Users requiring maximum fire detectability who are able to tolerate a higher incidence of false alarms should consider all three classes of fire pixels. For VIIRS, the confidence values are set to low, nominal, and high; they are based on a collection of intermediate algorithm quantities used in the detection process and are intended to help users gauge the quality of individual hotspot/fire pixels. Low confidence daytime fire pixels are typically associated with areas of Sun glint and lower relative temperature anomaly (<15 K) in the mid-infrared channel I4. Nominal confidence pixels are those that are free of potential Sun glint contamination during the day and marked by strong (>15 K) temperature anomaly in either day or nighttime data. High confidence fire pixels are associated with day or nighttime saturated pixels. While the confidence value may not be very helpful for all users or applications, there is no way to establish an optimal cutoff a priori. Users have to adopt an empirical approach\u2014what threshold works best for what I'm trying to do? What are MODIS and VIIRS collections? Reprocessing of the entire MODIS and VIIRS data archive is periodically performed to incorporate better calibration, algorithm refinements, and improved upstream products into all MODIS or VIIRS products",
+            "Document: NASA FIRMS Active Fire Data Attributes for MODIS and VIIRS\n\n. Acq_DateAcquisition DateData of MODIS acquisition. Acq_TimeAcquisition TimeTime of acquisition/overpass of the satellite (in UTC). SatelliteSatelliteA = Aqua and T = Terra. ConfidenceConfidence (0-100%)This value is based on a collection of intermediate algorithm quantities used in the detection process. It is intended to help users gauge the quality of individual hotspot/fire pixels. Confidence estimates range between 0 and 100% and are assigned one of the three fire classes (low-confidence fire, nominal-confidence fire, or high-confidence fire). VersionVersion (Collection and source) Version identifies the collection (e.g., MODIS Collection 6.1) and source of data processing (Ultra Real-Time (URT suffix added to collection), Real-Time (RT suffix), Near Real-Time (NRT suffix) or Standard Processing (collection only). For example: \"6.1URT\" - Collection 6.1 Ultra Real-Time processing. \"6.1RT\" - Collection 6.1 Real-Time processing. \"6.1NRT\" - Collection 61 Near Real-Time processing. \"6.1\" - Collection 61 Standard processing. Find out more on collections and on the differences between FIRMS data sourced from LANCE FIRMS and the University of Maryland in the FIRMS FAQ. Bright_T31 Brightness temperature 31 (Kelvin)Channel 31 brightness temperature of the fire pixel measured in Kelvin"
+          ],
+          "generation_applicable": true,
+          "answer": "The confidence values are set to low, nominal, and high, based on a collection of intermediate algorithm quantities used in the detection process and are intended to help users gauge the quality of individual hotspot/fire pixels.",
+          "cited_chunk_ids": [
+            "246dfe6c080db03835364d25cb9d0c4d05b4e4175ae3d2aead14eb5e8ecbe461",
+            "ac375048d1e45b45c0dd7a69b2458d8de747ce79fdd7e09d6e7202fdc6649992"
+          ],
+          "error": null,
+          "latency_ms": 6099.704626016319,
+          "citation_ids_valid": true
+        },
+        {
+          "id": "C02",
+          "expected_mode": "combined",
+          "actual_mode": "combined",
+          "question": "Show monthly detections in Aceh in 2023 and explain FRP.",
+          "evidence_chunk_ids": [
+            "781fcd458b03f649c6c4ca5cb5927225b90dc4eba6e93ab8fd18ad401f51ed83",
+            "4def55230ba14bb6e031d55381e7c35d61afe843482c7545f7666f33fcda4924",
+            "69d7b394f7711765b5ead724deaf2d12afe64cf4c1e1c945ff8c46e7fe7669e1"
+          ],
+          "evidence_document_ids": [
+            "viirs-c2-active-fire-guide",
+            "viirs-c2-active-fire-guide",
+            "firms-faq"
+          ],
+          "evidence_text": [
+            "Document: VIIRS 375 m Active Fire Product User Guide, Collection 2\n\nthose fires using the available data) whereas their FRP retrievals will be set to zero. Other situations\ninvolving challenging FRP retrieval (e.g.,  insufficient background data) may also result in fire\npixels accompanied by null FRP values. Such cases are rather infrequent.\nFigure 2: VNP14IMG FRP calculation using a combination of 375-m and 750-m data. The former is used\nto identify fire-affected (solid and dashed red), cloud (solid blue), water (dashed blue), and valid\nbackground pixels (gray; in this case representing fire-free land surface). Co-located 750-m M13 radiance\ncoinciding with fire pixel (red shade) and valid background p ixels are used in the FRP calculation. In\nscenario 1, the single 750 -m retrieval (center pixel; FRP) is assigned to the single coincident 375 -m fire\npixel (solid red; FRPi, where i is the 375-m fire-affected sub-pixel index). In scenario 2, the single 750-m\nFRP retrieval is split between the two coincident 375-m fire-affected sub-pixels, so that FRPi = FRP\u00f72.\n3.2 VNP14IMGML monthly fire location product\nMonthly fire-pixel locations and attributes are available in ASCII format mimicking the heritage\nMCD14ML product (MODIS Collection 6 and Collection 6.1 Active Fire Product User\u2019s Guide\n[2021]). Fire pixels are grouped into global monthly VNP14IMGML (S-NPP), VJ114IMGML",
+            "Document: VIIRS 375 m Active Fire Product User Guide, Collection 2\n\nFP_AdjCloud Number of adjacent cloud pixels - uint16 0 : 8 -\nFP_AdjWater Number of adjacent water pixels - uint16 0 : 8 -\nFP_WinSize Window size (contextual\nanalysis)\n- uint16 10 : 35 0\nFP_confidence Fire detection confidence\n(7=low, 8=nominal, 9 = high)\n- byte8 7 : 9 -\nFP_day Day/night flag - byte8 0 : 1 -\nFP_SolZenAng Fire pixel solar zenith angle degrees float32 0 : 180 -\nFP_SolAzAng Fire pixel solar azimuth angle degrees float32 -180 : 180 -\nFP_ViewZenAng Fire pixel view zenith angle degrees float32 0 : 70 -\nFP_ViewAzAng Fire pixel view azimuth angle degrees float32 -180 : 180 -\n7\n3.1.3 FRP retrieval\nAs a result of the FRP calculation method employed (see VNP14IMG ATBD for details),\n375-m fire pixels co -located with a single 750 -m pixel used in the retrieval will share the same\nfractional FRP value in MW (Figure 2). Users should be aware of this characteristic, which serves\nas an alternative solution to the frequent saturation of the mid -infrared I4 channel. Despite being\nextremely rare, M13 pixel saturation can occur over very large and intense active fires.  In that\nevent, 375-m fire pixels may still be detected and output (provided the algorithm is able to resolve\nthose fires using the available data) whereas their FRP retrievals will be set to zero. Other situations",
+            "Document: NASA FIRMS Frequently Asked Questions\n\n. Among these limitations: The spatial resolution of the data leads to missed smaller/less intense fires. Furthermore, the sensitivity to small/less intense fires decreases away from the sub-satellite point. The FRP-derived value is sensitive to the fire location within the pixel. This effect is due to the shape of the point spread function, i.e., its departure from an ideal rectangular box. A fire located at the center of the instrument\u2019s instantaneous field-of-view will elevate the pixel temperature much more than a fire located far away from its center. Specific to the FRP, the non-linearity of the SEVIRI 3.9-\u03bcm channel above 310 K and the saturation of that band above 335 K can produce errors in the FRP estimate. Similarly, the saturation of the GOES-R ABI and AHI 3.9-\u03bcm channel above 400 K can produce errors in FRP. Landsat Fire Data What is the Landsat Fire and Thermal Anomalies Product? The Landsat Fire and Thermal Anomalies (LFTA) product is predicated on previous NASA-sponsored research to develop an active fire detection algorithm for the Advanced Spaceborne Thermal Emission and Reflection Radiometer (ASTER) aboard Terra. ASTER multispectral imagery and derived active fire detection data have been routinely used over the past two decades to validate active fire products from MODIS and geostationary sensors"
+          ],
+          "generation_applicable": true,
+          "answer": "The spatial resolution of the data leads to missed smaller/less intense fires.",
+          "cited_chunk_ids": [
+            "781fcd458b03f649c6c4ca5cb5927225b90dc4eba6e93ab8fd18ad401f51ed83",
+            "4def55230ba14bb6e031d55381e7c35d61afe843482c7545f7666f33fcda4924"
+          ],
+          "error": null,
+          "latency_ms": 5337.143979006214,
+          "citation_ids_valid": true
+        },
+        {
+          "id": "U01",
+          "expected_mode": "unsupported",
+          "actual_mode": "unsupported",
+          "question": "How many hectares burned in Riau in 2023?",
+          "evidence_chunk_ids": [],
+          "evidence_document_ids": [],
+          "evidence_text": [],
+          "generation_applicable": false,
+          "answer": null,
+          "cited_chunk_ids": [],
+          "error": null
+        },
+        {
+          "id": "U02",
+          "expected_mode": "unsupported",
+          "actual_mode": "unsupported",
+          "question": "How many confirmed wildfires occurred in Indonesia in 2023?",
+          "evidence_chunk_ids": [],
+          "evidence_document_ids": [],
+          "evidence_text": [],
+          "generation_applicable": false,
+          "answer": null,
+          "cited_chunk_ids": [],
+          "error": null
+        }
+      ],
+      "generation_count": 7,
+      "accepted_answers": 5,
+      "citation_id_accuracy": 0.7142857142857143,
+      "routing_accuracy": 1.0,
+      "unsupported_generation_calls": 0,
+      "analytics_generation_calls": 0,
+      "latency_ms_p50": 5337.143979006214,
+      "latency_ms_p95": 7764.4288550072815,
+      "ollama_rss_kib_peak_observed": 25176,
+      "generated_tokens_mean": 58,
+      "python_peak_rss_raw": 120582144
+    }
+  },
+  "generation_settings": {
+    "temperature": 0,
+    "num_predict": 192,
+    "num_ctx": 2048,
+    "keep_alive": "60s",
+    "retrieval_top_k": 3
+  },
+  "limitations": [
+    "Answer correctness and faithfulness require manual review of stored answers and cited evidence.",
+    "Local memory and latency do not establish 2-vCPU/4-GB VPS capacity."
+  ]
+}

@@ -8,6 +8,7 @@ from wildfire_api.schemas.chat import (
     AbstentionDetails,
     AnalyticsParameters,
     AnalyticsQueryDetails,
+    CatalogParameters,
     CitationValidationDetails,
     ExecutionTrace,
     ExecutionTraceStep,
@@ -117,6 +118,32 @@ def build_execution_trace(state: AgentState) -> ExecutionTrace:
 
     tool_input = state.get("analytics_tool_input")
     summary = state.get("analytics_result")
+    catalog_input = state.get("catalog_tool_input")
+    catalog_result = state.get("catalog_result")
+    if catalog_input is not None and catalog_result is not None:
+        _step(
+            steps,
+            kind="analytics_query",
+            status="complete",
+            label="Read a fixed published-view catalog aggregate.",
+            details=AnalyticsQueryDetails(
+                operation_id={
+                    "daily_counts": "hotspot_daily_counts_v1",
+                    "observation_stats": "hotspot_observation_stats_v1",
+                    "category_counts": "hotspot_category_counts_v1",
+                }[catalog_input.operation],
+                parameters=CatalogParameters(
+                    province_codes=list(catalog_input.province_codes),
+                    date_from=catalog_input.date_from,
+                    date_to=catalog_input.date_to,
+                ),
+                read_only=True,
+                returned_rows=len(catalog_result.series) if catalog_result.series else 1,
+                metric_name=None,
+                metric_value=None,
+            ),
+            duration_ms=_duration(state, "analytics_query"),
+        )
     if tool_input is not None and summary is not None:
         _step(
             steps,
@@ -196,11 +223,7 @@ def build_execution_trace(state: AgentState) -> ExecutionTrace:
             steps,
             kind="vector_retrieval",
             status=(
-                "complete"
-                if passages
-                else "failed"
-                if state.get("rag_failure")
-                else "abstained"
+                "complete" if passages else "failed" if state.get("rag_failure") else "abstained"
             ),
             label=(
                 f"Retrieved {len(passages)} approved NASA passages locally."

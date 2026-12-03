@@ -8,6 +8,7 @@ from typing import Protocol
 from wildfire_api.agent.runtime import AgentRuntime
 from wildfire_api.agent.state import (
     AnalyticsToolInput,
+    CatalogToolInput,
     ProvinceAnalyticsToolInput,
     RetrievalToolInput,
     YearComparisonToolInput,
@@ -27,7 +28,7 @@ logger = logging.getLogger("wildfire_api.agent")
 
 
 class PassageRetriever(Protocol):
-    def retrieve(self, query: str, *, limit: int = 5) -> list[RetrievedPassage]: ...
+    def retrieve(self, query: str, *, limit: int = 3) -> list[RetrievedPassage]: ...
 
 
 class HotspotAnalyticsTool:
@@ -47,6 +48,14 @@ class HotspotAnalyticsTool:
             ),
             request_id,
         )
+
+
+class HotspotCatalogTool:
+    def __init__(self, hotspot_service: HotspotService) -> None:
+        self._hotspot_service = hotspot_service
+
+    async def __call__(self, tool_input: CatalogToolInput, request_id: str):
+        return await self._hotspot_service.catalog_analytics(**tool_input.model_dump())
 
 
 class HotspotProvinceAnalyticsTool:

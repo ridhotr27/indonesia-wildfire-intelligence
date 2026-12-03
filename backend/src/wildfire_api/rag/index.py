@@ -59,6 +59,14 @@ _STOPWORDS = frozenset(
 )
 _REVIEWED_QUERY_EXPANSIONS = (
     (
+        re.compile(r"\bFRP\b", re.IGNORECASE),
+        "fire radiative power pixel-integrated MW megawatts",
+    ),
+    (
+        re.compile(r"\bconfidence\s+VIIRS\b|\bVIIRS\s+confidence\b", re.IGNORECASE),
+        "low nominal high confidence fire pixels",
+    ),
+    (
         re.compile(r"\bscan\s+(?:field|attribute|value)\b", re.IGNORECASE),
         "scan pixel footprint active fire attributes",
     ),
@@ -168,7 +176,7 @@ class NasaDocumentIndex:
         self,
         query: str,
         *,
-        limit: int = 5,
+        limit: int = 3,
         profile: RetrievalProfile | None = None,
     ) -> list[RetrievedPassage]:
         normalized = query.strip()
