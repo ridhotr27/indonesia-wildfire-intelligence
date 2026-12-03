@@ -1014,12 +1014,40 @@ class BoundedLangGraphRuntime:
             except LocalModelError as exc:
                 if state.get("mode") != "combined":
                     raise dependency_unavailable("Local answer generation is unavailable.") from exc
+                # A rejected model answer cannot replace server-owned analytics.
+                # A complete sentence copied from validated NASA evidence can still
+                # answer the documentation half of the request safely.
+                fallback: GeneratedAnswer | None = None
+                try:
+                    from wildfire_api.rag.extractive import ExtractiveAnswerGenerator
+
+                    fallback = await ExtractiveAnswerGenerator(strict=True)(
+                        state["documentation_query"], passages
+                    )
+                    if not set(fallback.cited_chunk_ids) <= {
+                        passage.chunk_id for passage in passages
+                    }:
+                        raise LocalModelError("extractive citation is outside supplied passages")
+                    self._validate_combined_generation(fallback.answer, state)
+                except LocalModelError:
+                    fallback = None
                 failure = (
-                    "The local documentation answer was rejected; the exact analytics result "
-                    "and retrieved NASA sources remain available."
+                    "The local documentation answer was rejected; a source-backed "
+                    "extractive answer was used."
+                    if fallback is not None
+                    else "The local documentation answer was rejected; the exact analytics "
+                    "result and retrieved NASA sources remain available."
                 )
                 state = {
                     **state,
+                    **(
+                        {
+                            "generated_answer": fallback.answer,
+                            "generated_cited_chunk_ids": fallback.cited_chunk_ids,
+                        }
+                        if fallback is not None
+                        else {}
+                    ),
                     "failure": failure,
                     "generation_failure": failure,
                     "llm_calls": model_calls,

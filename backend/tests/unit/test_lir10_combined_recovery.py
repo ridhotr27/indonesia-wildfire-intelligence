@@ -326,6 +326,35 @@ async def test_citation_validator_failure_keeps_only_retrieved_citation() -> Non
 
 
 @pytest.mark.asyncio
+async def test_combined_rejected_model_uses_strict_source_backed_answer() -> None:
+    async def analytics(tool_input: AnalyticsToolInput, _: str) -> SummaryResponse:
+        return _summary(tool_input)
+
+    passage = _passage().model_copy(
+        update={"text": "FRP depicts the pixel-integrated fire radiative power in MW (megawatts)."}
+    )
+
+    async def retrieve(_: RetrievalToolInput) -> list[RetrievedPassage]:
+        return [passage]
+
+    async def generate(_: str, __: list[RetrievedPassage]) -> GeneratedAnswer:
+        raise LocalModelError("model answer failed validation")
+
+    runtime = BoundedLangGraphRuntime(
+        analytics_tool=analytics,
+        retrieval_tool=retrieve,
+        answer_generator=generate,
+    )
+    response = (await runtime.invoke(_state()))["response"]
+
+    assert response.mode == "combined"
+    assert response.metrics is not None and response.metrics[0].value == 7
+    assert "FRP depicts the pixel-integrated fire radiative power in MW" in response.answer
+    assert [citation.chunk_id for citation in response.citations] == [passage.chunk_id]
+    assert any("extractive answer was used" in item for item in response.limitations)
+
+
+@pytest.mark.asyncio
 async def test_missing_analytics_filters_still_retrieves_documentation() -> None:
     analytics_calls = 0
 
