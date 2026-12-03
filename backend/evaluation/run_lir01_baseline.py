@@ -103,7 +103,9 @@ def _operation_for(
 ) -> str:
     if semantic_intent:
         return SEMANTIC_OPERATIONS[semantic_intent]
-    if RANKING.search(case.current_message):
+    if DeterministicIntentRouter().is_province_ranking(case.current_message) or RANKING.search(
+        case.current_message
+    ):
         return "hotspot_province_ranking_v1"
     if len(province_codes) > 1:
         return "hotspot_multi_province_summary_v1"
@@ -195,8 +197,10 @@ def predict(
             date_from=case.ui_context.date_from,
             date_to=case.ui_context.date_to,
         )
-        ranking = semantic_intent == "province_ranking" or bool(
-            RANKING.search(case.current_message)
+        ranking = (
+            semantic_intent == "province_ranking"
+            or router.is_province_ranking(case.current_message)
+            or bool(RANKING.search(case.current_message))
         )
         missing_only_province = (
             ranking

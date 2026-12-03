@@ -1,0 +1,315 @@
+{
+  "benchmark": "/Users/ridhotrivonanda/Documents/RAG LLM/indonesia-wildfire-intelligence/backend/evaluation/q01_benchmark_v1.json",
+  "top_k": 4,
+  "hashing": {
+    "question_count": 10,
+    "recall_at_k": 1,
+    "mrr_at_k": 0.7666666666666666,
+    "support_term_rate": 0.8,
+    "citation_metadata_valid_rate": 1,
+    "mean_retrieved_characters": 5154.9,
+    "latency_ms_p50": 35.30331401270814,
+    "latency_ms_p95": 42.82138799317181,
+    "rows": [
+      {
+        "id": "R01",
+        "observed_document_ids": [
+          "firms-active-fire-attributes",
+          "firms-faq",
+          "firms-faq",
+          "firms-active-fire-attributes"
+        ],
+        "recalled": true,
+        "reciprocal_rank": 1.0,
+        "support_terms_present": true,
+        "citation_metadata_valid": true,
+        "retrieved_characters": 5211
+      },
+      {
+        "id": "R02",
+        "observed_document_ids": [
+          "firms-faq",
+          "firms-faq",
+          "viirs-c2-active-fire-guide",
+          "viirs-c2-active-fire-guide"
+        ],
+        "recalled": true,
+        "reciprocal_rank": 1.0,
+        "support_terms_present": true,
+        "citation_metadata_valid": true,
+        "retrieved_characters": 5326
+      },
+      {
+        "id": "R03",
+        "observed_document_ids": [
+          "firms-faq",
+          "viirs-c2-active-fire-guide",
+          "firms-faq",
+          "firms-overview"
+        ],
+        "recalled": true,
+        "reciprocal_rank": 1.0,
+        "support_terms_present": true,
+        "citation_metadata_valid": true,
+        "retrieved_characters": 5070
+      },
+      {
+        "id": "R04",
+        "observed_document_ids": [
+          "firms-faq",
+          "firms-overview",
+          "firms-overview",
+          "firms-faq"
+        ],
+        "recalled": true,
+        "reciprocal_rank": 1.0,
+        "support_terms_present": true,
+        "citation_metadata_valid": true,
+        "retrieved_characters": 4905
+      },
+      {
+        "id": "R05",
+        "observed_document_ids": [
+          "firms-faq",
+          "firms-faq",
+          "viirs-c2-active-fire-guide",
+          "viirs-c2-active-fire-guide"
+        ],
+        "recalled": true,
+        "reciprocal_rank": 0.3333333333333333,
+        "support_terms_present": true,
+        "citation_metadata_valid": true,
+        "retrieved_characters": 5408
+      },
+      {
+        "id": "R06",
+        "observed_document_ids": [
+          "firms-faq",
+          "firms-faq",
+          "firms-overview",
+          "firms-overview"
+        ],
+        "recalled": true,
+        "reciprocal_rank": 1.0,
+        "support_terms_present": false,
+        "citation_metadata_valid": true,
+        "retrieved_characters": 5057
+      },
+      {
+        "id": "R07",
+        "observed_document_ids": [
+          "viirs-c2-active-fire-guide",
+          "firms-faq",
+          "firms-overview",
+          "firms-faq"
+        ],
+        "recalled": true,
+        "reciprocal_rank": 1.0,
+        "support_terms_present": true,
+        "citation_metadata_valid": true,
+        "retrieved_characters": 4955
+      },
+      {
+        "id": "R08",
+        "observed_document_ids": [
+          "firms-faq",
+          "firms-faq",
+          "firms-active-fire-attributes",
+          "viirs-c2-active-fire-guide"
+        ],
+        "recalled": true,
+        "reciprocal_rank": 0.3333333333333333,
+        "support_terms_present": true,
+        "citation_metadata_valid": true,
+        "retrieved_characters": 5301
+      },
+      {
+        "id": "R09",
+        "observed_document_ids": [
+          "firms-faq",
+          "firms-active-fire-attributes",
+          "firms-overview",
+          "firms-overview"
+        ],
+        "recalled": true,
+        "reciprocal_rank": 0.5,
+        "support_terms_present": false,
+        "citation_metadata_valid": true,
+        "retrieved_characters": 4872
+      },
+      {
+        "id": "R10",
+        "observed_document_ids": [
+          "firms-active-fire-attributes",
+          "firms-faq",
+          "firms-faq",
+          "firms-overview"
+        ],
+        "recalled": true,
+        "reciprocal_rank": 0.5,
+        "support_terms_present": true,
+        "citation_metadata_valid": true,
+        "retrieved_characters": 5444
+      }
+    ]
+  },
+  "semantic": {
+    "question_count": 10,
+    "recall_at_k": 1,
+    "mrr_at_k": 1.0,
+    "support_term_rate": 1,
+    "citation_metadata_valid_rate": 1,
+    "mean_retrieved_characters": 4960.4,
+    "latency_ms_p50": 46.614663500804454,
+    "latency_ms_p95": 90.55825899122283,
+    "rows": [
+      {
+        "id": "R01",
+        "observed_document_ids": [
+          "firms-active-fire-attributes",
+          "firms-active-fire-attributes",
+          "firms-overview",
+          "firms-faq"
+        ],
+        "recalled": true,
+        "reciprocal_rank": 1.0,
+        "support_terms_present": true,
+        "citation_metadata_valid": true,
+        "retrieved_characters": 5071
+      },
+      {
+        "id": "R02",
+        "observed_document_ids": [
+          "firms-faq",
+          "firms-faq",
+          "firms-active-fire-attributes",
+          "viirs-c2-active-fire-guide"
+        ],
+        "recalled": true,
+        "reciprocal_rank": 1.0,
+        "support_terms_present": true,
+        "citation_metadata_valid": true,
+        "retrieved_characters": 5266
+      },
+      {
+        "id": "R03",
+        "observed_document_ids": [
+          "firms-faq",
+          "viirs-c2-active-fire-guide",
+          "firms-faq",
+          "firms-overview"
+        ],
+        "recalled": true,
+        "reciprocal_rank": 1.0,
+        "support_terms_present": true,
+        "citation_metadata_valid": true,
+        "retrieved_characters": 5086
+      },
+      {
+        "id": "R04",
+        "observed_document_ids": [
+          "firms-faq",
+          "firms-faq",
+          "firms-overview",
+          "firms-overview"
+        ],
+        "recalled": true,
+        "reciprocal_rank": 1.0,
+        "support_terms_present": true,
+        "citation_metadata_valid": true,
+        "retrieved_characters": 3206
+      },
+      {
+        "id": "R05",
+        "observed_document_ids": [
+          "viirs-c2-active-fire-guide",
+          "firms-faq",
+          "firms-faq",
+          "firms-active-fire-attributes"
+        ],
+        "recalled": true,
+        "reciprocal_rank": 1.0,
+        "support_terms_present": true,
+        "citation_metadata_valid": true,
+        "retrieved_characters": 5232
+      },
+      {
+        "id": "R06",
+        "observed_document_ids": [
+          "firms-faq",
+          "firms-faq",
+          "firms-overview",
+          "viirs-c2-active-fire-guide"
+        ],
+        "recalled": true,
+        "reciprocal_rank": 1.0,
+        "support_terms_present": true,
+        "citation_metadata_valid": true,
+        "retrieved_characters": 5378
+      },
+      {
+        "id": "R07",
+        "observed_document_ids": [
+          "viirs-c2-active-fire-guide",
+          "viirs-c2-active-fire-guide",
+          "firms-faq",
+          "firms-faq"
+        ],
+        "recalled": true,
+        "reciprocal_rank": 1.0,
+        "support_terms_present": true,
+        "citation_metadata_valid": true,
+        "retrieved_characters": 5292
+      },
+      {
+        "id": "R08",
+        "observed_document_ids": [
+          "firms-active-fire-attributes",
+          "firms-active-fire-attributes",
+          "firms-faq",
+          "firms-faq"
+        ],
+        "recalled": true,
+        "reciprocal_rank": 1.0,
+        "support_terms_present": true,
+        "citation_metadata_valid": true,
+        "retrieved_characters": 4945
+      },
+      {
+        "id": "R09",
+        "observed_document_ids": [
+          "firms-active-fire-attributes",
+          "firms-active-fire-attributes",
+          "viirs-c2-active-fire-guide",
+          "firms-faq"
+        ],
+        "recalled": true,
+        "reciprocal_rank": 1.0,
+        "support_terms_present": true,
+        "citation_metadata_valid": true,
+        "retrieved_characters": 5028
+      },
+      {
+        "id": "R10",
+        "observed_document_ids": [
+          "firms-faq",
+          "firms-faq",
+          "firms-overview",
+          "firms-active-fire-attributes"
+        ],
+        "recalled": true,
+        "reciprocal_rank": 1.0,
+        "support_terms_present": true,
+        "citation_metadata_valid": true,
+        "retrieved_characters": 5100
+      }
+    ]
+  },
+  "process_peak_rss_raw": 117788672,
+  "process_peak_rss_delta_raw": 18677760,
+  "limitations": [
+    "Different source snapshot hashes and chunking profiles in existing indexes; relevance comparison is not a controlled embedding-only ablation.",
+    "Support terms and citation metadata are proxies, not manual answer faithfulness or citation claim audits.",
+    "RSS excludes the external Ollama process and is not a 2-vCPU/4-GB VPS measurement."
+  ]
+}

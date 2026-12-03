@@ -14,6 +14,9 @@ const routeLabels = { analytics: "Hotspot analytics", rag: "Documentation retrie
 const sourceLabels = { message: "your message", ui_context: "dashboard filters", absent: "not provided" } as const;
 const operationLabels = {
   hotspot_summary_v1: "Monthly hotspot count",
+  hotspot_daily_counts_v1: "Daily hotspot count",
+  hotspot_observation_stats_v1: "Detection attribute statistic",
+  hotspot_category_counts_v1: "Detection category count",
   hotspot_trend_v1: "Monthly hotspot trend",
   hotspot_map_v1: "Bounded hotspot map",
   hotspot_year_comparison_v1: "Year-over-year hotspot comparison",

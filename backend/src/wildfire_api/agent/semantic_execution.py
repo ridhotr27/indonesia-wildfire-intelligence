@@ -6,6 +6,7 @@ import re
 
 from wildfire_api.agent.filter_resolver import ResolvedChatContext
 from wildfire_api.agent.intent_models import EntityCandidate, IntentPlan, ValidatedPlan
+from wildfire_api.agent.intent_router import DeterministicIntentRouter
 from wildfire_api.agent.intent_validator import IntentPlanRejected, IntentPlanValidator
 from wildfire_api.agent.operation_registry import OperationRegistry
 from wildfire_api.agent.state import SemanticIntent
@@ -50,6 +51,18 @@ class SemanticExecutionGate:
             raise SemanticExecutionRejected("complete dates are required")
         if product_id != self.product_id:
             raise SemanticExecutionRejected("product is not approved by the semantic catalog")
+        # The v1 semantic registry authorizes detection-count operations only.
+        # Distinct published-view metrics must use their own typed deterministic
+        # catalog path until a separately calibrated semantic taxonomy exists.
+        catalog_subject = DeterministicIntentRouter().catalog_operation(message)
+        if catalog_subject is not None or re.search(
+            r"\b(?:mean|median|distribution|intensity)\s+(?:FRP|brightness)\b|"
+            r"\b(?:FRP|brightness)\s+(?:mean|median|distribution|intensity)\b|"
+            r"\b(?:how\s+many|berapa\s+(?:banyak|jumlah))\s+(?:supported\s+)?(?:provinces|provinsi)\b",
+            message,
+            re.I,
+        ):
+            raise SemanticExecutionRejected("subject requires a distinct catalog operation")
         operation_id = self._operation_id(message, semantic_intent, resolved)
         entities = [
             EntityCandidate(kind="metric_id", value=self.metric_id, source="current_message"),

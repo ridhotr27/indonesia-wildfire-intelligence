@@ -6,6 +6,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from wildfire_api.agent.filter_resolver import ResolvedChatContext
 from wildfire_api.agent.intent_models import ValidatedPlan
 from wildfire_api.rag.models import RetrievedPassage
+from wildfire_api.schemas.catalog import CatalogAnalyticsResult, CatalogMetric, CatalogOperation
 from wildfire_api.schemas.chat import ChatResponse
 from wildfire_api.schemas.hotspots import SummaryResponse, YearComparisonResponse
 
@@ -44,6 +45,17 @@ class AnalyticsToolInput(BaseModel):
 
     product_id: str
     province_code: str
+    date_from: date
+    date_to: date
+
+
+class CatalogToolInput(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    operation: CatalogOperation
+    metric: CatalogMetric
+    product_id: str
+    province_codes: tuple[str, ...] = Field(max_length=38)
     date_from: date
     date_to: date
 
@@ -95,6 +107,8 @@ class AgentState(TypedDict, total=False):
     max_tool_calls: int
     workflow_deadline: float
     analytics_result: SummaryResponse | None
+    catalog_result: CatalogAnalyticsResult
+    catalog_tool_input: CatalogToolInput
     retrieved_passages: list[RetrievedPassage]
     response: ChatResponse
     failure: str | None

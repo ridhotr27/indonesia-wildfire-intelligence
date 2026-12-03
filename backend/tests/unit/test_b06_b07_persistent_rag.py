@@ -152,6 +152,7 @@ def test_fastapi_loads_configured_local_index_and_closes_it(tmp_path: Path) -> N
             log_level="WARNING",
             rag_backend="local",
             qdrant_path=storage,
+            embedding_provider="hashing",  # Legacy fixture index, not the semantic default.
         )
         with TestClient(create_app(settings=settings)) as client:
             response = client.post(

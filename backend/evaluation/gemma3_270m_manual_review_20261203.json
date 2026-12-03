@@ -1,0 +1,25 @@
+{
+  "review_scope": "Seven generated documentation answers against the frozen cited passage text in gemma3_270m_paired_generation_20261203.json",
+  "reviewer": "local implementation review; not an independent blinded assessment",
+  "scoring": "A correct answer must address the question without a material false claim. Faithful requires all material claims to be supported by its cited chunks. Failed validation receives false for both.",
+  "models": {
+    "qwen2.5:0.5b": {
+      "R01": {"correct": false, "faithful": false, "reason": "Defines FRP as total energy in an area rather than pixel-integrated radiative power; repeats claims."},
+      "R02": {"correct": true, "faithful": true, "reason": "Explains low/nominal/high VIIRS confidence and distinguishes MODIS percentages using cited FAQ evidence."},
+      "R03": {"correct": true, "faithful": true, "reason": "States the 375 m active-fire resolution supported by cited NASA material."},
+      "R04": {"correct": false, "faithful": false, "reason": "Incorrectly says FIRMS itself launched in 2021 and is no longer supported; the cited 2021 statement concerns a US/Canada map service."},
+      "R05": {"correct": false, "faithful": false, "reason": "Answers about low-confidence nighttime pixels instead of the day/night field."},
+      "C01": {"correct": true, "faithful": true, "reason": "Explains VIIRS confidence as a quality indicator using cited NASA evidence."},
+      "C02": {"correct": false, "faithful": false, "reason": "Structured output failed validation; no accepted answer or citation."}
+    },
+    "gemma3:270m": {
+      "R01": {"correct": false, "faithful": false, "reason": "Returns only a source title, not an FRP definition."},
+      "R02": {"correct": false, "faithful": false, "reason": "Core confidence classes are correct, but adds a geographic nighttime claim absent from the cited chunks."},
+      "R03": {"correct": false, "faithful": false, "reason": "Describes product detection frequency instead of stating 375 m spatial resolution."},
+      "R04": {"correct": false, "faithful": false, "reason": "Incomplete answer rejected by the existing validator."},
+      "R05": {"correct": false, "faithful": false, "reason": "Unknown citation rejected by the existing validator."},
+      "C01": {"correct": true, "faithful": true, "reason": "Explains low/nominal/high confidence and purpose using cited NASA evidence."},
+      "C02": {"correct": false, "faithful": false, "reason": "Discusses missed fires instead of defining FRP; cited passages do not support the requested definition."}
+    }
+  }
+}

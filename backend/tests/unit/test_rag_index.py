@@ -6,6 +6,14 @@ from wildfire_api.rag.index import NasaDocumentIndex, build_index, chunk_documen
 from wildfire_api.rag.models import FetchedDocument, SourceSpec
 
 
+def test_nasa_query_expansion_uses_fixed_domain_terms() -> None:
+    frp = NasaDocumentIndex._expand_query("What does FRP mean?")
+    confidence = NasaDocumentIndex._expand_query("VIIRS confidence categories")
+    assert "pixel-integrated MW megawatts" in frp
+    assert "low nominal high confidence fire pixels" in confidence
+    assert NasaDocumentIndex._expand_query("unrelated question") == "unrelated question"
+
+
 def fetched(document_id: str, title: str, text: str) -> FetchedDocument:
     return FetchedDocument(
         source=SourceSpec(

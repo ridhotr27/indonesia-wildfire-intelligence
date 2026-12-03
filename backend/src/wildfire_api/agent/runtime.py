@@ -23,6 +23,7 @@ from wildfire_api.agent.state import (
     AgentPlan,
     AgentState,
     AnalyticsToolInput,
+    CatalogToolInput,
     ProvinceAnalyticsToolInput,
     RetrievalToolInput,
     YearComparisonToolInput,
@@ -37,6 +38,7 @@ from wildfire_api.core.errors import AppError, dependency_unavailable, request_t
 from wildfire_api.llm.ollama import GeneratedAnswer, LocalModelError
 from wildfire_api.rag.fetch import DocumentFetchError, validate_nasa_url
 from wildfire_api.rag.models import RetrievedPassage
+from wildfire_api.schemas.catalog import CatalogAnalyticsResult
 from wildfire_api.schemas.chat import ChatChart, ChatMetric, ChatResponse
 from wildfire_api.schemas.common import Citation, Filters, Usage
 from wildfire_api.schemas.hotspots import SummaryResponse, YearComparisonResponse
@@ -57,6 +59,12 @@ class AnalyticsTool(Protocol):
     async def __call__(
         self, tool_input: AnalyticsToolInput, request_id: str
     ) -> SummaryResponse: ...
+
+
+class CatalogTool(Protocol):
+    async def __call__(
+        self, tool_input: CatalogToolInput, request_id: str
+    ) -> CatalogAnalyticsResult: ...
 
 
 class ProvinceAnalyticsTool(Protocol):
@@ -121,6 +129,7 @@ class BoundedLangGraphRuntime:
         self,
         *,
         analytics_tool: AnalyticsTool,
+        catalog_tool: CatalogTool | None = None,
         province_analytics_tool: ProvinceAnalyticsTool | None = None,
         year_comparison_tool: YearComparisonTool | None = None,
         retrieval_tool: RetrievalTool | None,
@@ -134,6 +143,7 @@ class BoundedLangGraphRuntime:
         semantic_execution_gate: SemanticExecutionGate | None = None,
     ) -> None:
         self._analytics_tool = analytics_tool
+        self._catalog_tool = catalog_tool
         self._province_analytics_tool = province_analytics_tool
         self._year_comparison_tool = year_comparison_tool
         self._retrieval_tool = retrieval_tool
@@ -267,14 +277,45 @@ class BoundedLangGraphRuntime:
             date_from=state.get("date_from"),
             date_to=state.get("date_to"),
         )
+        country_catalog_request = bool(
+            self._intent_router.catalog_operation(state["message"])
+            and re.search(
+                r"\b(?:Indonesia|countrywide|national|nasional)\b", state["message"], re.IGNORECASE
+            )
+        )
+        if (
+            country_catalog_request
+            and resolved.province_source == "message"
+            and resolved.province_code is not None
+        ):
+            resolved = resolved.model_copy(
+                update={
+                    "status": ResolutionStatus.INVALID,
+                    "codes": ("multiple_provinces",),
+                }
+            )
+        elif (
+            country_catalog_request
+            and resolved.date_from is not None
+            and resolved.date_to is not None
+            and resolved.status in {ResolutionStatus.RESOLVED, ResolutionStatus.NEEDS_CLARIFICATION}
+            and (
+                resolved.status == ResolutionStatus.RESOLVED
+                or resolved.codes == ("missing_province",)
+            )
+        ):
+            resolved = resolved.model_copy(
+                update={
+                    "status": ResolutionStatus.RESOLVED,
+                    "codes": (),
+                    "province_code": None,
+                    "province_codes": (),
+                    "province_source": "message",
+                }
+            )
         ranking_request = bool(
             state.get("semantic_intent") == "province_ranking"
-            or re.search(
-                r"\b(which\s+province|top\s+\d+|bottom\s+\d+|highest|lowest|"
-                r"most\s+hotspots?|least\s+hotspots?)\b",
-                state["message"],
-                re.IGNORECASE,
-            )
+            or self._intent_router.is_province_ranking(state["message"])
         )
         if (
             ranking_request
@@ -454,6 +495,89 @@ class BoundedLangGraphRuntime:
                     "graph_steps": self._step(state),
                 }
         resolved_context = state.get("resolved_context")
+        catalog_operation = (
+            self._intent_router.catalog_operation(state["message"])
+            if state.get("route_source") == "deterministic"
+            else None
+        )
+        if catalog_operation is not None:
+            metric = self._intent_router.catalog_metric(state["message"])
+            explicit_scope = bool(
+                resolved_context is not None
+                and resolved_context.date_source == "message"
+                and resolved_context.province_source == "message"
+            )
+            if metric is None or self._catalog_tool is None or not explicit_scope:
+                return {
+                    **state,
+                    "mode": "unsupported",
+                    "plan_reason": (
+                        "Specify one supported catalog metric, province or country, "
+                        "and dates in the question."
+                    ),
+                    "graph_steps": self._step(state),
+                }
+            country_scope = bool(
+                re.search(
+                    r"\b(?:Indonesia|countrywide|national|nasional)\b",
+                    state["message"],
+                    re.IGNORECASE,
+                )
+            )
+            if (
+                not state.get("date_from")
+                or not state.get("date_to")
+                or (not state.get("province_code") and not country_scope)
+            ):
+                return {
+                    **state,
+                    "mode": "unsupported",
+                    "plan_reason": "Analytics requires a province and complete date range.",
+                    "graph_steps": self._step(state),
+                }
+            tool_input = CatalogToolInput(
+                operation=catalog_operation,
+                metric=metric,
+                product_id=state["product_id"],
+                province_codes=(
+                    ()
+                    if country_scope and not state.get("province_code")
+                    else (state["province_code"],)
+                ),
+                date_from=state["date_from"],
+                date_to=state["date_to"],
+            )
+            started = perf_counter()
+            reserved_calls = self._reserve_tool(state)
+            try:
+                raw_result = await self._run_combined_stage(
+                    state, "analytics", lambda: self._catalog_tool(tool_input, state["request_id"])
+                )
+                result = CatalogAnalyticsResult.model_validate(raw_result)
+                if (
+                    result.operation != tool_input.operation
+                    or result.metric != tool_input.metric
+                    or result.product_id != tool_input.product_id
+                    or result.filters.province_codes != list(tool_input.province_codes)
+                    or result.filters.date_from != tool_input.date_from
+                    or result.filters.date_to != tool_input.date_to
+                ):
+                    raise ValueError("catalog result identity mismatch")
+            except AppError:
+                raise
+            except Exception as exc:
+                raise dependency_unavailable("Catalog analytics is unavailable.") from exc
+            return {
+                **state,
+                "catalog_result": result,
+                "catalog_tool_input": tool_input,
+                "tool_calls": reserved_calls,
+                "graph_steps": self._step(state),
+                "operation_durations_ms": {
+                    **state.get("operation_durations_ms", {}),
+                    "analytics_query": round((perf_counter() - started) * 1000),
+                },
+            }
         comparison_years = resolved_context.comparison_years if resolved_context else ()
         if comparison_years and self._year_comparison_tool is not None:
             tool_input = YearComparisonToolInput(
@@ -495,13 +619,7 @@ class BoundedLangGraphRuntime:
         ranking = (
             validated_operation.operation_id == "hotspot_province_ranking_v1"
             if validated_operation is not None
-            else bool(
-                re.search(
-                    r"\b(which\s+province|top\s+\d+|bottom\s+\d+|highest|lowest|most\s+hotspots?|least\s+hotspots?)\b",
-                    state["message"],
-                    re.IGNORECASE,
-                )
-            )
+            else self._intent_router.is_province_ranking(state["message"])
         )
         province_codes = (
             validated_operation.arguments.province_codes
@@ -683,7 +801,7 @@ class BoundedLangGraphRuntime:
                 "rag_failure": failure,
                 "graph_steps": self._step(state),
             }
-        tool_input = RetrievalToolInput(query=state["documentation_query"], limit=5)
+        tool_input = RetrievalToolInput(query=state["documentation_query"], limit=3)
         reserved_calls = self._reserve_tool(state)
         started = perf_counter()
         try:
@@ -747,8 +865,7 @@ class BoundedLangGraphRuntime:
             )
         if not passages:
             failure = (
-                "No relevant NASA documentation was retrieved; "
-                "the analytics result is still valid."
+                "No relevant NASA documentation was retrieved; the analytics result is still valid."
                 if state["mode"] == "combined" and not state.get("analytics_failure")
                 else (
                     "No relevant NASA documentation was retrieved; "
@@ -1066,6 +1183,7 @@ class BoundedLangGraphRuntime:
         summary = state.get("analytics_result")
         province_analytics = state.get("province_analytics")
         year_comparison = state.get("year_comparison")
+        catalog_result = state.get("catalog_result")
         passages = state.get("retrieved_passages", [])
         failure = state.get("failure")
         limitations = [HOTSPOT_CAVEAT]
@@ -1130,6 +1248,38 @@ class BoundedLangGraphRuntime:
                 f"{summary.filters.date_to.isoformat()}."
             )
             limitations.extend(summary.warnings)
+        if catalog_result is not None:
+            filters = catalog_result.filters
+            metrics = [
+                ChatMetric(
+                    name=catalog_result.metric,
+                    value=catalog_result.value,
+                    unit=catalog_result.unit,
+                )
+            ]
+            displayed = "unavailable" if catalog_result.value is None else str(catalog_result.value)
+            answer_parts.append(
+                f"{catalog_result.metric}: {displayed} {catalog_result.unit} "
+                f"for {filters.date_from} through {filters.date_to} UTC."
+            )
+            if catalog_result.peak_dates:
+                answer_parts.append(
+                    "Peak available day(s): "
+                    + ", ".join(day.isoformat() for day in catalog_result.peak_dates)
+                    + "."
+                )
+            if catalog_result.coverage_issues:
+                limitations.append("Result excludes unavailable or unknown coverage dates.")
+            if catalog_result.unit == "MW":
+                limitations.append(
+                    "FRP is radiative power of detections, not fire severity or burned area."
+                )
+            if catalog_result.unit == "K":
+                limitations.append("Brightness is measured in Kelvin, not ambient temperature.")
+            if catalog_result.operation == "category_counts":
+                limitations.append(
+                    "Confidence and type are source categories, not fire probabilities or causes."
+                )
         if province_analytics is not None:
             result = province_analytics["result"]
             filters = Filters(
@@ -1247,6 +1397,7 @@ class BoundedLangGraphRuntime:
             and not summary
             and not province_analytics
             and not year_comparison
+            and not catalog_result
             and not passages
         ):
             mode = "unsupported"
@@ -1267,6 +1418,7 @@ class BoundedLangGraphRuntime:
             usage=Usage(llm_calls=state.get("llm_calls", 0)),
             province_analytics=province_analytics,
             year_comparison=year_comparison,
+            catalog_analytics=catalog_result,
         )
 
 

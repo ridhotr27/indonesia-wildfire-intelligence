@@ -9,9 +9,11 @@ import statistics
 from collections import Counter
 from pathlib import Path
 from time import perf_counter
+from types import SimpleNamespace
 
 from evaluation.lir01_models import Lir01Corpus
 from evaluation.run_lir01_baseline import predict
+from evaluation.semantic_scope_metrics import split_metrics
 from wildfire_api.agent.filter_resolver import ChatFilterResolver, ResolutionStatus
 from wildfire_api.agent.intent_router import DeterministicIntentRouter
 from wildfire_api.agent.semantic_execution import SemanticExecutionGate, SemanticExecutionRejected
@@ -33,6 +35,11 @@ ROUTES = {
 }
 
 
+def candidate_route(baseline_route: str, intent: str | None, accepted: bool) -> str:
+    """Rejected semantic evidence cannot alter the deterministic safe route."""
+    return ROUTES[intent] if accepted and intent is not None else baseline_route
+
+
 def _percentile(values: list[float], fraction: float) -> float:
     ordered = sorted(values)
     return ordered[min(len(ordered) - 1, round((len(ordered) - 1) * fraction))]
@@ -45,13 +52,37 @@ def main() -> int:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--model", default="all-minilm")
     parser.add_argument("--ollama-base-url", default="http://127.0.0.1:11434")
+    parser.add_argument(
+        "--standalone-holdout",
+        action="store_true",
+        help="use separately authored standalone JSON cases",
+    )
     args = parser.parse_args()
 
     content = args.corpus.read_bytes()
-    corpus = Lir01Corpus.model_validate_json(content)
-    cases = [
-        case for case in corpus.cases if case.partition in {"development", "shadow_validation"}
-    ]
+    if args.standalone_holdout:
+        payload = json.loads(content)
+        cases = []
+        for item in payload["cases"]:
+            cases.append(
+                SimpleNamespace(
+                    id=item["id"],
+                    partition="new_standalone_holdout",
+                    category=item["category"],
+                    intent=item["intent"],
+                    language=item["language"],
+                    current_message=item["current_message"],
+                    product_id=item.get("product_id", "VNP14IMG.002_SNPP_FIRMS_SP"),
+                    ui_context=SimpleNamespace(province_code=None, date_from=None, date_to=None),
+                    expected_route=item["expected_route"],
+                    expected_operation_ids=tuple(item["expected_operation_ids"]),
+                )
+            )
+    else:
+        corpus = Lir01Corpus.model_validate_json(content)
+        cases = [
+            case for case in corpus.cases if case.partition in {"development", "shadow_validation"}
+        ]
     embeddings = OllamaEmbeddings(
         client=OllamaHttpClient(args.ollama_base_url, 60.0), model=args.model
     )
@@ -72,11 +103,25 @@ def main() -> int:
     operation_correct = 0
     executable_cases = 0
     rows: list[dict[str, object]] = []
+    baseline_rows: list[dict[str, object]] = []
     try:
         for case in cases:
             started = perf_counter()
             decision = router.decide(case.current_message)
             baseline = predict(case, variant="A", semantic_index=None)
+            baseline_rows.append(
+                {
+                    "case_id": case.id,
+                    "category": case.category,
+                    "intent": case.intent,
+                    "language": case.language,
+                    "expected_route": case.expected_route,
+                    "actual_route": baseline.route,
+                    "expected_operations": case.expected_operation_ids,
+                    "actual_operations": baseline.operations,
+                    "latency_ms": baseline.duration_ms,
+                }
+            )
             route = baseline.route
             operations = baseline.operations
             source = "deterministic"
@@ -85,7 +130,8 @@ def main() -> int:
                 match = index.match(case.current_message)
                 semantic_match = match.model_dump(mode="json")
                 source = "semantic_accepted" if match.accepted else "semantic_rejected"
-                route = ROUTES[match.intent] if match.accepted and match.intent else "clarification"
+                # A rejected semantic match cannot change the deterministic safe result.
+                route = candidate_route(baseline.route, match.intent, match.accepted)
                 if match.accepted and match.intent:
                     try:
                         if route == "rag":
@@ -155,7 +201,9 @@ def main() -> int:
         "schema_version": "1.0.0",
         "profile": f"semantic-only-guarded:{index.manifest.embedding_name}",
         "corpus_sha256": hashlib.sha256(content).hexdigest(),
-        "partitions": ["development", "shadow_validation"],
+        "partitions": ["new_standalone_holdout"]
+        if args.standalone_holdout
+        else ["development", "shadow_validation"],
         "final_holdout_consumed": False,
         "case_count": len(cases),
         "routing_accuracy": correct / len(cases),
@@ -175,6 +223,8 @@ def main() -> int:
             for (expected, actual), count in sorted(confusion.items())
         },
         "cases": rows,
+        "scope_metrics": split_metrics(rows),
+        "deterministic_baseline_scope_metrics": split_metrics(baseline_rows),
     }
     if args.output.exists():
         raise FileExistsError(f"refusing to overwrite immutable result: {args.output}")

@@ -3,6 +3,7 @@ from typing import Annotated, Literal
 
 from pydantic import Field, model_validator
 
+from wildfire_api.schemas.catalog import CatalogAnalyticsResult
 from wildfire_api.schemas.common import Citation, Filters, StrictModel, Usage
 from wildfire_api.schemas.hotspots import (
     GeoJsonFeature,
@@ -86,6 +87,12 @@ class AnalyticsParameters(StrictModel):
     date_to: date
 
 
+class CatalogParameters(StrictModel):
+    province_codes: list[ProvinceCode] = Field(max_length=38)
+    date_from: date
+    date_to: date
+
+
 class YearComparisonParameters(StrictModel):
     province_code: ProvinceCode
     years: list[SupportedYear] = Field(min_length=2, max_length=3)
@@ -98,8 +105,11 @@ class AnalyticsQueryDetails(StrictModel):
         "hotspot_trend_v1",
         "hotspot_map_v1",
         "hotspot_year_comparison_v1",
+        "hotspot_daily_counts_v1",
+        "hotspot_observation_stats_v1",
+        "hotspot_category_counts_v1",
     ]
-    parameters: AnalyticsParameters | YearComparisonParameters
+    parameters: AnalyticsParameters | CatalogParameters | YearComparisonParameters
     read_only: Literal[True]
     returned_rows: int = Field(ge=0, le=5_000)
     metric_name: Literal["satellite_hotspot_detections"] | None = None
@@ -221,6 +231,7 @@ class ChatResponse(StrictModel):
     execution_trace: ExecutionTrace | None = None
     province_analytics: dict[str, object] | None = None
     year_comparison: YearComparisonResponse | None = None
+    catalog_analytics: CatalogAnalyticsResult | None = None
 
     @model_validator(mode="after")
     def trace_matches_response(self) -> "ChatResponse":
@@ -245,6 +256,18 @@ class ChatResponse(StrictModel):
                     parameters_match = details.parameters.model_dump() == self.filters.model_dump()
                 if not parameters_match:
                     raise ValueError("analytics parameters must match top-level filters")
+        if self.catalog_analytics is not None:
+            if self.filters != self.catalog_analytics.filters:
+                raise ValueError("catalog filters must match response filters")
+            if self.metrics is None or len(self.metrics) != 1:
+                raise ValueError("catalog result requires one metric")
+            metric = self.metrics[0]
+            if (
+                metric.name != self.catalog_analytics.metric
+                or metric.value != self.catalog_analytics.value
+                or metric.unit != self.catalog_analytics.unit
+            ):
+                raise ValueError("catalog metric must match typed result")
         generations = [step.details for step in trace.steps if step.kind == "local_generation"]
         model_calls = sum(
             details.model_calls

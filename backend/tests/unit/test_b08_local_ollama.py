@@ -8,6 +8,7 @@ from wildfire_api.llm.ollama import (
     LocalModelError,
     OllamaAnswerGenerator,
     OllamaHttpClient,
+    _prompt_excerpt,
     validate_loopback_url,
 )
 from wildfire_api.rag.models import RetrievedPassage
@@ -48,6 +49,79 @@ def generator(payload: dict[str, object]) -> OllamaAnswerGenerator:
         max_tokens=200,
         transport=lambda path, body: payload,
     )
+
+
+def test_prompt_excerpt_keeps_relevant_source_span_without_rewriting_it() -> None:
+    source = "Unrelated archive metadata. " * 30 + (
+        "FRP is pixel-integrated fire radiative power measured in megawatts. " * 4
+    )
+    excerpt = _prompt_excerpt("What does FRP mean?", source)
+    assert len(excerpt) <= 520
+    assert excerpt in source
+    assert "pixel-integrated fire radiative power" in excerpt
+
+
+@pytest.mark.asyncio
+async def test_gemma_local_generation_uses_bounded_context_and_keep_alive() -> None:
+    payloads: list[dict] = []
+
+    def transport(_path: str, payload: dict) -> dict:
+        payloads.append(payload)
+        return {
+            "message": {
+                "content": json.dumps(
+                    {
+                        "answer": "FRP is fire radiative power and is reported in megawatts.",
+                        "cited_passage_numbers": [1],
+                    }
+                )
+            }
+        }
+
+    model = OllamaAnswerGenerator(
+        client=OllamaHttpClient("http://127.0.0.1:11434"),
+        model="gemma3:270m",
+        max_tokens=192,
+        transport=transport,
+    )
+    result = await model("What is FRP?", [passage()])
+    assert result.answer == passage().text
+    assert payloads[0]["options"] == {"temperature": 0, "num_predict": 192, "num_ctx": 2048}
+    assert payloads[0]["keep_alive"] == "60s"
+    assert payloads[0]["format"]["properties"]["cited_passage_numbers"]["items"]["enum"] == [1]
+
+
+@pytest.mark.asyncio
+async def test_gemma_invalid_citation_still_fails_closed() -> None:
+    model = OllamaAnswerGenerator(
+        client=OllamaHttpClient("http://127.0.0.1:11434"),
+        model="gemma3:270m",
+        max_tokens=192,
+        transport=lambda _path, _payload: {
+            "message": {
+                "content": json.dumps(
+                    {
+                        "answer": "FRP is fire radiative power in megawatts.",
+                        "cited_passage_numbers": [-1],
+                    }
+                )
+            }
+        },
+    )
+    with pytest.raises(LocalModelError, match="unknown citation"):
+        await model("What is FRP?", [passage()])
+
+
+@pytest.mark.asyncio
+async def test_gemma_does_not_call_model_without_nasa_evidence() -> None:
+    model = OllamaAnswerGenerator(
+        client=OllamaHttpClient("http://127.0.0.1:11434"),
+        model="gemma3:270m",
+        max_tokens=192,
+        transport=lambda _path, _payload: pytest.fail("model must not be called"),
+    )
+    with pytest.raises(LocalModelError, match="requires cited NASA evidence"):
+        await model("What is FRP?", [])
 
 
 @pytest.mark.asyncio
@@ -129,7 +203,7 @@ async def test_empty_retrieval_abstains_without_generation() -> None:
 
 
 @pytest.mark.asyncio
-async def test_generator_rejects_incomplete_answer() -> None:
+async def test_generator_repairs_incomplete_answer_with_exact_cited_evidence() -> None:
     bad = generator(
         {
             "message": {
@@ -139,8 +213,67 @@ async def test_generator_rejects_incomplete_answer() -> None:
             }
         }
     )
-    with pytest.raises(LocalModelError, match="incomplete answer"):
-        await bad("What is FRP?", [passage()])
+    result = await bad("What is FRP?", [passage()])
+    assert result.answer == passage().text
+    assert result.cited_chunk_ids == [passage().chunk_id]
+
+
+@pytest.mark.asyncio
+async def test_generator_replaces_unsupported_model_claim_with_source_sentence() -> None:
+    item = passage()
+    bad = generator(
+        {
+            "message": {
+                "content": json.dumps(
+                    {
+                        "answer": "FRP proves that every hotspot is a confirmed wildfire incident.",
+                        "cited_passage_numbers": [1],
+                    }
+                )
+            }
+        }
+    )
+    result = await bad("What is FRP?", [item])
+    assert result.answer == item.text
+    assert "confirmed wildfire" not in result.answer
+
+
+@pytest.mark.asyncio
+async def test_generator_repairs_malformed_json_only_when_evidence_supports_answer() -> None:
+    bad = generator({"message": {"content": "{broken"}})
+    result = await bad("What is FRP?", [passage()])
+    assert result.answer == passage().text
+    with pytest.raises(LocalModelError, match="answerable evidence"):
+        await bad("What is FRP?", [unrelated_passage()])
+
+
+@pytest.mark.asyncio
+async def test_viirs_answer_uses_viirs_source_claim_instead_of_modis_percentage() -> None:
+    item = passage().model_copy(
+        update={
+            "text": (
+                "For MODIS, confidence ranges from 0% to 100%. "
+                "For VIIRS, confidence values are set to low, nominal, and high and "
+                "help users gauge the quality of individual hotspot pixels."
+            )
+        }
+    )
+    model = generator(
+        {
+            "message": {
+                "content": json.dumps(
+                    {
+                        "answer": "VIIRS confidence is a percentage from 0% to 100% for each fire.",
+                        "cited_passage_numbers": [1],
+                    }
+                )
+            }
+        }
+    )
+    result = await model("Explain VIIRS confidence", [item])
+    assert "low, nominal, and high" in result.answer
+    assert "0%" not in result.answer
+    assert result.answer in item.text
 
 
 @pytest.mark.parametrize(

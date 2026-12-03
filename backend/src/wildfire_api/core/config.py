@@ -47,7 +47,9 @@ class Settings(BaseSettings):
     intent_planner_model_name: Literal["qwen2.5:1.5b"] = "qwen2.5:1.5b"
     intent_planner_timeout_seconds: float = Field(default=8.0, gt=0, le=30)
     intent_planner_max_tokens: int = Field(default=512, ge=128, le=1_024)
-    assistant_profile: Literal["degraded", "local_grounded", "private_hashing_ollama"] = "degraded"
+    assistant_profile: Literal[
+        "degraded", "local_grounded", "private_hashing_ollama", "local_integrated"
+    ] = "degraded"
     agent_model_provider: Literal["disabled", "extractive", "ollama"] = "disabled"
     agent_model_name: str = "qwen2.5:1.5b"
     ollama_internal_service: bool = False
@@ -60,13 +62,13 @@ class Settings(BaseSettings):
     agent_max_retrieved_characters: int = Field(default=6_000, ge=500, le=20_000)
     agent_max_model_tokens: int = Field(default=1_200, ge=128, le=4_096)
     rag_backend: Literal["disabled", "local"] = "disabled"
-    qdrant_path: Path = Path("data/qdrant-lir08")
+    qdrant_path: Path = Path("data/qdrant-semantic-migration")
     qdrant_collection: str = Field(default="nasa_firms_documents_v1", min_length=1, max_length=128)
     rag_retrieval_profile: Literal["dense", "dense_guarded", "hybrid_rrf"] = "hybrid_rrf"
     rag_chunking_profile: Literal[
         "recursive-character-1400-200-v1", "structure-title-1400-200-v1"
     ] = "structure-title-1400-200-v1"
-    embedding_provider: Literal["hashing", "ollama"] = "hashing"
+    embedding_provider: Literal["hashing", "ollama"] = "ollama"
     embedding_model_name: str = "all-minilm"
     semantic_routing_mode: Literal["disabled", "shadow", "guarded"] = "guarded"
     semantic_intent_path: Path = Path("data/semantic-intents")
@@ -91,7 +93,12 @@ class Settings(BaseSettings):
     @model_validator(mode="after")
     def clickhouse_credentials_are_explicit(self) -> "Settings":
         password_is_empty = not self.clickhouse_password.get_secret_value()
-        if self.analytics_backend == "clickhouse" and password_is_empty:
+        local_reader = (
+            self.environment == "development"
+            and self.clickhouse_username == "wildfire_local_runtime"
+            and self.clickhouse_url.startswith(("http://127.0.0.1:", "http://localhost:"))
+        )
+        if self.analytics_backend == "clickhouse" and password_is_empty and not local_reader:
             raise ValueError("clickhouse_password is required for the clickhouse analytics backend")
         if (
             self.environment.casefold() == "production"
@@ -136,6 +143,21 @@ class Settings(BaseSettings):
             raise ValueError(
                 "private_hashing_ollama requires hashing RAG, internal qwen2.5:0.5b, "
                 "deterministic routing, and at most 192 output tokens"
+            )
+        if self.assistant_profile == "local_integrated" and (
+            self.analytics_backend != "clickhouse"
+            or self.rag_backend != "local"
+            or self.embedding_provider != "ollama"
+            or self.embedding_model_name != "all-minilm"
+            or self.agent_model_provider != "ollama"
+            or self.agent_model_name != "gemma3:270m"
+            or self.semantic_routing_mode != "guarded"
+            or self.intent_planning_mode != "disabled"
+            or self.agent_max_model_tokens > 192
+        ):
+            raise ValueError(
+                "local_integrated requires ClickHouse, all-minilm NASA RAG, guarded "
+                "semantic fallback, deterministic planning, and bounded gemma3:270m generation"
             )
         return self
 
